@@ -54,7 +54,7 @@ PORTRAITS = [
         "image": "rabbi-dessler",
         "alt": "Watercolor portrait of a bearded man in a dark hat against yellow, green and blue washes",
         "story": [
-            "Rabbi Eliyahu Eliezer Dessler (1892–1953) was mashgiach of the Ponevezh Yeshiva in Bnei Brak and author of Michtav Me’Eliyahu, his essays on mussar and avodas Hashem.",
+            "Rabbi Eliyahu Eliezer Dessler (1892–1953) was mashgiach of the Ponevezh Yeshiva in Bnei Brak. His mussar teachings, gathered by his students, became the classic Michtav Me’Eliyahu.",
             "Avigail sets him in a dark hat against bright yellow, green and blue.",
         ],
     },
