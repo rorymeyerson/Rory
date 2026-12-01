@@ -64,7 +64,8 @@ PORTRAITS = [
         "image": "rabbi-jaeger",
         "alt": "Watercolor portrait of an older bearded man in a brown hat against pink, green and violet washes",
         "story": [
-            "A warm, smiling portrait in a brown hat, painted in a burst of pink, green and violet. It is one of Avigail’s most colorful pieces.",
+            "Rabbi Naftali Jaeger is the rosh yeshiva of Sh’or Yoshuv, the yeshiva serving the Far Rockaway and Five Towns community, founded by Rabbi Shlomo Freifeld.",
+            "Avigail paints him warm and smiling in a brown hat, in a burst of pink, green and violet. It is one of her most colorful portraits.",
         ],
     },
     {
