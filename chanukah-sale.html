@@ -207,10 +207,11 @@
         '<a class="btn btn-ghost" href="/commissions">Commission a portrait</a></div></div>';
       return;
     }
-    var days = Math.ceil((SALE_END - now) / 86400000);
+    var days = Math.floor((SALE_END - now) / 86400000); // whole days, matching the countdown bar
     var t = document.getElementById('ends-text');
-    if (t) t.textContent = days <= 1 ? 'Last day of the sale!' : 'Sale ends Friday, December 11 · ' + days + ' days left';
+    if (t) t.textContent = days < 1 ? 'Last day of the sale!' : 'Sale ends Friday, December 11 · ' + days + (days === 1 ? ' day' : ' days') + ' left';
   })();
   </script>
+  <script src="/assets/sale-countdown.js"></script>
 </body>
 </html>
