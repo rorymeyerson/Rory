@@ -1118,6 +1118,16 @@
        phone notches and rounded corners (the page uses viewport-fit=cover) */
     .nav-links a { white-space: nowrap; }
     .nav-inner { width: min(100% - 40px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), var(--max)); }
+    /* "Keep exploring" strip — each section page ends by pointing to the others */
+    .next-step { background: var(--paper); border-top: 1px solid var(--line); }
+    .next-step .section { padding-top: clamp(48px, 6vw, 72px); padding-bottom: clamp(48px, 6vw, 72px); }
+    .next-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .next-card { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; background: var(--paper-light); border: 1px solid var(--line); border-radius: 4px; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+    .next-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .next-card strong { font-family: "Newsreader", Georgia, serif; font-weight: 400; font-size: 1.45rem; }
+    .next-card span { color: var(--muted); font-size: .95rem; }
+    .next-card em { margin-top: 6px; font-style: normal; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--wine); }
+    @media (max-width: 760px) { .next-links { grid-template-columns: 1fr; } }
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://avigailmeyerson.com/#website","url":"https://avigailmeyerson.com/","name":"Art by Avigail","description":"Jewish fine art by Avigail Meyerson: Gedolim portraits, kesubahs, commissions and prints.","publisher":{"@id":"https://avigailmeyerson.com/#business"},"inLanguage":"en-US"},{"@type":"Organization","@id":"https://avigailmeyerson.com/#business","name":"Art by Avigail","alternateName":"Avigail Meyerson Fine Art","description":"Jewish fine art by Avigail Meyerson: Gedolim portraits, hand-painted kesubahs, original oil and watercolor paintings, custom commissions and fine-art prints shipped to the US and Canada.","url":"https://avigailmeyerson.com/","logo":"https://avigailmeyerson.com/assets/icon-512.png","image":"https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg","email":"meyersonavigail@gmail.com","telephone":"+1-848-373-6066","founder":{"@id":"https://avigailmeyerson.com/#avigail"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"}],"contactPoint":{"@type":"ContactPoint","contactType":"commissions and orders","email":"meyersonavigail@gmail.com","telephone":"+1-848-373-6066","availableLanguage":["English"]},"knowsAbout":["Jewish art","Judaica","Gedolim portraits","Kesubahs","Ketubah art"]},{"@type":"Person","@id":"https://avigailmeyerson.com/#avigail","name":"Avigail Meyerson","alternateName":"Avigail","jobTitle":"Jewish Fine Artist","description":"Avigail Meyerson is a Jewish fine artist from New Jersey who paints watercolor portraits of Gedolim and rabbanim, hand-painted kesubahs, Judaica and holy scenes such as the Kotel, in oil and watercolor.","url":"https://avigailmeyerson.com/about","image":"https://avigailmeyerson.com/assets/avigail-portrait.jpg","email":"mailto:meyersonavigail@gmail.com","telephone":"+1-848-373-6066","homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressRegion":"NJ","addressCountry":"US"}},"knowsAbout":["Jewish fine art","Judaica","Gedolim portraits","Portraits of rabbanim","Kesubah (ketubah) art","Watercolor painting","Oil painting","Portraiture","Paintings of the Kotel (Western Wall)"],"worksFor":{"@id":"https://avigailmeyerson.com/#business"}},{"@type":"ProfilePage","@id":"https://avigailmeyerson.com/about#webpage","url":"https://avigailmeyerson.com/about","name":"About Avigail Meyerson | Art by Avigail","description":"Meet Avigail Meyerson, an artist from New Jersey who paints portraits, holy scenes, Judaica and kesubahs in oil and watercolor.","isPartOf":{"@id":"https://avigailmeyerson.com/#website"},"about":{"@id":"https://avigailmeyerson.com/#avigail"},"breadcrumb":{"@id":"https://avigailmeyerson.com/about#breadcrumb"},"inLanguage":"en-US","primaryImageOfPage":{"@type":"ImageObject","url":"https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg"},"mainEntity":{"@id":"https://avigailmeyerson.com/#avigail"}},{"@type":"BreadcrumbList","@id":"https://avigailmeyerson.com/about#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avigailmeyerson.com/"},{"@type":"ListItem","position":2,"name":"About","item":"https://avigailmeyerson.com/about"}]}]}
@@ -1169,16 +1179,8 @@
         </div>
       </div>
     </section>
-
-
-
-    <section class="section" id="collection" aria-labelledby="collection-title">
-      <div class="collection-intro">
-        <div>
-          <p class="section-label">Selected paintings</p>
-          <h2 class="section-title" id="collection-title">Collection</h2>
-        </div>
-      </div>
+    <!-- Kept only for the commission form the page script expects; no artwork here (it lives on /collection) -->
+    <section class="section" id="collection" hidden>
 
       <div class="collection-tabs" aria-label="Browse collection categories">
         <button class="collection-tab" type="button" data-filter="watercolor" aria-pressed="true">Watercolor Portraits</button>
@@ -1189,189 +1191,6 @@
       </div>
 
       <div class="gallery wc-grid">
-        <figure class="art-card" data-category="commissions" hidden>
-          <button class="art-button no-image-zoom" type="button" data-src="assets/kanievsky-room.jpg" data-title="Rav Chaim Kanievsky" data-medium="Watercolor" data-gallery="assets/kanievsky-room.jpg|On the wall;assets/kanievsky/full.jpg|The full painting">
-            <span class="art-frame"><img src="assets/web/kanievsky-room.webp" alt="Framed watercolor of Rav Chaim Kanievsky, an elderly rabbi with a white beard and dark yarmulke bent over an open sefer, against sepia columns of Hebrew newspaper text, hanging in a light-oak frame above a wooden console in a bright living room" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Rav Chaim Kanievsky</h3>
-            <p>Bent over an open sefer, a life given wholly to Torah, set against sepia columns of Hebrew print.</p>
-            <span class="medium">Watercolor</span>
-            <div class="buy-row has-price"><span class="price">$1,800</span><button class="buy-now" type="button" data-product="original">Buy original</button></div>
-          </figcaption>
-        </figure>
-        <figure class="art-card" data-category="commissions" hidden>
-          <button class="art-button no-image-zoom" type="button" data-src="assets/sunshine-on-mountain.jpg" data-title="Stories of Our Mountain" data-medium="Watercolor" data-gallery="assets/sunshine-on-mountain.jpg|On the wall;assets/mountain/full.jpg|The full painting">
-            <span class="art-frame"><img src="assets/web/sunshine-on-mountain.webp" alt="Framed watercolor of the Temple beneath rainbow-colored beams of light, Hebrew text, mountains, and tiny figures, displayed in full above a beige sofa in a living room" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Stories of Our Mountain</h3>
-            <p>A profound expression of the enduring bond between Hashem and His people, revealed through the holiness of His chosen mountain and the eternal connection it represents.</p>
-            <span class="medium">Watercolor</span>
-            <div class="buy-row has-price"><span class="price">$1,800</span><button class="buy-now" type="button" data-product="original">Buy original</button></div>
-          </figcaption>
-        </figure>
-        <figure class="art-card" data-category="commissions" hidden>
-          <button class="art-button no-image-zoom" type="button" data-src="assets/ray-of-sunshine.jpg" data-title="Who Is For God" data-medium="Oil painting">
-            <span class="art-frame"><img src="assets/web/ray-of-sunshine.webp" alt="Framed oil painting of a radiant golden sunburst with Hebrew lettering and a figure in its glow against a deep blue mountain scene, signed Avigail and displayed in full on a white gallery wall under a spotlight" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Who Is For God</h3>
-            <p>A radiant golden glow rises through Hebrew lettering against a deep blue mountain scene.</p>
-            <span class="medium">Oil painting</span>
-            <div class="buy-row"><span class="sold-out">Sold</span></div>
-          </figcaption>
-        </figure>
-        <figure class="art-card" data-category="commissions" hidden>
-          <button class="art-button no-image-zoom" type="button" data-src="assets/kotel-commission-studio.webp" data-title="Radiance at the Western Wall" data-medium="Oil painting">
-            <span class="art-frame"><img src="assets/kotel-commission-studio.webp" alt="Framed painting of the Western Wall in golden light beneath a radiant blue sky, displayed in full on a white gallery wall under track lighting" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Radiance at the Western Wall</h3>
-            <p>Golden stone, gathered figures, and a sky opening into light.</p>
-            <span class="medium">Oil painting</span>
-            <div class="buy-row"><span class="sold-out">Sold</span></div>
-          </figcaption>
-        </figure>
-
-        <figure class="art-card" data-category="commissions" hidden>
-          <button class="art-button no-image-zoom" type="button" data-src="assets/oil-portrait-blue.jpg" data-title="Memories of Zaidy" data-medium="Oil painting">
-            <span class="art-frame"><img src="assets/web/oil-portrait-blue.webp" alt="Framed oil portrait of a smiling bearded man against blue brushwork, displayed above a wooden console in a living room with a vase and armchair" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Memories of Zaidy</h3>
-            <p>A warm expression emerges through layered, tactile strokes of blue and earth.</p>
-            <span class="medium">Oil painting</span>
-            <div class="buy-row"><span class="sold-out">Sold</span></div>
-          </figcaption>
-        </figure>
-
-        <figure class="art-card" data-category="commissions" hidden>
-          <button class="art-button" type="button" data-src="assets/father-and-daughter.jpg" data-title="Father and Daughter" data-medium="Oil painting">
-            <span class="art-frame"><img src="assets/web/father-and-daughter.webp" alt="Framed oil portrait displayed on a living-room wall, showing a smiling bearded father in a black hat holding his young daughter against a magenta-purple background" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Father and Daughter</h3>
-            <p>A joyful embrace rendered in expressive strokes of warm color.</p>
-            <span class="medium">Oil painting</span>
-            <div class="buy-row"><span class="sold-out">Sold</span></div>
-          </figcaption>
-        </figure>
-
-
-
-        <figure class="art-card" data-category="kesubahs" hidden>
-          <button class="art-button" type="button" data-src="assets/ketubah-cropped.jpg" data-title="River in the Valley" data-medium="Watercolor and ink">
-            <span class="art-frame"><img src="assets/web/ketubah-cropped.webp" alt="Framed Hebrew text surrounded by a watercolor landscape of hills, trees and a winding river" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>River in the Valley</h3>
-            <p>The words of the kesubah rest within a gentle landscape of hills, trees, and flowing water.</p>
-            <span class="medium">Watercolor and ink</span>
-            <div class="buy-row"><button class="buy-now" type="button" data-product="kesubah">Buy print</button></div>
-          </figcaption>
-        </figure>
-
-        <figure class="art-card" data-category="kesubahs" hidden>
-          <button class="art-button" type="button" data-src="assets/kesubah-mountains-cropped.jpg" data-title="River Rocks" data-medium="Watercolor and ink">
-            <span class="art-frame"><img src="assets/web/kesubah-mountains-cropped.webp" alt="Gold-framed kesubah with Hebrew text surrounded by watercolor mountains and a flowing stream" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>River Rocks</h3>
-            <p>The words of the kesubah are framed by layered mountain peaks, green valleys, and clear flowing water.</p>
-            <span class="medium">Watercolor and ink</span>
-            <div class="buy-row"><button class="buy-now" type="button" data-product="kesubah">Buy print</button></div>
-          </figcaption>
-        </figure>
-
-        <figure class="art-card" data-category="kesubahs" hidden>
-          <button class="art-button" type="button" data-src="assets/kesubah-trees-cropped.jpg" data-title="Canopy of Trees" data-medium="Watercolor and ink">
-            <span class="art-frame"><img src="assets/web/kesubah-trees-cropped.webp" alt="White-framed kesubah with Hebrew text surrounded by watercolor trees and leafy branches" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Canopy of Trees</h3>
-            <p>Watercolor branches and abundant greenery encircle the words of the kesubah.</p>
-            <span class="medium">Watercolor and ink</span>
-            <div class="buy-row"><button class="buy-now" type="button" data-product="kesubah">Buy print</button></div>
-          </figcaption>
-        </figure>
-
-        <figure class="art-card" data-category="watercolor">
-          <button class="art-button" type="button" data-src="assets/chafetz-chaim.jpg" data-title="Chafetz Chaim" data-medium="Watercolor">
-            <span class="art-frame"><img src="assets/web/chafetz-chaim.webp" alt="Watercolor portrait of the Chafetz Chaim, an elderly rabbi with a white beard and dark yarmulke, over green and orange washes" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Chafetz Chaim</h3>
-            <span class="medium">Watercolor</span>
-            <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
-          </figcaption>
-        </figure>
-
-        <figure class="art-card" data-category="watercolor">
-          <button class="art-button" type="button" data-src="assets/rebbe-of-slonim-cropped.jpg" data-title="Nesivos Shalom" data-medium="Watercolor">
-            <span class="art-frame"><img src="assets/web/rebbe-of-slonim-cropped.webp" alt="Watercolor portrait of the Nesivos Shalom, a bearded rabbi in a black hat and glasses, over orange and green washes" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Nesivos Shalom</h3>
-            <span class="medium">Watercolor</span>
-            <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
-          </figcaption>
-        </figure>
-
-        <figure class="art-card" data-category="watercolor">
-          <button class="art-button" type="button" data-src="assets/rabbi-lopiansky.jpg" data-title="Rabbi Lopiansky" data-medium="Watercolor">
-            <span class="art-frame"><img src="assets/web/rabbi-lopiansky.webp" alt="Watercolor portrait of a bearded man with glasses wearing a blue striped shirt" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Rabbi Lopiansky</h3>
-            <span class="medium">Watercolor</span>
-            <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
-          </figcaption>
-        </figure>
-
-        <figure class="art-card" data-category="watercolor">
-          <button class="art-button" type="button" data-src="assets/rabbi-dessler.jpg" data-title="Rabbi Dessler" data-medium="Watercolor">
-            <span class="art-frame"><img src="assets/web/rabbi-dessler.webp" alt="Watercolor portrait of a bearded man in a dark hat against yellow, green and blue washes" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Rabbi Dessler</h3>
-            <span class="medium">Watercolor</span>
-            <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
-          </figcaption>
-        </figure>
-
-        <figure class="art-card" data-category="watercolor">
-          <button class="art-button" type="button" data-src="assets/rabbi-jaeger.jpg" data-title="Rabbi Jaeger" data-medium="Watercolor">
-            <span class="art-frame"><img src="assets/web/rabbi-jaeger.webp" alt="Watercolor portrait of an older bearded man in a brown hat against pink, green and violet washes" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Rabbi Jaeger</h3>
-            <span class="medium">Watercolor</span>
-            <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
-          </figcaption>
-        </figure>
-
-        <figure class="art-card" data-category="watercolor">
-          <button class="art-button" type="button" data-src="assets/new-watercolor-portrait.jpg" data-title="Rabbi Shmuelevitz" data-medium="Watercolor">
-            <span class="art-frame"><img src="assets/web/new-watercolor-portrait.webp" alt="Watercolor portrait of a bearded man in a black hat resting his cheek on his hand against teal-blue washes" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Rabbi Shmuelevitz</h3>
-            <span class="medium">Watercolor</span>
-            <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
-          </figcaption>
-        </figure>
-
-        <figure class="art-card" data-category="watercolor">
-          <button class="art-button" type="button" data-src="assets/rabbi-feinstein.jpg" data-title="Rabbi Moshe Feinstein" data-medium="Watercolor">
-            <span class="art-frame"><img src="assets/web/rabbi-feinstein.webp" alt="Watercolor portrait of an elderly rabbi with a white beard and black yarmulke, pen in hand over an open book, against loose green washes" loading="lazy" decoding="async" /></span>
-          </button>
-          <figcaption class="card-copy">
-            <h3>Rabbi Moshe Feinstein</h3>
-            <span class="medium">Watercolor</span>
-            <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
-          </figcaption>
-        </figure>
       </div>
 
       <div class="commission-panel" id="commissions" hidden>
@@ -1446,38 +1265,13 @@
       </div>
     </section>
 
-    <section class="faq-wrap" id="faq" aria-labelledby="faq-title">
-      <div class="section faq-grid">
-        <div>
-          <p class="section-label">Questions</p>
-          <h2 class="section-title" id="faq-title">Frequently asked</h2>
-        </div>
-        <div class="faq-list">
-          <!-- Keep these answers in step with PRODUCTS / SHOP in the script and api/_shop.js -->
-          <details>
-            <summary>What print sizes and prices are there?</summary>
-            <p>Watercolor portrait prints come in four sizes: 10 × 14 in ($50), 14 × 20 in ($80), 18 × 26 in ($140) and 26 × 38 in ($220). Prints are unframed. Kesubah prints are 12 × 18 in ($300) and are on the <a href="/kesubahs">Kesubahs</a> page. All prices are in US dollars. <a href="/prints" data-hero-tab="prints">See the prints</a>.</p>
-          </details>
-          <details>
-            <summary>Where do prints ship, and what does shipping cost?</summary>
-            <p>Prints ship to the United States and Canada. Shipping is free on orders of $100 or more; under $100, shipping is a flat $10. You enter your shipping address at checkout.</p>
-          </details>
-          <details>
-            <summary>Can I order more than one print?</summary>
-            <p>Yes. Choose a quantity (up to 5 copies) in the order window. To order two different portraits, check out once for each.</p>
-          </details>
-          <details>
-            <summary>How do names and dates go on a kesubah?</summary>
-            <p>Kesubah prints come as pictured, with space for your names and dates to be added later. For your own colors or landscape, <a href="/commissions" data-open-commission-form>request a custom kesubah</a> and Avigail will paint one for you. Commissions take 3–4 weeks, depending on size.</p>
-          </details>
-          <details>
-            <summary>Does Avigail accept commissions?</summary>
-            <p>Yes: custom kesubahs and oil paintings, from portraits of parents and grandparents to places that matter to you. <a href="/commissions" data-open-commission-form>Send a request</a> with your idea and photos, or <a href="/commissions" data-book-call>book a call</a> to talk it through first.</p>
-          </details>
-          <details>
-            <summary>Can original paintings be shipped?</summary>
-            <p>Yes. Original artwork can be shipped.</p>
-          </details>
+    <section class="next-step" aria-labelledby="next-title">
+      <div class="section">
+        <p class="section-label" id="next-title">Keep exploring</p>
+        <div class="next-links">
+          <a class="next-card" href="/collection"><strong>Collection</strong><span>Original oils, watercolors and kesubahs</span><em>See the collection &rarr;</em></a>
+          <a class="next-card" href="/commissions"><strong>Commission a piece</strong><span>A painting or kesubah made for you</span><em>Start a commission &rarr;</em></a>
+          <a class="next-card" href="/prints"><strong>Prints</strong><span>Watercolor portraits from $50</span><em>Shop prints &rarr;</em></a>
         </div>
       </div>
     </section>
@@ -1493,6 +1287,13 @@
     <p class="contact-note">Or reach Avigail directly: email <a href="mailto:meyersonavigail@gmail.com">meyersonavigail@gmail.com</a> or call / WhatsApp <a href="tel:+18483736066">+1 848 373 6066</a>.</p>
     <div class="footer-line" aria-hidden="true"></div>
     <p class="footer-legal">&copy; <span id="copyright-year">2026</span> Avigail Meyerson &middot; Art by Avigail. All artwork shown on this site is the original work of Avigail Meyerson and is protected by copyright. No image, artwork, or content from this site may be reproduced, downloaded, distributed, or used for personal or commercial purposes without her prior written permission.</p>
+  <script>
+    // The About page has no gallery or form: let in-page shortcuts link to their own pages instead
+    document.querySelectorAll('[data-book-call],[data-open-commission-form],[data-open-commissions],[data-hero-tab]').forEach(function (a) {
+      ['data-book-call','data-open-commission-form','data-open-commissions','data-hero-tab'].forEach(function (k) { a.removeAttribute(k); });
+      if (a.getAttribute('href') && a.getAttribute('href').charAt(0) === '#') a.setAttribute('href', '/commissions');
+    });
+  </script>
     <script>try{document.getElementById('copyright-year').textContent=new Date().getFullYear();}catch(e){}</script>
   </footer>
 
@@ -1661,7 +1462,7 @@
       let current = null;
       navMap.forEach(([id, sel]) => {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= y) current = sel;
+        if (el && !el.hidden && el.offsetTop <= y) current = sel;
       });
       if (current === 'collection') {
         const pressed = document.querySelector('.collection-tab[aria-pressed="true"]');
