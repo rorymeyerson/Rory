@@ -559,6 +559,11 @@
     }
     .lightbox-meta strong { color: white; font-weight: 500; }
 
+    .order-buy-now { display: block; width: 100%; margin-top: 10px; padding: 10px; background: none; border: 0; color: var(--muted); font: 500 .92rem/1.2 "DM Sans", sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .order-buy-now:hover { color: var(--ink); }
+    .order-buy-now[hidden] { display: none; }
+    .card-copy h3 a { color: inherit; text-decoration: none; }
+    .card-copy h3 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
     .print-dialog {
       width: min(980px, calc(100vw - 32px));
       max-width: none;
@@ -1118,10 +1123,21 @@
        phone notches and rounded corners (the page uses viewport-fit=cover) */
     .nav-links a { white-space: nowrap; }
     .nav-inner { width: min(100% - 40px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px), var(--max)); }
+    /* "Keep exploring" strip — each section page ends by pointing to the others */
+    .next-step { background: var(--paper); border-top: 1px solid var(--line); }
+    .next-step .section { padding-top: clamp(48px, 6vw, 72px); padding-bottom: clamp(48px, 6vw, 72px); }
+    .next-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+    .next-card { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; background: var(--paper-light); border: 1px solid var(--line); border-radius: 4px; text-decoration: none; color: var(--ink); transition: border-color .2s, transform .2s; }
+    .next-card:hover { border-color: var(--gold); transform: translateY(-2px); }
+    .next-card strong { font-family: "Newsreader", Georgia, serif; font-weight: 400; font-size: 1.45rem; }
+    .next-card span { color: var(--muted); font-size: .95rem; }
+    .next-card em { margin-top: 6px; font-style: normal; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--wine); }
+    @media (max-width: 760px) { .next-links { grid-template-columns: 1fr; } }
   </style>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://avigailmeyerson.com/#website","url":"https://avigailmeyerson.com/","name":"Art by Avigail","description":"Jewish fine art by Avigail Meyerson: Gedolim portraits, kesubahs, commissions and prints.","publisher":{"@id":"https://avigailmeyerson.com/#business"},"inLanguage":"en-US"},{"@type":"Organization","@id":"https://avigailmeyerson.com/#business","name":"Art by Avigail","alternateName":"Avigail Meyerson Fine Art","description":"Jewish fine art by Avigail Meyerson: Gedolim portraits, hand-painted kesubahs, original oil and watercolor paintings, custom commissions and fine-art prints shipped to the US and Canada.","url":"https://avigailmeyerson.com/","logo":"https://avigailmeyerson.com/assets/icon-512.png","image":"https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg","email":"meyersonavigail@gmail.com","telephone":"+1-848-373-6066","founder":{"@id":"https://avigailmeyerson.com/#avigail"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"}],"contactPoint":{"@type":"ContactPoint","contactType":"commissions and orders","email":"meyersonavigail@gmail.com","telephone":"+1-848-373-6066","availableLanguage":["English"]},"knowsAbout":["Jewish art","Judaica","Gedolim portraits","Kesubahs","Ketubah art"],"makesOffer":[{"@type":"Offer","itemOffered":{"@id":"https://avigailmeyerson.com/commissions#custom-kesubah"}},{"@type":"Offer","itemOffered":{"@id":"https://avigailmeyerson.com/commissions#custom-painting"}},{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":50,"highPrice":220,"itemOffered":{"@type":"Product","name":"Gedolim watercolor portrait prints","url":"https://avigailmeyerson.com/prints"}},{"@type":"Offer","price":300,"priceCurrency":"USD","itemOffered":{"@type":"Product","name":"Kesubah prints","url":"https://avigailmeyerson.com/kesubahs"}}]},{"@type":"Person","@id":"https://avigailmeyerson.com/#avigail","name":"Avigail Meyerson","alternateName":"Avigail","jobTitle":"Jewish Fine Artist","description":"Avigail Meyerson is a Jewish fine artist from New Jersey who paints watercolor portraits of Gedolim and rabbanim, hand-painted kesubahs, Judaica and holy scenes such as the Kotel, in oil and watercolor.","url":"https://avigailmeyerson.com/about","image":"https://avigailmeyerson.com/assets/avigail-portrait.jpg","email":"mailto:meyersonavigail@gmail.com","telephone":"+1-848-373-6066","homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressRegion":"NJ","addressCountry":"US"}},"knowsAbout":["Jewish fine art","Judaica","Gedolim portraits","Portraits of rabbanim","Kesubah (ketubah) art","Watercolor painting","Oil painting","Portraiture","Paintings of the Kotel (Western Wall)"],"worksFor":{"@id":"https://avigailmeyerson.com/#business"}},{"@type":"WebPage","@id":"https://avigailmeyerson.com/#webpage","url":"https://avigailmeyerson.com/","name":"Art by Avigail | Jewish Portraits & Holy Scenes","description":"Discover Art by Avigail: expressive Jewish portraiture, holy scenes, and sacred imagery in original oil paintings and watercolors.","isPartOf":{"@id":"https://avigailmeyerson.com/#website"},"about":{"@id":"https://avigailmeyerson.com/#business"},"breadcrumb":{"@id":"https://avigailmeyerson.com/#breadcrumb"},"inLanguage":"en-US","primaryImageOfPage":{"@type":"ImageObject","url":"https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg"},"mainEntity":{"@id":"https://avigailmeyerson.com/#business"}},{"@type":"BreadcrumbList","@id":"https://avigailmeyerson.com/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avigailmeyerson.com/"}]},{"provider":{"@id":"https://avigailmeyerson.com/#business"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"}],"url":"https://avigailmeyerson.com/commissions","@type":"Service","@id":"https://avigailmeyerson.com/commissions#custom-kesubah","name":"Custom hand-painted kesubah","serviceType":"Custom kesubah (ketubah) commission","description":"A one-of-a-kind kesubah: the words of your kesubah surrounded by a hand-painted watercolor landscape chosen together with you, such as rivers, mountains, trees or a place that holds meaning for you as a couple. Starts with a conversation and a sketch for your approval; commissions take 3–4 weeks depending on size.","image":"https://avigailmeyerson.com/assets/kesubah-mountains.jpg"},{"provider":{"@id":"https://avigailmeyerson.com/#business"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"}],"url":"https://avigailmeyerson.com/commissions","@type":"Service","@id":"https://avigailmeyerson.com/commissions#custom-painting","name":"Custom oil painting and portrait commission","serviceType":"Custom portrait and Judaica painting commission","description":"Commission an original oil painting by hand, from a portrait of a parent, grandparent or rav to the Kotel at sunrise. Designed with you, from size and composition to color, with a sketch for your approval first. Commissions take 3–4 weeks depending on size.","image":"https://avigailmeyerson.com/assets/oil-portrait-blue.jpg"},{"@type":"FAQPage","@id":"https://avigailmeyerson.com/#faq","mainEntity":[{"@type":"Question","name":"What print sizes and prices are there?","acceptedAnswer":{"@type":"Answer","text":"Watercolor portrait prints come in four sizes: 10 × 14 in ($50), 14 × 20 in ($80), 18 × 26 in ($140) and 26 × 38 in ($220). Prints are unframed. Kesubah prints are 12 × 18 in ($300) and are on the Kesubahs page. All prices are in US dollars. See the prints."}},{"@type":"Question","name":"Where do prints ship, and what does shipping cost?","acceptedAnswer":{"@type":"Answer","text":"Prints ship to the United States and Canada. Shipping is free on orders of $100 or more; under $100, shipping is a flat $10. You enter your shipping address at checkout."}},{"@type":"Question","name":"Can I order more than one print?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a quantity (up to 5 copies) in the order window. To order two different portraits, check out once for each."}},{"@type":"Question","name":"How do names and dates go on a kesubah?","acceptedAnswer":{"@type":"Answer","text":"Kesubah prints come as pictured, with space for your names and dates to be added later. For your own colors or landscape, request a custom kesubah and Avigail will paint one for you. Commissions take 3–4 weeks, depending on size."}},{"@type":"Question","name":"Does Avigail accept commissions?","acceptedAnswer":{"@type":"Answer","text":"Yes: custom kesubahs and oil paintings, from portraits of parents and grandparents to places that matter to you. Send a request with your idea and photos, or book a call to talk it through first."}},{"@type":"Question","name":"Can original paintings be shipped?","acceptedAnswer":{"@type":"Answer","text":"Yes. Original artwork can be shipped."}}]}]}
+  {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://avigailmeyerson.com/#website","url":"https://avigailmeyerson.com/","name":"Art by Avigail","description":"Jewish fine art by Avigail Meyerson: Gedolim portraits, kesubahs, commissions and prints.","publisher":{"@id":"https://avigailmeyerson.com/#business"},"inLanguage":"en-US"},{"@type":"Organization","@id":"https://avigailmeyerson.com/#business","name":"Art by Avigail","alternateName":"Avigail Meyerson Fine Art","description":"Jewish fine art by Avigail Meyerson: Gedolim portraits, hand-painted kesubahs, original oil and watercolor paintings, custom commissions and fine-art prints shipped to the US and Canada.","url":"https://avigailmeyerson.com/","logo":"https://avigailmeyerson.com/assets/icon-512.png","image":"https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg","email":"meyersonavigail@gmail.com","telephone":"+1-848-373-6066","founder":{"@id":"https://avigailmeyerson.com/#avigail"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"}],"contactPoint":{"@type":"ContactPoint","contactType":"commissions and orders","email":"meyersonavigail@gmail.com","telephone":"+1-848-373-6066","availableLanguage":["English"]},"knowsAbout":["Jewish art","Judaica","Gedolim portraits","Kesubahs","Ketubah art"],"makesOffer":[{"@type":"Offer","itemOffered":{"@id":"https://avigailmeyerson.com/commissions#custom-kesubah"}},{"@type":"Offer","itemOffered":{"@id":"https://avigailmeyerson.com/commissions#custom-painting"}},{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":50,"highPrice":220,"itemOffered":{"@type":"Product","name":"Gedolim watercolor portrait prints","url":"https://avigailmeyerson.com/prints"}},{"@type":"Offer","price":300,"priceCurrency":"USD","itemOffered":{"@type":"Product","name":"Kesubah prints","url":"https://avigailmeyerson.com/kesubahs"}}]},{"@type":"Person","@id":"https://avigailmeyerson.com/#avigail","name":"Avigail Meyerson","alternateName":"Avigail","jobTitle":"Jewish Fine Artist","description":"Avigail Meyerson is a Jewish fine artist from New Jersey who paints watercolor portraits of Gedolim and rabbanim, hand-painted kesubahs, Judaica and holy scenes such as the Kotel, in oil and watercolor.","url":"https://avigailmeyerson.com/about","image":"https://avigailmeyerson.com/assets/avigail-portrait.jpg","email":"mailto:meyersonavigail@gmail.com","telephone":"+1-848-373-6066","homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressRegion":"NJ","addressCountry":"US"}},"knowsAbout":["Jewish fine art","Judaica","Gedolim portraits","Portraits of rabbanim","Kesubah (ketubah) art","Watercolor painting","Oil painting","Portraiture","Paintings of the Kotel (Western Wall)"],"worksFor":{"@id":"https://avigailmeyerson.com/#business"}},{"@type":"WebPage","@id":"https://avigailmeyerson.com/#webpage","url":"https://avigailmeyerson.com/","name":"Art by Avigail | Jewish Portraits & Holy Scenes","description":"Discover Art by Avigail: expressive Jewish portraiture, holy scenes, and sacred imagery in original oil paintings and watercolors.","isPartOf":{"@id":"https://avigailmeyerson.com/#website"},"about":{"@id":"https://avigailmeyerson.com/#business"},"breadcrumb":{"@id":"https://avigailmeyerson.com/#breadcrumb"},"inLanguage":"en-US","primaryImageOfPage":{"@type":"ImageObject","url":"https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg"},"mainEntity":{"@id":"https://avigailmeyerson.com/#business"}},{"@type":"BreadcrumbList","@id":"https://avigailmeyerson.com/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avigailmeyerson.com/"}]},{"provider":{"@id":"https://avigailmeyerson.com/#business"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"}],"url":"https://avigailmeyerson.com/commissions","@type":"Service","@id":"https://avigailmeyerson.com/commissions#custom-kesubah","name":"Custom hand-painted kesubah","serviceType":"Custom kesubah (ketubah) commission","description":"A one-of-a-kind kesubah: the words of your kesubah surrounded by a hand-painted watercolor landscape chosen together with you, such as rivers, mountains, trees or a place that holds meaning for you as a couple. Starts with a conversation and a sketch for your approval; commissions take 3–4 weeks depending on size.","image":"https://avigailmeyerson.com/assets/kesubah-mountains.jpg"},{"provider":{"@id":"https://avigailmeyerson.com/#business"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"}],"url":"https://avigailmeyerson.com/commissions","@type":"Service","@id":"https://avigailmeyerson.com/commissions#custom-painting","name":"Custom oil painting and portrait commission","serviceType":"Custom portrait and Judaica painting commission","description":"Commission an original oil painting by hand, from a portrait of a parent, grandparent or rav to the Kotel at sunrise. Designed with you, from size and composition to color, with a sketch for your approval first. Commissions take 3–4 weeks depending on size.","image":"https://avigailmeyerson.com/assets/oil-portrait-blue.jpg"},{"@type":"FAQPage","@id":"https://avigailmeyerson.com/#faq","mainEntity":[{"@type":"Question","name":"What print sizes and prices are there?","acceptedAnswer":{"@type":"Answer","text":"Watercolor portrait prints come in four sizes: 10 × 14 in ($50), 14 × 20 in ($80), 18 × 26 in ($140) and 26 × 38 in ($220). Prints are unframed. Kesubah prints are 12 × 18 in ($300) and are on the Kesubahs page. All prices are in US dollars. See the prints."}},{"@type":"Question","name":"Where do prints ship, and what does shipping cost?","acceptedAnswer":{"@type":"Answer","text":"Prints ship to the United States and Canada. Shipping is free on orders of $100 or more; under $100, shipping is a flat $10. You enter your shipping address at checkout."}},{"@type":"Question","name":"Can I order more than one print?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add as many prints as you like to your cart, up to 5 copies of each, and check out once. Orders of $100 or more ship free."}},{"@type":"Question","name":"How do names and dates go on a kesubah?","acceptedAnswer":{"@type":"Answer","text":"Kesubah prints come as pictured, with space for your names and dates to be added later. For your own colors or landscape, request a custom kesubah and Avigail will paint one for you. Commissions take 3–4 weeks, depending on size."}},{"@type":"Question","name":"Does Avigail accept commissions?","acceptedAnswer":{"@type":"Answer","text":"Yes: custom kesubahs and oil paintings, from portraits of parents and grandparents to places that matter to you. Send a request with your idea and photos, or book a call to talk it through first."}},{"@type":"Question","name":"Can original paintings be shipped?","acceptedAnswer":{"@type":"Answer","text":"Yes. Original artwork can be shipped."}}]}]}
   </script>
+  <script src="/assets/cart.js"></script>
 </head>
 <body>
   <header class="site-nav" id="site-nav">
@@ -1130,6 +1146,7 @@
         <span class="nav-sig-by">Art by</span>
         <img src="assets/web/avigail-logo.webp" alt="" width="986" height="429" />
       </a>
+      <a class="nav-cart-mobile" href="/cart" data-cart-link hidden>Cart<span class="cart-count" data-cart-count>0</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -1140,6 +1157,7 @@
         <a href="/prints" data-open-tab="prints">Prints</a>
         <a href="/commissions" data-open-tab="commission-info">Commission</a>
         <a class="nav-sale" href="/chanukah-sale" data-chanukah>Chanukah Sale</a>
+        <a class="nav-cart" href="/cart" data-cart-link hidden>Cart<span class="cart-count" data-cart-count>0</span></a>
         <a class="nav-cta" href="/commissions" data-book-call>Book a call</a>
       </nav>
     </div>
@@ -1194,7 +1212,7 @@
       </div>
 
       <div class="collection-tabs" aria-label="Browse collection categories">
-        <button class="collection-tab" type="button" data-filter="watercolor" aria-pressed="true">Watercolor Portraits</button>
+        <button class="collection-tab" type="button" data-filter="watercolor" aria-pressed="true">Gedolim Portraits</button>
         <button class="collection-tab" type="button" data-filter="commissions" aria-pressed="false">Originals</button>
         <button class="collection-tab" type="button" data-filter="kesubahs" aria-pressed="false">Kesubahs</button>
         <button class="collection-tab" type="button" data-filter="prints" aria-pressed="false">Prints</button>
@@ -1209,7 +1227,7 @@
           <figcaption class="card-copy">
             <h3>Rav Chaim Kanievsky</h3>
             <p>Bent over an open sefer, a life given wholly to Torah, set against sepia columns of Hebrew print.</p>
-            <span class="medium">Watercolor</span>
+            <span class="medium">Gedolim Portraits · Watercolor</span>
             <div class="buy-row has-price"><span class="price">$1,800</span><button class="buy-now" type="button" data-product="original">Buy original</button></div>
           </figcaption>
         </figure>
@@ -1231,7 +1249,7 @@
           <figcaption class="card-copy">
             <h3>Who Is For God</h3>
             <p>A radiant golden glow rises through Hebrew lettering against a deep blue mountain scene.</p>
-            <span class="medium">Oil painting</span>
+            <span class="medium">Oil Paintings</span>
             <div class="buy-row"><span class="sold-out">Sold</span></div>
           </figcaption>
         </figure>
@@ -1242,7 +1260,7 @@
           <figcaption class="card-copy">
             <h3>Radiance at the Western Wall</h3>
             <p>Golden stone, gathered figures, and a sky opening into light.</p>
-            <span class="medium">Oil painting</span>
+            <span class="medium">Oil Paintings</span>
             <div class="buy-row"><span class="sold-out">Sold</span></div>
           </figcaption>
         </figure>
@@ -1254,7 +1272,7 @@
           <figcaption class="card-copy">
             <h3>Memories of Zaidy</h3>
             <p>A warm expression emerges through layered, tactile strokes of blue and earth.</p>
-            <span class="medium">Oil painting</span>
+            <span class="medium">Portraits · Oil</span>
             <div class="buy-row"><span class="sold-out">Sold</span></div>
           </figcaption>
         </figure>
@@ -1266,7 +1284,7 @@
           <figcaption class="card-copy">
             <h3>Father and Daughter</h3>
             <p>A joyful embrace rendered in expressive strokes of warm color.</p>
-            <span class="medium">Oil painting</span>
+            <span class="medium">Portraits · Oil</span>
             <div class="buy-row"><span class="sold-out">Sold</span></div>
           </figcaption>
         </figure>
@@ -1280,7 +1298,7 @@
           <figcaption class="card-copy">
             <h3>River in the Valley</h3>
             <p>The words of the kesubah rest within a gentle landscape of hills, trees, and flowing water.</p>
-            <span class="medium">Watercolor and ink</span>
+            <span class="medium">Kesubahs · Watercolor and ink</span>
             <div class="buy-row"><button class="buy-now" type="button" data-product="kesubah">Buy print</button></div>
           </figcaption>
         </figure>
@@ -1292,7 +1310,7 @@
           <figcaption class="card-copy">
             <h3>River Rocks</h3>
             <p>The words of the kesubah are framed by layered mountain peaks, green valleys, and clear flowing water.</p>
-            <span class="medium">Watercolor and ink</span>
+            <span class="medium">Kesubahs · Watercolor and ink</span>
             <div class="buy-row"><button class="buy-now" type="button" data-product="kesubah">Buy print</button></div>
           </figcaption>
         </figure>
@@ -1304,7 +1322,7 @@
           <figcaption class="card-copy">
             <h3>Canopy of Trees</h3>
             <p>Watercolor branches and abundant greenery encircle the words of the kesubah.</p>
-            <span class="medium">Watercolor and ink</span>
+            <span class="medium">Kesubahs · Watercolor and ink</span>
             <div class="buy-row"><button class="buy-now" type="button" data-product="kesubah">Buy print</button></div>
           </figcaption>
         </figure>
@@ -1314,8 +1332,8 @@
             <span class="art-frame"><img src="assets/web/chafetz-chaim.webp" alt="Watercolor portrait of the Chafetz Chaim, an elderly rabbi with a white beard and dark yarmulke, over green and orange washes" loading="lazy" decoding="async" /></span>
           </button>
           <figcaption class="card-copy">
-            <h3>Chafetz Chaim</h3>
-            <span class="medium">Watercolor</span>
+            <h3><a href="/portraits/chafetz-chaim">Chafetz Chaim</a></h3>
+            <span class="medium">Gedolim Portraits · Watercolor</span>
             <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
           </figcaption>
         </figure>
@@ -1325,8 +1343,8 @@
             <span class="art-frame"><img src="assets/web/rebbe-of-slonim-cropped.webp" alt="Watercolor portrait of the Nesivos Shalom, a bearded rabbi in a black hat and glasses, over orange and green washes" loading="lazy" decoding="async" /></span>
           </button>
           <figcaption class="card-copy">
-            <h3>Nesivos Shalom</h3>
-            <span class="medium">Watercolor</span>
+            <h3><a href="/portraits/nesivos-shalom">Nesivos Shalom</a></h3>
+            <span class="medium">Gedolim Portraits · Watercolor</span>
             <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
           </figcaption>
         </figure>
@@ -1336,8 +1354,8 @@
             <span class="art-frame"><img src="assets/web/rabbi-lopiansky.webp" alt="Watercolor portrait of a bearded man with glasses wearing a blue striped shirt" loading="lazy" decoding="async" /></span>
           </button>
           <figcaption class="card-copy">
-            <h3>Rabbi Lopiansky</h3>
-            <span class="medium">Watercolor</span>
+            <h3><a href="/portraits/rabbi-lopiansky">Rabbi Lopiansky</a></h3>
+            <span class="medium">Gedolim Portraits · Watercolor</span>
             <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
           </figcaption>
         </figure>
@@ -1347,8 +1365,8 @@
             <span class="art-frame"><img src="assets/web/rabbi-dessler.webp" alt="Watercolor portrait of a bearded man in a dark hat against yellow, green and blue washes" loading="lazy" decoding="async" /></span>
           </button>
           <figcaption class="card-copy">
-            <h3>Rabbi Dessler</h3>
-            <span class="medium">Watercolor</span>
+            <h3><a href="/portraits/rabbi-dessler">Rabbi Dessler</a></h3>
+            <span class="medium">Gedolim Portraits · Watercolor</span>
             <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
           </figcaption>
         </figure>
@@ -1358,8 +1376,8 @@
             <span class="art-frame"><img src="assets/web/rabbi-jaeger.webp" alt="Watercolor portrait of an older bearded man in a brown hat against pink, green and violet washes" loading="lazy" decoding="async" /></span>
           </button>
           <figcaption class="card-copy">
-            <h3>Rabbi Jaeger</h3>
-            <span class="medium">Watercolor</span>
+            <h3><a href="/portraits/rabbi-jaeger">Rabbi Jaeger</a></h3>
+            <span class="medium">Gedolim Portraits · Watercolor</span>
             <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
           </figcaption>
         </figure>
@@ -1369,8 +1387,8 @@
             <span class="art-frame"><img src="assets/web/new-watercolor-portrait.webp" alt="Watercolor portrait of a bearded man in a black hat resting his cheek on his hand against teal-blue washes" loading="lazy" decoding="async" /></span>
           </button>
           <figcaption class="card-copy">
-            <h3>Rabbi Shmuelevitz</h3>
-            <span class="medium">Watercolor</span>
+            <h3><a href="/portraits/rabbi-shmuelevitz">Rabbi Shmuelevitz</a></h3>
+            <span class="medium">Gedolim Portraits · Watercolor</span>
             <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
           </figcaption>
         </figure>
@@ -1380,8 +1398,8 @@
             <span class="art-frame"><img src="assets/web/rabbi-feinstein.webp" alt="Watercolor portrait of an elderly rabbi with a white beard and black yarmulke, pen in hand over an open book, against loose green washes" loading="lazy" decoding="async" /></span>
           </button>
           <figcaption class="card-copy">
-            <h3>Rabbi Moshe Feinstein</h3>
-            <span class="medium">Watercolor</span>
+            <h3><a href="/portraits/rabbi-moshe-feinstein">Rabbi Moshe Feinstein</a></h3>
+            <span class="medium">Gedolim Portraits · Watercolor</span>
             <div class="buy-row"><button class="buy-now" type="button">Buy print</button></div>
           </figcaption>
         </figure>
@@ -1477,7 +1495,7 @@
           </details>
           <details>
             <summary>Can I order more than one print?</summary>
-            <p>Yes. Choose a quantity (up to 5 copies) in the order window. To order two different portraits, check out once for each.</p>
+            <p>Yes. Add as many prints as you like to your <a href="/cart">cart</a>, up to 5 copies of each, and check out once. Orders of $100 or more ship free.</p>
           </details>
           <details>
             <summary>How do names and dates go on a kesubah?</summary>
@@ -1559,7 +1577,8 @@
             </div>
           </div>
           <div class="order-summary" id="order-summary" aria-live="polite"></div>
-          <button class="order-submit" type="submit">Continue to secure checkout</button>
+          <button class="order-submit" type="submit">Add to cart</button>
+          <button class="order-buy-now" type="button">Or buy this print now</button>
           <p class="payment-note">Next you'll enter your card and shipping address on Stripe's secure checkout. All prices are in US dollars.</p>
           <p class="payment-note" id="order-error" hidden></p>
         </form>
@@ -1674,7 +1693,7 @@
       let current = null;
       navMap.forEach(([id, sel]) => {
         const el = document.getElementById(id);
-        if (el && el.offsetTop <= y) current = sel;
+        if (el && !el.hidden && el.offsetTop <= y) current = sel;
       });
       if (current === 'collection') {
         const pressed = document.querySelector('.collection-tab[aria-pressed="true"]');
@@ -2010,6 +2029,7 @@
     const confirmationDialog = document.getElementById('confirmation-dialog');
     let selectedArtwork = '';
     let selectedImage = '';
+    let selectedThumb = '';
 
     const PRODUCTS = {
       watercolor: {
@@ -2059,7 +2079,7 @@
       qtyField.querySelector('[data-step="1"]').disabled = qty >= SHOP.maxQty;
       if (!size) {
         orderSummary.innerHTML = '<span class="hint">Choose a size to see your total.</span>';
-        orderSubmit.textContent = 'Continue to secure checkout';
+        orderSubmit.textContent = selectedProduct === 'original' ? 'Continue to secure checkout' : 'Add to cart';
         return;
       }
       const isOriginal = selectedProduct === 'original';
@@ -2073,7 +2093,7 @@
         `<div class="row total"><span>Subtotal</span><span>${usd(item)}</span></div>`,
       ];
       orderSummary.innerHTML = rows.join('');
-      orderSubmit.textContent = 'Continue to secure checkout';
+      orderSubmit.textContent = selectedProduct === 'original' ? 'Continue to secure checkout' : 'Add to cart';
     }
     qtyField.addEventListener('click', e => {
       const b = e.target.closest('[data-step]'); if (!b) return;
@@ -2117,6 +2137,7 @@
       selectedProduct = product;
       selectedArtwork = button.dataset.title;
       selectedImage = button.dataset.src;
+      selectedThumb = thumb.currentSrc || thumb.src;
       printImage.src = button.dataset.src;
       printImage.alt = thumb.alt;
       printArtworkName.textContent = selectedArtwork;
@@ -2140,9 +2161,10 @@
         `<button type="button" data-value="${size}|${price}" aria-pressed="false"><b>$${price.toLocaleString('en-US')}</b>${size} in</button>`).join('');
       orderError.hidden = true;
       orderSubmit.disabled = false;
-      orderSubmit.textContent = 'Continue to secure checkout';
+      orderSubmit.textContent = selectedProduct === 'original' ? 'Continue to secure checkout' : 'Add to cart';
       qty = 1;
       qtyField.hidden = product === 'original';
+      document.querySelector('.order-buy-now').hidden = product === 'original';
       renderSummary();
       printDialog.showModal();
     }
@@ -2258,10 +2280,30 @@
       });
     });
 
-    orderForm.addEventListener('submit', async event => {
+    const slugify = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    orderForm.addEventListener('submit', event => {
       event.preventDefault();
       if (!orderForm.reportValidity()) return;
+      if (selectedProduct === 'original') { startCheckout(); return; }
+      const [size, amount] = printSize.value.split('|');
+      const added = window.Cart && window.Cart.add({
+        product: selectedProduct, artwork: selectedArtwork, size, price: Number(amount), qty,
+        image: new URL(selectedImage, window.location.href).href, thumb: selectedThumb,
+        url: selectedProduct === 'watercolor' ? '/portraits/' + slugify(selectedArtwork) : '/kesubahs',
+      });
+      if (!added) {
+        orderError.textContent = window.Cart ? 'Your cart is full (10 different prints). Please check out or remove something first.' : 'The cart could not load. Please use “Or buy this print now”.';
+        orderError.hidden = false;
+        return;
+      }
+      printDialog.close();
+      window.Cart.toast(`Added: ${selectedArtwork}, ${size} in${qty > 1 ? ` × ${qty}` : ''}`);
+    });
+    document.querySelector('.order-buy-now').addEventListener('click', () => {
+      if (orderForm.reportValidity()) startCheckout();
+    });
 
+    async function startCheckout() {
       const [size, amount] = document.getElementById('print-size').value.split('|');
       orderError.hidden = true;
       orderSubmit.disabled = true;
@@ -2283,7 +2325,7 @@
         orderSubmit.disabled = false;
         renderSummary();
       }
-    });
+    }
 
     // Originals: show "Sold" automatically once Stripe has a paid order for the painting
     function markOriginalSold(title) {

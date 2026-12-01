@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Your Cart | Art by Avigail</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/shop.css">
+  <script src="/assets/cart.js"></script>
+  <style>
+    .cart-page{padding:48px 0 0}
+    .cart-page h1{margin:10px 0 30px;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1}
+    .cart-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:48px;align-items:start}
+    .lines{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+    .line{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid var(--line)}
+    .line img{width:96px;height:120px;object-fit:cover;background:var(--paper);border:1px solid var(--line)}
+    .line h2{font-size:1.4rem;line-height:1.15}
+    .line h2 a{text-decoration:none}
+    .line h2 a:hover{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+    .line .meta{margin:4px 0 12px;color:var(--muted);font-size:.95rem}
+    .line .controls{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .line .remove{border:0;background:none;padding:0;color:var(--muted);font:500 .9rem/1 "DM Sans",sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+    .line .remove:hover{color:var(--ink)}
+    .line .total{font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+    .summary{position:sticky;top:80px;padding:28px;background:#fff;border:1px solid var(--line)}
+    .summary h2{font-size:1.6rem;margin-bottom:18px}
+    .row{display:flex;justify-content:space-between;gap:16px;padding:8px 0;font-variant-numeric:tabular-nums}
+    .row.total{margin-top:8px;padding-top:16px;border-top:1px solid var(--line);font-weight:600;font-size:1.15rem}
+    .free-hint{margin:6px 0 0;padding:10px 14px;background:var(--paper);border-radius:6px;font-size:.92rem}
+    .summary .btn{width:100%;margin-top:22px}
+    .summary .note{margin:14px 0 0}
+    .empty,.thanks{max-width:560px;padding:40px 0 20px}
+    .empty p,.thanks p{color:var(--muted);font-size:1.1rem}
+    .empty .actions,.thanks .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    @media (max-width:860px){.cart-grid{grid-template-columns:1fr}.summary{position:static}}
+    @media (max-width:520px){.line{grid-template-columns:72px minmax(0,1fr)}.line img{width:72px;height:92px}.line .total{grid-column:2;text-align:left}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="site-head">
+      <a class="logo" href="/" aria-label="Art by Avigail home"><span>Art by</span><img src="/assets/web/avigail-logo.webp" alt="" width="986" height="429"></a>
+      <nav class="head-links" aria-label="Shop">
+        <a href="/prints">Prints</a>
+        <a href="/kesubahs">Kesubahs</a>
+      </nav>
+    </header>
+
+    <main class="cart-page" id="cart">
+      <p class="kicker">Your cart</p>
+      <h1>Your cart</h1>
+      <div id="cart-body"></div>
+    </main>
+  </div>
+
+  <footer><div class="wrap">© Art by Avigail · <a href="/">avigailmeyerson.com</a> · Questions? <a href="mailto:meyersonavigail@gmail.com">meyersonavigail@gmail.com</a></div></footer>
+
+  <script>
+  (function () {
+    // Keep in step with api/_shop.js
+    var SHIPPING_USD = 10, FREE_SHIPPING_MIN_USD = 100, SHIPS_TO = 'the US & Canada';
+    var body = document.getElementById('cart-body');
+    var usd = function (n) { return '$' + n.toLocaleString('en-US'); };
+    var esc = function (t) { var d = document.createElement('div'); d.textContent = String(t); return d.innerHTML; };
+
+    if (/[?&]order=success\b/.test(location.search)) {
+      Cart.clear();
+      document.title = 'Thank you | Art by Avigail';
+      document.querySelector('.cart-page h1').textContent = 'Thank you.';
+      document.querySelector('.cart-page .kicker').textContent = 'Order confirmed';
+      body.innerHTML = '<div class="thanks"><p>Your payment went through and Avigail has your order. You’ll get a receipt by email, and your prints will ship to the address you entered. Questions? Email <a href="mailto:meyersonavigail@gmail.com">meyersonavigail@gmail.com</a>.</p>' +
+        '<div class="actions"><a class="btn btn-primary" href="/">Back to the gallery</a></div></div>';
+      try { history.replaceState(null, '', '/cart'); } catch (e) {}
+      return;
+    }
+
+    function render() {
+      var items = Cart.items();
+      if (!items.length) {
+        body.innerHTML = '<div class="empty"><p>Your cart is empty. Fine-art prints of Avigail’s watercolor portraits start at $50.</p>' +
+          '<div class="actions"><a class="btn btn-primary" href="/prints">Shop prints</a><a class="btn btn-ghost" href="/kesubahs">See kesubahs</a></div></div>';
+        return;
+      }
+      var subtotal = Cart.subtotal();
+      var free = subtotal >= FREE_SHIPPING_MIN_USD;
+      var shipping = free ? 0 : SHIPPING_USD;
+      var lines = items.map(function (it) {
+        var kind = it.product === 'kesubah' ? 'Kesubah print' : 'Print';
+        var title = it.url ? '<a href="' + esc(it.url) + '">' + esc(it.artwork) + '</a>' : esc(it.artwork);
+        return '<li class="line" data-key="' + esc(it.key) + '">' +
+          '<img src="' + esc(it.thumb || it.image) + '" alt="" loading="lazy">' +
+          '<div><h2>' + title + '</h2><p class="meta">' + kind + ' · ' + esc(it.size) + ' in · ' + usd(it.price) + ' each</p>' +
+          '<div class="controls"><div class="qty" role="group" aria-label="Quantity of ' + esc(it.artwork) + '">' +
+          '<button type="button" data-step="-1" aria-label="One fewer"' + (it.qty <= 1 ? ' disabled' : '') + '>−</button>' +
+          '<output>' + it.qty + '</output>' +
+          '<button type="button" data-step="1" aria-label="One more"' + (it.qty >= Cart.MAX_QTY ? ' disabled' : '') + '>+</button></div>' +
+          '<button class="remove" type="button">Remove</button></div></div>' +
+          '<div class="total">' + usd(it.price * it.qty) + '</div></li>';
+      }).join('');
+      body.innerHTML = '<div class="cart-grid"><ul class="lines">' + lines + '</ul>' +
+        '<aside class="summary" aria-label="Order summary"><h2>Summary</h2>' +
+        '<div class="row"><span>Subtotal (' + Cart.count() + (Cart.count() === 1 ? ' print' : ' prints') + ')</span><span>' + usd(subtotal) + '</span></div>' +
+        '<div class="row"><span>Shipping to ' + SHIPS_TO + '</span><span>' + (free ? 'Free' : usd(shipping)) + '</span></div>' +
+        (free ? '' : '<p class="free-hint">Add ' + usd(FREE_SHIPPING_MIN_USD - subtotal) + ' more for free shipping.</p>') +
+        '<div class="row total"><span>Total</span><span>' + usd(subtotal + shipping) + '</span></div>' +
+        '<button class="btn btn-primary" id="checkout" type="button">Checkout securely</button>' +
+        '<p class="note">You’ll enter your card and shipping address on Stripe’s secure checkout. Prices in US dollars. Prints are unframed.</p>' +
+        '<p class="error" id="cart-error" hidden></p></aside></div>';
+    }
+
+    body.addEventListener('click', function (e) {
+      var line = e.target.closest('.line');
+      if (line) {
+        var key = line.dataset.key;
+        var item = Cart.items().filter(function (it) { return it.key === key; })[0];
+        var step = e.target.closest('[data-step]');
+        if (step && item) Cart.setQty(key, item.qty + Number(step.dataset.step));
+        if (e.target.closest('.remove')) Cart.remove(key);
+        return;
+      }
+      if (e.target.id === 'checkout') checkout(e.target);
+    });
+    window.addEventListener('cart:change', render);
+    window.addEventListener('storage', render);
+
+    async function checkout(button) {
+      var err = document.getElementById('cart-error');
+      err.hidden = true;
+      button.disabled = true;
+      button.textContent = 'Redirecting to checkout…';
+      try {
+        var res = await fetch('/api/create-checkout-session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ items: Cart.items().map(function (it) {
+            return { product: it.product, artwork: it.artwork, size: it.size, quantity: it.qty, image: it.image };
+          }) })
+        });
+        var data = await res.json();
+        if (!res.ok || !data.url) throw new Error(data.error || 'Could not start checkout.');
+        location.href = data.url;
+      } catch (e) {
+        err.textContent = e.message || 'Something went wrong starting checkout. Please try again.';
+        err.hidden = false;
+        button.disabled = false;
+        button.textContent = 'Checkout securely';
+      }
+    }
+
+    render();
+  })();
+  </script>
+  <script src="/assets/sale-countdown.js"></script>
+</body>
+</html>

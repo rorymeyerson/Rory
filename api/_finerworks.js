@@ -63,15 +63,23 @@ function recipientFrom({ name, address, phone, email }) {
   };
 }
 
-// Places one order. Resolves to { orderId, testMode } or throws with FinerWorks' message.
-async function submitOrder({ orderPo, recipient, sku, title, qty = 1 }) {
+// Places one order (one shipment). Pass either a single print (sku, title, qty) or
+// items: [{ sku, title, qty }] for a cart. Resolves to { orderId, testMode } or throws
+// with FinerWorks' message.
+async function submitOrder({ orderPo, recipient, sku, title, qty = 1, items }) {
   const testMode = !isLive();
+  const list = items && items.length ? items : [{ sku, title, qty }];
   const body = {
     orders: [
       {
         order_po: cut(orderPo, 50),
         recipient,
-        order_items: [{ product_order_po: cut(orderPo, 50), product_qty: qty, product_sku: sku, product_title: cut(title, 50) }],
+        order_items: list.map((it, i) => ({
+          product_order_po: cut(list.length > 1 ? `${orderPo}-${i + 1}` : orderPo, 50),
+          product_qty: it.qty || 1,
+          product_sku: it.sku,
+          product_title: cut(it.title, 50),
+        })),
         shipping_code: process.env.FINERWORKS_SHIPPING || 'SD',
         test_mode: testMode,
         source: 'avigailmeyerson.com',

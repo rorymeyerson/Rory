@@ -1,0 +1,29 @@
+/* Shared styles for the standalone shop pages: /cart and /portraits/<name> */
+:root{--paper:#f5f0e8;--paper-light:#fbf9f5;--ink:#271d19;--muted:#6b5c54;--gold:#b88132;--gold-text:#8c6224;--line:#d7cbbd;--wine:#315f78}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper-light);color:var(--ink);font:400 1.0625rem/1.6 "DM Sans",sans-serif}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+.site-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.site-head .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--muted);font:500 .72rem/1 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase}
+.site-head .logo img{height:44px;width:auto}
+.head-links{display:flex;align-items:center;gap:22px;font:500 .82rem/1 "DM Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.head-links a{text-decoration:none;color:var(--muted)}
+.head-links a:hover{color:var(--ink)}
+.kicker{margin:0;font:600 .78rem/1.2 "DM Sans",sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-text)}
+h1,h2,h3{font-family:"Newsreader",serif;font-weight:400;margin:0;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;font:600 1rem/1 "DM Sans",sans-serif;text-decoration:none;border:1px solid var(--ink);cursor:pointer}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:#3a2c26}
+.btn-primary:disabled{opacity:.6;cursor:wait}
+.btn-ghost{background:transparent;color:var(--ink)}
+.btn-ghost:hover{background:rgba(39,29,25,.06)}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:#fff}
+.qty button{width:38px;height:38px;border:0;background:none;font-size:1.15rem;color:var(--ink);cursor:pointer;border-radius:999px}
+.qty button:disabled{color:#c9bdb1;cursor:default}
+.qty output{min-width:28px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums}
+.note{color:var(--muted);font-size:.92rem}
+.error{color:#a0522d;font-size:.95rem}
+footer{margin-top:72px;padding:28px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.9rem}
+@media (max-width:560px){.site-head .logo span{display:none}.head-links{gap:14px;font-size:.74rem}}

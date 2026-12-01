@@ -1,6 +1,7 @@
 const Stripe = require('stripe');
 const { ORIGINALS, RESERVATION_MINUTES, originalStatus } = require('./_originals');
 const SHOP = require('./_shop');
+const { PRINT_SKUS, KESUBAH_SKUS } = require('./_finerworks');
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -16,9 +17,98 @@ const PRICES = {
   },
 };
 
+// Prints that can go in the cart: the titles must match the site exactly.
+const CATALOG = { watercolor: Object.keys(PRINT_SKUS), kesubah: Object.keys(KESUBAH_SKUS) };
+const MAX_CART_LINES = 10;
+
+// Cart checkout: several prints (portrait and kesubah prints, never originals) in one payment.
+async function cartCheckout(req, res, rawItems) {
+  if (!Array.isArray(rawItems) || rawItems.length < 1 || rawItems.length > MAX_CART_LINES) {
+    res.status(400).json({ error: `Your cart can hold 1–${MAX_CART_LINES} different prints.` });
+    return;
+  }
+  const items = [];
+  for (const raw of rawItems) {
+    const product = raw && raw.product === 'kesubah' ? 'kesubah' : 'watercolor';
+    const artwork = raw && typeof raw.artwork === 'string' ? raw.artwork.trim() : '';
+    const size = raw && typeof raw.size === 'string' ? raw.size : '';
+    const qty = Math.trunc(Number(raw && raw.quantity) || 0);
+    const amount = PRICES[product][size];
+    if (!CATALOG[product].includes(artwork) || !amount) {
+      res.status(400).json({ error: `“${artwork || 'An item'}” is not available in that size. Please remove it and add it again.` });
+      return;
+    }
+    if (qty < 1 || qty > SHOP.MAX_QTY) {
+      res.status(400).json({ error: `You can order up to ${SHOP.MAX_QTY} copies of each print.` });
+      return;
+    }
+    const dupe = items.find(it => it.product === product && it.artwork === artwork && it.size === size);
+    if (dupe) dupe.qty = Math.min(SHOP.MAX_QTY, dupe.qty + qty);
+    else items.push({ product, artwork, size, qty, amount, image: raw.image });
+  }
+
+  const subtotal = items.reduce((sum, it) => sum + it.amount * it.qty, 0);
+  const freeShipping = SHOP.FREE_SHIPPING_MIN_USD != null && subtotal >= SHOP.FREE_SHIPPING_MIN_USD;
+  const shippingUsd = freeShipping ? 0 : SHOP.SHIPPING_USD;
+  const delivery = SHOP.DELIVERY_DAYS
+    ? { minimum: { unit: 'business_day', value: SHOP.DELIVERY_DAYS.min }, maximum: { unit: 'business_day', value: SHOP.DELIVERY_DAYS.max } }
+    : undefined;
+  const origin = req.headers.origin || `https://${req.headers.host}`;
+
+  // Read by /api/stripe-webhook: one key per cart line (Stripe allows 500 characters per value).
+  const metadata = {
+    cart: String(items.length),
+    artwork: (items.length > 1 ? `${items[0].artwork} + ${items.length - 1} more` : items[0].artwork).slice(0, 450),
+  };
+  items.forEach((it, i) => { metadata[`item_${i}`] = JSON.stringify([it.artwork, it.size, it.product, it.qty]).slice(0, 490); });
+
+  try {
+    const session = await stripe.checkout.sessions.create({
+      mode: 'payment',
+      payment_method_types: ['card'],
+      line_items: items.map(it => ({
+        price_data: {
+          currency: 'usd',
+          product_data: {
+            name: `${it.artwork} — ${it.size} ${it.product === 'kesubah' ? 'kesubah print' : 'print'}`,
+            description: [`${it.size} in`, SHOP.PRINT_DETAILS].filter(Boolean).join(' · '),
+            images: typeof it.image === 'string' && it.image.startsWith('http') ? [it.image] : undefined,
+          },
+          unit_amount: it.amount * 100,
+        },
+        quantity: it.qty,
+      })),
+      adaptive_pricing: { enabled: false },
+      shipping_address_collection: { allowed_countries: SHOP.SHIP_COUNTRIES },
+      shipping_options: [
+        {
+          shipping_rate_data: {
+            type: 'fixed_amount',
+            display_name: shippingUsd ? 'Shipping (US & Canada)' : 'Free shipping (US & Canada)',
+            fixed_amount: { amount: shippingUsd * 100, currency: 'usd' },
+            ...(delivery && { delivery_estimate: delivery }),
+          },
+        },
+      ],
+      phone_number_collection: { enabled: true },
+      success_url: `${origin}/cart?order=success`,
+      cancel_url: `${origin}/cart`,
+      metadata,
+    });
+    res.status(200).json({ url: session.url });
+  } catch (err) {
+    console.error('Stripe cart checkout error:', err);
+    res.status(500).json({ error: 'Could not start checkout. Please try again shortly.' });
+  }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
+    return;
+  }
+  if (req.body && req.body.items !== undefined) {
+    await cartCheckout(req, res, req.body.items);
     return;
   }
 

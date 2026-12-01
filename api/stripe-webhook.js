@@ -89,32 +89,50 @@ module.exports = async (req, res) => {
       return;
     }
 
-    const product = meta.product || (meta.original ? 'original' : '');
-    const artwork = meta.artwork || meta.original || '(unknown — see Stripe)';
-    const size = meta.size || '';
-    const qty = Math.max(1, Math.trunc(Number(meta.qty) || 1));
     const ship = shippingOf(session);
+    const markHandled = extra => stripe.paymentIntents.update(pi.id, { metadata: { finerworks_status: 'handled', ...extra } });
+
+    // Every order is a list of items: a cart has item_0, item_1, ...; older single orders have artwork/size/product/qty.
+    let items = [];
+    if (meta.cart) {
+      for (let i = 0; i < Number(meta.cart); i++) {
+        try {
+          const [artwork, size, product, qty] = JSON.parse(meta[`item_${i}`] || 'null');
+          items.push({ artwork, size, product, qty: Math.max(1, Math.trunc(Number(qty) || 1)) });
+        } catch (e) { items.push({ artwork: '(unreadable — see Stripe)', size: '', product: '', qty: 1 }); }
+      }
+    } else {
+      items.push({
+        product: meta.product || (meta.original ? 'original' : ''),
+        artwork: meta.artwork || meta.original || '(unknown — see Stripe)',
+        size: meta.size || '',
+        qty: Math.max(1, Math.trunc(Number(meta.qty) || 1)),
+      });
+    }
+    const describe = it => (it.product === 'original' ? 'Original painting' : it.product === 'kesubah' ? `Kesubah print, ${it.size}` : `Print, ${it.size}`);
+    const headline = items.length > 1 ? `${items[0].artwork} + ${items.length - 1} more` : items[0].artwork;
     const rows = [
-      ['Artwork', artwork],
-      ['Item', product === 'original' ? 'Original painting' : product === 'kesubah' ? `Kesubah print, ${size}` : `Print, ${size}`],
-      ['Quantity', String(qty)],
+      ...(items.length > 1
+        ? items.map((it, i) => [`Item ${i + 1}`, `${it.artwork} — ${describe(it)} × ${it.qty}`])
+        : [['Artwork', items[0].artwork], ['Item', describe(items[0])], ['Quantity', String(items[0].qty)]]),
       ['Paid', money(session.amount_total || 0)],
       ['Buyer email', (session.customer_details || {}).email || '-'],
       ['Ship to', addressLines(ship)],
       ['Stripe payment', pi.id],
     ];
-    const markHandled = extra => stripe.paymentIntents.update(pi.id, { metadata: { finerworks_status: 'handled', ...extra } });
 
     // Things FinerWorks shouldn't print automatically: Gail handles these herself.
+    // If any print in a cart can't go automatically, the whole order comes to her, so it ships together.
     let manualReason = '';
-    if (product === 'original') manualReason = 'This is the ORIGINAL painting, so it ships from you, not FinerWorks.';
-    else if (!product || !size) manualReason = 'This order was placed before automatic printing was set up.';
-    else if (!skuFor(artwork, size, product)) manualReason = `There is no FinerWorks SKU yet for “${artwork}” at ${size} (api/_finerworks.js), so please place this print order in FinerWorks yourself.`;
+    const noSku = items.filter(it => it.product !== 'original' && it.size && !skuFor(it.artwork, it.size, it.product));
+    if (items.some(it => it.product === 'original')) manualReason = 'This is the ORIGINAL painting, so it ships from you, not FinerWorks.';
+    else if (items.some(it => !it.product || !it.size)) manualReason = 'This order was placed before automatic printing was set up.';
+    else if (noSku.length) manualReason = `There is no FinerWorks SKU yet for ${noSku.map(it => `“${it.artwork}” at ${it.size}`).join(', ')} (api/_finerworks.js), so please place this print order in FinerWorks yourself.`;
     else if (!isConfigured()) manualReason = 'FinerWorks API keys are not set in Vercel yet, so please place this print order in FinerWorks yourself.';
     else if (!ship) manualReason = 'Stripe did not collect a shipping address for this order.';
 
     if (manualReason) {
-      await notify(`New order to handle: ${artwork}`, `A new order was paid on avigailmeyerson.com.\n${manualReason}`, rows);
+      await notify(`New order to handle: ${headline}`, `A new order was paid on avigailmeyerson.com.\n${manualReason}`, rows);
       await markHandled({ finerworks_note: manualReason.slice(0, 450) });
       res.status(200).json({ ok: true, manual: true });
       return;
@@ -124,18 +142,16 @@ module.exports = async (req, res) => {
       const { orderId, testMode } = await submitOrder({
         orderPo: pi.id,
         recipient: recipientFrom(ship),
-        sku: skuFor(artwork, size, product),
-        title: `${artwork} ${size}`,
-        qty,
+        items: items.map(it => ({ sku: skuFor(it.artwork, it.size, it.product), title: `${it.artwork} ${it.size}`, qty: it.qty })),
       });
       await stripe.paymentIntents.update(pi.id, {
         metadata: { finerworks_order: orderId, finerworks_test: String(testMode), finerworks_status: 'handled' },
       });
       await notify(
-        `${testMode ? '[TEST] ' : ''}Print order sent to FinerWorks: ${artwork}`,
+        `${testMode ? '[TEST] ' : ''}Print order sent to FinerWorks: ${headline}`,
         testMode
-          ? 'A print was paid for and sent to FinerWorks in TEST MODE. It will NOT be printed. Set FINERWORKS_LIVE=true in Vercel to place real orders.'
-          : 'A print was paid for and automatically sent to FinerWorks for printing and shipping. Nothing for you to do.',
+          ? 'A print order was paid for and sent to FinerWorks in TEST MODE. It will NOT be printed. Set FINERWORKS_LIVE=true in Vercel to place real orders.'
+          : 'A print order was paid for and automatically sent to FinerWorks for printing and shipping. Nothing for you to do.',
         [...rows, ['FinerWorks order', orderId]],
       );
       res.status(200).json({ ok: true, finerworks_order: orderId });
@@ -144,8 +160,8 @@ module.exports = async (req, res) => {
       console.error(err);
       if (piMeta.finerworks_status !== 'failed') {
         await notify(
-          `Action needed: print order not sent to FinerWorks (${artwork})`,
-          `A print was paid for, but sending it to FinerWorks failed. The site will keep retrying automatically; if you don't get a "sent to FinerWorks" email soon, please place it in FinerWorks by hand.\n\nError: ${err.message}`,
+          `Action needed: print order not sent to FinerWorks (${headline})`,
+          `A print order was paid for, but sending it to FinerWorks failed. The site will keep retrying automatically; if you don't get a "sent to FinerWorks" email soon, please place it in FinerWorks by hand.\n\nError: ${err.message}`,
           rows,
         );
         await stripe.paymentIntents.update(pi.id, { metadata: { finerworks_status: 'failed', finerworks_error: err.message.slice(0, 450) } });

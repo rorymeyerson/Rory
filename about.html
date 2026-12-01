@@ -559,6 +559,11 @@
     }
     .lightbox-meta strong { color: white; font-weight: 500; }
 
+    .order-buy-now { display: block; width: 100%; margin-top: 10px; padding: 10px; background: none; border: 0; color: var(--muted); font: 500 .92rem/1.2 "DM Sans", sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .order-buy-now:hover { color: var(--ink); }
+    .order-buy-now[hidden] { display: none; }
+    .card-copy h3 a { color: inherit; text-decoration: none; }
+    .card-copy h3 a:hover { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
     .print-dialog {
       width: min(980px, calc(100vw - 32px));
       max-width: none;
@@ -1132,6 +1137,7 @@
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://avigailmeyerson.com/#website","url":"https://avigailmeyerson.com/","name":"Art by Avigail","description":"Jewish fine art by Avigail Meyerson: Gedolim portraits, kesubahs, commissions and prints.","publisher":{"@id":"https://avigailmeyerson.com/#business"},"inLanguage":"en-US"},{"@type":"Organization","@id":"https://avigailmeyerson.com/#business","name":"Art by Avigail","alternateName":"Avigail Meyerson Fine Art","description":"Jewish fine art by Avigail Meyerson: Gedolim portraits, hand-painted kesubahs, original oil and watercolor paintings, custom commissions and fine-art prints shipped to the US and Canada.","url":"https://avigailmeyerson.com/","logo":"https://avigailmeyerson.com/assets/icon-512.png","image":"https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg","email":"meyersonavigail@gmail.com","telephone":"+1-848-373-6066","founder":{"@id":"https://avigailmeyerson.com/#avigail"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"}],"contactPoint":{"@type":"ContactPoint","contactType":"commissions and orders","email":"meyersonavigail@gmail.com","telephone":"+1-848-373-6066","availableLanguage":["English"]},"knowsAbout":["Jewish art","Judaica","Gedolim portraits","Kesubahs","Ketubah art"]},{"@type":"Person","@id":"https://avigailmeyerson.com/#avigail","name":"Avigail Meyerson","alternateName":"Avigail","jobTitle":"Jewish Fine Artist","description":"Avigail Meyerson is a Jewish fine artist from New Jersey who paints watercolor portraits of Gedolim and rabbanim, hand-painted kesubahs, Judaica and holy scenes such as the Kotel, in oil and watercolor.","url":"https://avigailmeyerson.com/about","image":"https://avigailmeyerson.com/assets/avigail-portrait.jpg","email":"mailto:meyersonavigail@gmail.com","telephone":"+1-848-373-6066","homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressRegion":"NJ","addressCountry":"US"}},"knowsAbout":["Jewish fine art","Judaica","Gedolim portraits","Portraits of rabbanim","Kesubah (ketubah) art","Watercolor painting","Oil painting","Portraiture","Paintings of the Kotel (Western Wall)"],"worksFor":{"@id":"https://avigailmeyerson.com/#business"}},{"@type":"ProfilePage","@id":"https://avigailmeyerson.com/about#webpage","url":"https://avigailmeyerson.com/about","name":"About Avigail Meyerson | Art by Avigail","description":"Meet Avigail Meyerson, an artist from New Jersey who paints portraits, holy scenes, Judaica and kesubahs in oil and watercolor.","isPartOf":{"@id":"https://avigailmeyerson.com/#website"},"about":{"@id":"https://avigailmeyerson.com/#avigail"},"breadcrumb":{"@id":"https://avigailmeyerson.com/about#breadcrumb"},"inLanguage":"en-US","primaryImageOfPage":{"@type":"ImageObject","url":"https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg"},"mainEntity":{"@id":"https://avigailmeyerson.com/#avigail"}},{"@type":"BreadcrumbList","@id":"https://avigailmeyerson.com/about#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avigailmeyerson.com/"},{"@type":"ListItem","position":2,"name":"About","item":"https://avigailmeyerson.com/about"}]}]}
   </script>
+  <script src="/assets/cart.js"></script>
 </head>
 <body class="subpage subpage-about" data-page="about">
   <header class="site-nav" id="site-nav">
@@ -1140,6 +1146,7 @@
         <span class="nav-sig-by">Art by</span>
         <img src="assets/web/avigail-logo.webp" alt="" width="986" height="429" />
       </a>
+      <a class="nav-cart-mobile" href="/cart" data-cart-link hidden>Cart<span class="cart-count" data-cart-count>0</span></a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
         <span></span><span></span><span></span>
       </button>
@@ -1150,6 +1157,7 @@
         <a href="/prints" data-open-tab="prints">Prints</a>
         <a href="/commissions" data-open-tab="commission-info">Commission</a>
         <a class="nav-sale" href="/chanukah-sale" data-chanukah>Chanukah Sale</a>
+        <a class="nav-cart" href="/cart" data-cart-link hidden>Cart<span class="cart-count" data-cart-count>0</span></a>
         <a class="nav-cta" href="/commissions" data-book-call>Book a call</a>
       </nav>
     </div>
@@ -1183,7 +1191,7 @@
     <section class="section" id="collection" hidden>
 
       <div class="collection-tabs" aria-label="Browse collection categories">
-        <button class="collection-tab" type="button" data-filter="watercolor" aria-pressed="true">Watercolor Portraits</button>
+        <button class="collection-tab" type="button" data-filter="watercolor" aria-pressed="true">Gedolim Portraits</button>
         <button class="collection-tab" type="button" data-filter="commissions" aria-pressed="false">Originals</button>
         <button class="collection-tab" type="button" data-filter="kesubahs" aria-pressed="false">Kesubahs</button>
         <button class="collection-tab" type="button" data-filter="prints" aria-pressed="false">Prints</button>
@@ -1264,7 +1272,6 @@
         </div>
       </div>
     </section>
-
     <section class="next-step" aria-labelledby="next-title">
       <div class="section">
         <p class="section-label" id="next-title">Keep exploring</p>
@@ -1347,7 +1354,8 @@
             </div>
           </div>
           <div class="order-summary" id="order-summary" aria-live="polite"></div>
-          <button class="order-submit" type="submit">Continue to secure checkout</button>
+          <button class="order-submit" type="submit">Add to cart</button>
+          <button class="order-buy-now" type="button">Or buy this print now</button>
           <p class="payment-note">Next you'll enter your card and shipping address on Stripe's secure checkout. All prices are in US dollars.</p>
           <p class="payment-note" id="order-error" hidden></p>
         </form>
@@ -1798,6 +1806,7 @@
     const confirmationDialog = document.getElementById('confirmation-dialog');
     let selectedArtwork = '';
     let selectedImage = '';
+    let selectedThumb = '';
 
     const PRODUCTS = {
       watercolor: {
@@ -1847,7 +1856,7 @@
       qtyField.querySelector('[data-step="1"]').disabled = qty >= SHOP.maxQty;
       if (!size) {
         orderSummary.innerHTML = '<span class="hint">Choose a size to see your total.</span>';
-        orderSubmit.textContent = 'Continue to secure checkout';
+        orderSubmit.textContent = selectedProduct === 'original' ? 'Continue to secure checkout' : 'Add to cart';
         return;
       }
       const isOriginal = selectedProduct === 'original';
@@ -1861,7 +1870,7 @@
         `<div class="row total"><span>Subtotal</span><span>${usd(item)}</span></div>`,
       ];
       orderSummary.innerHTML = rows.join('');
-      orderSubmit.textContent = 'Continue to secure checkout';
+      orderSubmit.textContent = selectedProduct === 'original' ? 'Continue to secure checkout' : 'Add to cart';
     }
     qtyField.addEventListener('click', e => {
       const b = e.target.closest('[data-step]'); if (!b) return;
@@ -1905,6 +1914,7 @@
       selectedProduct = product;
       selectedArtwork = button.dataset.title;
       selectedImage = button.dataset.src;
+      selectedThumb = thumb.currentSrc || thumb.src;
       printImage.src = button.dataset.src;
       printImage.alt = thumb.alt;
       printArtworkName.textContent = selectedArtwork;
@@ -1928,9 +1938,10 @@
         `<button type="button" data-value="${size}|${price}" aria-pressed="false"><b>$${price.toLocaleString('en-US')}</b>${size} in</button>`).join('');
       orderError.hidden = true;
       orderSubmit.disabled = false;
-      orderSubmit.textContent = 'Continue to secure checkout';
+      orderSubmit.textContent = selectedProduct === 'original' ? 'Continue to secure checkout' : 'Add to cart';
       qty = 1;
       qtyField.hidden = product === 'original';
+      document.querySelector('.order-buy-now').hidden = product === 'original';
       renderSummary();
       printDialog.showModal();
     }
@@ -2046,10 +2057,30 @@
       });
     });
 
-    orderForm.addEventListener('submit', async event => {
+    const slugify = t => t.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    orderForm.addEventListener('submit', event => {
       event.preventDefault();
       if (!orderForm.reportValidity()) return;
+      if (selectedProduct === 'original') { startCheckout(); return; }
+      const [size, amount] = printSize.value.split('|');
+      const added = window.Cart && window.Cart.add({
+        product: selectedProduct, artwork: selectedArtwork, size, price: Number(amount), qty,
+        image: new URL(selectedImage, window.location.href).href, thumb: selectedThumb,
+        url: selectedProduct === 'watercolor' ? '/portraits/' + slugify(selectedArtwork) : '/kesubahs',
+      });
+      if (!added) {
+        orderError.textContent = window.Cart ? 'Your cart is full (10 different prints). Please check out or remove something first.' : 'The cart could not load. Please use “Or buy this print now”.';
+        orderError.hidden = false;
+        return;
+      }
+      printDialog.close();
+      window.Cart.toast(`Added: ${selectedArtwork}, ${size} in${qty > 1 ? ` × ${qty}` : ''}`);
+    });
+    document.querySelector('.order-buy-now').addEventListener('click', () => {
+      if (orderForm.reportValidity()) startCheckout();
+    });
 
+    async function startCheckout() {
       const [size, amount] = document.getElementById('print-size').value.split('|');
       orderError.hidden = true;
       orderSubmit.disabled = true;
@@ -2071,7 +2102,7 @@
         orderSubmit.disabled = false;
         renderSummary();
       }
-    });
+    }
 
     // Originals: show "Sold" automatically once Stripe has a paid order for the painting
     function markOriginalSold(title) {

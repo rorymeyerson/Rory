@@ -16,6 +16,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_schema  # noqa: E402  (structured data for Google / AI answer engines)
+import build_portraits  # noqa: E402  (one page per watercolor portrait: /portraits/<name>)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://avigailmeyerson.com"
@@ -31,6 +32,9 @@ PAGES = [
         "first": "about",
         "tab": None,
         "body_class": "subpage subpage-about",
+        "drop": ["about-gallery", "faq"],
+        "faq": None,
+        "next": ["collection", "commission", "prints"],
     },
     {
         "slug": "collection",
@@ -42,6 +46,9 @@ PAGES = [
         "first": "collection",
         "tab": "watercolor",
         "body_class": "subpage subpage-collection",
+        "drop": ["about"],
+        "faq": ['sizes', 'ship', 'orig', 'comm'],
+        "next": ['prints', 'kesubahs', 'commission'],
     },
     {
         "slug": "kesubahs",
@@ -53,6 +60,9 @@ PAGES = [
         "first": "collection",
         "tab": "kesubahs",
         "body_class": "subpage subpage-collection",
+        "drop": ["about"],
+        "faq": ['kes', 'sizes', 'ship'],
+        "next": ['custom-kesubah', 'prints', 'about'],
     },
     {
         "slug": "prints",
@@ -64,6 +74,9 @@ PAGES = [
         "first": "collection",
         "tab": "prints",
         "body_class": "subpage subpage-collection",
+        "drop": ["about"],
+        "faq": ['sizes', 'ship', 'more'],
+        "next": ['collection', 'kesubahs', 'commission'],
     },
     {
         "slug": "commissions",
@@ -75,8 +88,76 @@ PAGES = [
         "first": "collection",
         "tab": "commission-info",
         "body_class": "subpage subpage-collection",
+        "drop": ["about"],
+        "faq": ['comm', 'orig', 'kes'],
+        "next": ['collection', 'kesubahs', 'about'],
     },
 ]
+
+
+# Each section page shows only its own content, then a "Keep exploring" strip (no repeated bio / FAQ)
+NEXT_CARDS = {
+    "collection": ("/collection", "Collection", "Original oils, watercolors and kesubahs", "See the collection"),
+    "prints": ("/prints", "Prints", "Watercolor portraits from $50", "Shop prints"),
+    "kesubahs": ("/kesubahs", "Kesubahs", "Hand-painted kesubah prints", "See kesubahs"),
+    "commission": ("/commissions", "Commission a piece", "A painting or kesubah made for you", "Start a commission"),
+    "custom-kesubah": ("/commissions", "Custom kesubah", "Your own landscape and colors, painted by hand", "Request a custom kesubah"),
+    "about": ("/about", "About Avigail", "The artist and her story", "Meet Avigail"),
+}
+FAQ_QUESTIONS = {
+    "sizes": "What print sizes", "ship": "Where do prints ship", "more": "Can I order more than one",
+    "kes": "How do names and dates go", "comm": "Does Avigail accept commissions", "orig": "Can original paintings be shipped",
+}
+ABOUT_LINK_FIX = """  <script>
+    // The About page has no gallery or form: let in-page shortcuts link to their own pages instead
+    document.querySelectorAll('[data-book-call],[data-open-commission-form],[data-open-commissions],[data-hero-tab]').forEach(function (a) {
+      ['data-book-call','data-open-commission-form','data-open-commissions','data-hero-tab'].forEach(function (k) { a.removeAttribute(k); });
+      if (a.getAttribute('href') && a.getAttribute('href').charAt(0) === '#') a.setAttribute('href', '/commissions');
+    });
+  </script>
+"""
+
+
+def drop_section(doc, sid):
+    m = re.search(r'\n\s*<section [^>]*id="%s"[^>]*>.*?</section>\n' % sid, doc, re.S)
+    assert m, f"no section #{sid}"
+    return doc[:m.start()] + "\n" + doc[m.end():], m.group(0)
+
+
+def trim(doc, page):
+    for sid in page.get("drop", []):
+        if sid == "about-gallery":
+            # Keep the (hidden) collection section only for the commission form the page script expects; no artwork
+            doc, sec = drop_section(doc, "collection")
+            sec = re.sub(r'\s*<figure class="art-card".*?</figure>', "", sec, flags=re.S)
+            sec = re.sub(r'\s*<div class="collection-intro">.*?\n      </div>\n', "\n", sec, count=1, flags=re.S)
+            sec = sec.replace('id="collection" aria-labelledby="collection-title"', 'id="collection" hidden', 1)
+            sec = sec.replace("    <section", "    <!-- Kept only for the commission form the page script expects; no artwork here (it lives on /collection) -->\n    <section", 1)
+            page["_held"] = sec.lstrip("\n")
+        else:
+            doc, _ = drop_section(doc, sid)
+    if page.get("faq"):
+        m = re.search(r'(<div class="faq-list">)(.*?)(\n        </div>\n      </div>\n    </section>)', doc, re.S)
+        items = re.findall(r"\s*<details>.*?</details>", m.group(2), re.S)
+        comment = re.search(r"\s*<!--.*?-->", m.group(2), re.S)
+        keep = []
+        for k in page["faq"]:
+            hit = [i for i in items if FAQ_QUESTIONS[k] in i]
+            assert len(hit) == 1, (page["slug"], k)
+            keep.append(hit[0])
+        doc = doc[:m.start()] + m.group(1) + (comment.group(0) if comment else "") + "".join(keep) + m.group(3) + doc[m.end():]
+    cards = "".join('\n          <a class="next-card" href="%s"><strong>%s</strong><span>%s</span><em>%s &rarr;</em></a>' % NEXT_CARDS[k]
+                    for k in page["next"])
+    strip = (page.pop("_held", "") + '    <section class="next-step" aria-labelledby="next-title">\n      <div class="section">\n'
+             '        <p class="section-label" id="next-title">Keep exploring</p>\n        <div class="next-links">' + cards +
+             "\n        </div>\n      </div>\n    </section>\n  </main>")
+    assert doc.count("  </main>") == 1
+    doc = doc.replace("  </main>", strip, 1)
+    if page["slug"] == "about":
+        i = doc.index("  </main>") + len("  </main>")
+        j = doc.rfind("\n", 0, doc.index("<script", i)) + 1
+        doc = doc[:j] + ABOUT_LINK_FIX + doc[j:]
+    return doc
 
 
 def cut_section(doc, start_marker):
@@ -133,16 +214,17 @@ def build(page, source):
     assert doc.count("<body>") == 1
     doc = doc.replace("<body>", f"<body{attrs}>", 1)
 
+    doc = trim(doc, page)
     out = ROOT / f'{page["slug"]}.html'
     out.write_text(doc)
     return out
 
 
 def write_sitemap(today):
-    urls = [f"{SITE}/"] + [f"{SITE}/{p['slug']}" for p in PAGES]
+    urls = [f"{SITE}/"] + [f"{SITE}/{p['slug']}" for p in PAGES] + build_portraits.urls()
     rows = "\n".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n"
-        f"    <priority>{'1.0' if u.endswith('/') else '0.8'}</priority>\n  </url>"
+        f"    <priority>{'1.0' if u.endswith('/') else '0.7' if '/portraits/' in u else '0.8'}</priority>\n  </url>"
         for u in urls
     )
     (ROOT / "sitemap.xml").write_text(
@@ -161,5 +243,7 @@ if __name__ == "__main__":
     print("updated index.html structured data")
     for page in PAGES:
         print("built", build(page, source).name)
+    for path in build_portraits.build():
+        print("built", path.relative_to(ROOT))
     write_sitemap(datetime.date.today().isoformat())
     print("updated sitemap.xml")
