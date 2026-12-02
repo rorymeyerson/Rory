@@ -1206,44 +1206,6 @@
       </div>
 
       <div class="commission-panel" id="commissions" hidden>
-        <div class="cm-form-wrap" id="cm-form">
-          <aside>
-            <p class="cm-kicker">Request a commission or a call</p>
-            <h3 class="cm-heading">Let's create something meaningful.</h3>
-            <p class="cm-pricing" id="cm-pricing" hidden></p>
-            <ol class="cm-next">
-              <li><strong>You send this form</strong> with your idea and any photos.</li>
-              <li><strong>Avigail reads it herself</strong> and gets back to you<span id="cm-reply-time"></span> to talk through size, timeline and price.</li>
-              <li><strong>She sketches your piece</strong> for your approval before she starts painting.</li>
-            </ol>
-            <p class="cm-alt">Prefer to talk now? Call or WhatsApp <a href="tel:+18483736066">+1 848 373 6066</a>, or email <a href="mailto:meyersonavigail@gmail.com">meyersonavigail@gmail.com</a>.</p>
-          </aside>
-          <form class="cm-form" id="commission-form">
-            <div class="form-field full"><label for="cm-type" id="cm-type-label">What would you like?</label>
-              <select id="cm-type" name="type" class="sr-select" required>
-                <option value="" selected disabled>Choose one</option>
-                <option>Custom kesubah</option><option>Oil painting</option><option>Phone call</option>
-              </select>
-              <div class="chip-group type-chips" role="group" aria-labelledby="cm-type-label">
-                <button type="button" data-value="Custom kesubah" aria-pressed="false">Kesubah</button>
-                <button type="button" data-value="Oil painting" aria-pressed="false">Oil painting</button>
-                <button type="button" data-value="Phone call" aria-pressed="false">Just a call</button>
-              </div></div>
-            <div class="form-field"><label for="cm-name">Name</label><input id="cm-name" name="name" autocomplete="name" required /></div>
-            <div class="form-field"><label for="cm-email">Email</label><input id="cm-email" name="email" type="email" autocomplete="email" required /></div>
-            <div class="form-field"><label for="cm-phone">Phone <span class="opt" id="cm-phone-opt">(optional)</span></label><input id="cm-phone" name="phone" type="tel" autocomplete="tel" /></div>
-            <div class="form-field call-only"><label for="cm-besttime">Best time to call <span class="opt">(your time zone)</span></label><input id="cm-besttime" name="bestTime" placeholder="e.g. weekday evenings after 7pm EST" /></div>
-            <div class="form-field commission-only"><label for="cm-size">Size <span class="opt">(optional)</span></label><input id="cm-size" name="size" placeholder="e.g. 16 × 20 in, or not sure yet" /></div>
-            <div class="form-field commission-only"><label for="cm-budget">Budget <span class="opt">(optional)</span></label><input id="cm-budget" name="budget" placeholder="e.g. $500–800" /></div>
-            <div class="form-field commission-only"><label for="cm-deadline">Needed by <span class="opt">(optional)</span></label><input id="cm-deadline" name="deadline" type="date" /></div>
-            <div class="form-field full commission-only"><label for="cm-photos">Reference photos <span class="opt">(optional)</span></label><input id="cm-photos" name="photos" type="file" accept="image/*" multiple /><small class="cm-hint">Up to 5 photos.</small></div>
-            <div class="form-field full"><label for="cm-details" id="cm-details-label">Tell us about your idea</label><textarea id="cm-details" name="details" placeholder="Who or what should be painted, colors, a wedding date, anything meaningful…"></textarea></div>
-            <div class="cm-hp" aria-hidden="true"><label for="cm-website">Website</label><input id="cm-website" name="website" tabindex="-1" autocomplete="off" /></div>
-            <button class="cs-btn" type="submit" id="cm-submit">Send request</button>
-            <p class="payment-note" id="cm-note" hidden></p>
-          </form>
-        </div>
-
         <div class="cs-banner">
           <div class="cs-banner-inner">
             <h3>Commission Artwork</h3>
@@ -1283,6 +1245,44 @@
             <p>From a portrait of a parent or grandparent to the Kotel at sunrise, Avigail paints in rich, layered oils that capture warmth, character, and light. Each painting is designed with you, from size and composition to color, and painted by hand as a lasting family heirloom.</p>
             <button class="cs-btn" type="button" data-type="Oil painting">Let's get started</button>
           </div>
+        </div>
+
+        <div class="cm-form-wrap" id="cm-form">
+          <aside>
+            <p class="cm-kicker">Request a commission or a call</p>
+            <h3 class="cm-heading">Let's create something meaningful.</h3>
+            <p class="cm-pricing" id="cm-pricing" hidden></p>
+            <ol class="cm-next">
+              <li><strong>You send this form</strong> with your idea and any photos.</li>
+              <li><strong>Avigail reads it herself</strong> and gets back to you<span id="cm-reply-time"></span> to talk through size, timeline and price.</li>
+              <li><strong>She sketches your piece</strong> for your approval before she starts painting.</li>
+            </ol>
+            <p class="cm-alt">Prefer to talk now? Call or WhatsApp <a href="tel:+18483736066">+1 848 373 6066</a>, or email <a href="mailto:meyersonavigail@gmail.com">meyersonavigail@gmail.com</a>.</p>
+          </aside>
+          <form class="cm-form" id="commission-form">
+            <div class="form-field full"><label for="cm-type" id="cm-type-label">What would you like?</label>
+              <select id="cm-type" name="type" class="sr-select" required>
+                <option value="" selected disabled>Choose one</option>
+                <option>Custom kesubah</option><option>Oil painting</option><option>Phone call</option>
+              </select>
+              <div class="chip-group type-chips" role="group" aria-labelledby="cm-type-label">
+                <button type="button" data-value="Custom kesubah" aria-pressed="false">Kesubah</button>
+                <button type="button" data-value="Oil painting" aria-pressed="false">Oil painting</button>
+                <button type="button" data-value="Phone call" aria-pressed="false">Just a call</button>
+              </div></div>
+            <div class="form-field"><label for="cm-name">Name</label><input id="cm-name" name="name" autocomplete="name" required /></div>
+            <div class="form-field"><label for="cm-email">Email</label><input id="cm-email" name="email" type="email" autocomplete="email" required /></div>
+            <div class="form-field"><label for="cm-phone">Phone <span class="opt" id="cm-phone-opt">(optional)</span></label><input id="cm-phone" name="phone" type="tel" autocomplete="tel" /></div>
+            <div class="form-field call-only"><label for="cm-besttime">Best time to call <span class="opt">(your time zone)</span></label><input id="cm-besttime" name="bestTime" placeholder="e.g. weekday evenings after 7pm EST" /></div>
+            <div class="form-field commission-only"><label for="cm-size">Size <span class="opt">(optional)</span></label><input id="cm-size" name="size" placeholder="e.g. 16 × 20 in, or not sure yet" /></div>
+            <div class="form-field commission-only"><label for="cm-budget">Budget <span class="opt">(optional)</span></label><input id="cm-budget" name="budget" placeholder="e.g. $500–800" /></div>
+            <div class="form-field commission-only"><label for="cm-deadline">Needed by <span class="opt">(optional)</span></label><input id="cm-deadline" name="deadline" type="date" /></div>
+            <div class="form-field full commission-only"><label for="cm-photos">Reference photos <span class="opt">(optional)</span></label><input id="cm-photos" name="photos" type="file" accept="image/*" multiple /><small class="cm-hint">Up to 5 photos.</small></div>
+            <div class="form-field full"><label for="cm-details" id="cm-details-label">Tell us about your idea</label><textarea id="cm-details" name="details" placeholder="Who or what should be painted, colors, a wedding date, anything meaningful…"></textarea></div>
+            <div class="cm-hp" aria-hidden="true"><label for="cm-website">Website</label><input id="cm-website" name="website" tabindex="-1" autocomplete="off" /></div>
+            <button class="cs-btn" type="submit" id="cm-submit">Send request</button>
+            <p class="payment-note" id="cm-note" hidden></p>
+          </form>
         </div>
       </div>
     </section>
