@@ -865,6 +865,11 @@
     .cs-intro p, .cs-text p { color: var(--muted); line-height: 1.75; margin: 0 0 26px; }
     .cs-btn { background: var(--ink); color: #fff; border: 0; padding: 14px 28px; font-size: .78rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; cursor: pointer; }
     .cs-btn:hover { background: var(--wine); }
+    .cs-video { max-width: 980px; margin: -30px auto 100px; }
+    .cs-video video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--paper); box-shadow: 0 15px 34px rgba(46, 31, 22, .12); }
+    .cs-video figcaption { max-width: 640px; margin: 18px auto 0; text-align: center; color: var(--muted); line-height: 1.7; }
+    .cs-video figcaption strong { display: block; margin-bottom: 4px; color: var(--ink); font: 500 1.35rem/1.2 "Newsreader", serif; }
+    .cs-video figcaption em { display: block; margin-top: 6px; font-style: normal; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text, #8c6224); }
     .cs-row { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 70px); align-items: center; margin-bottom: 100px; }
     .cs-row-flip .cs-media { order: 2; }
     .cs-media img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; box-shadow: 0 15px 34px rgba(46, 31, 22, .1); }
@@ -1456,6 +1461,17 @@
           <p>Commissioning a piece from Avigail is an invitation to own something truly one of a kind. Every commission begins with a personal conversation about your vision, the people or places that matter to you, and the space it will live in. Avigail prepares a sketch for your approval, then paints your piece by hand, signed and made to be passed down.</p>
           <button class="cs-btn" type="button" data-scroll="cm-form">Commission art now</button>
         </div>
+
+        <figure class="cs-video">
+          <video muted loop playsinline preload="none" poster="assets/web/avigail-painting-poster.webp" aria-label="Avigail painting a watercolor portrait at her table, with her baby on her lap" data-autoplay>
+            <source src="assets/web/avigail-painting.mp4" type="video/mp4" />
+          </video>
+          <figcaption>
+            <strong>Painted by her own hand</strong>
+            This is Avigail at her table at home, building a portrait in watercolor one layer at a time. Your commission is made the same way: sketched, painted and signed by Avigail herself.
+            <em>Real footage · not AI</em>
+          </figcaption>
+        </figure>
 
         <div class="cs-row">
           <div class="cs-media"><img src="assets/web/ketubah-landscape.webp" alt="Custom watercolor kesubah of a river winding through green hills, framed on a gallery wall" loading="lazy" decoding="async" /></div>
@@ -2326,6 +2342,23 @@
         renderSummary();
       }
     }
+
+    // Commission video: load and play only while it's on screen (and not for reduced-motion visitors)
+    (function () {
+      var vids = document.querySelectorAll('video[data-autoplay]');
+      if (!vids.length) return;
+      var still = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (still) { vids.forEach(function (v) { v.controls = true; }); return; }
+      if (!('IntersectionObserver' in window)) { vids.forEach(function (v) { v.preload = 'auto'; v.play().catch(function () {}); }); return; }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          var v = e.target;
+          if (e.isIntersecting) { v.preload = 'auto'; var p = v.play(); if (p) p.catch(function () { v.controls = true; }); }
+          else v.pause();
+        });
+      }, { threshold: 0.25 });
+      vids.forEach(function (v) { io.observe(v); });
+    })();
 
     // Originals: show "Sold" automatically once Stripe has a paid order for the painting
     function markOriginalSold(title) {
