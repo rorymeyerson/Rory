@@ -150,6 +150,9 @@ module.exports = async (req, res) => {
   const shippingUsd = freeShipping ? 0 : SHOP.SHIPPING_USD;
 
   const origin = req.headers.origin || `https://${req.headers.host}`;
+  // An original's own page (/originals/<name>) asks to come back to itself after checkout.
+  const rp = (req.body || {}).return_path;
+  const back = isOriginal && typeof rp === 'string' && /^\/originals\/[a-z0-9-]+$/.test(rp) ? rp : '/';
   const imageUrl = typeof image === 'string' && image.startsWith('http') ? image : undefined;
 
   try {
@@ -200,8 +203,8 @@ module.exports = async (req, res) => {
         },
       ],
       phone_number_collection: { enabled: true },
-      success_url: `${origin}/?order=success`,
-      cancel_url: `${origin}/?order=cancelled&cs={CHECKOUT_SESSION_ID}`,
+      success_url: `${origin}${back}?order=success`,
+      cancel_url: `${origin}${back}?order=cancelled&cs={CHECKOUT_SESSION_ID}`,
       // Read by /api/stripe-webhook to send the print to FinerWorks.
       metadata: { artwork: artwork.slice(0, 450), size, product, qty: String(qty), ...(isOriginal && { original: artwork }) },
       ...(isOriginal && {

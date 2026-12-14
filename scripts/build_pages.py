@@ -17,6 +17,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_schema  # noqa: E402  (structured data for Google / AI answer engines)
 import build_portraits  # noqa: E402  (one page per watercolor portrait: /portraits/<name>)
+import build_originals  # noqa: E402  (one page per original for sale: /originals/<name>)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://avigailmeyerson.com"
@@ -221,10 +222,10 @@ def build(page, source):
 
 
 def write_sitemap(today):
-    urls = [f"{SITE}/"] + [f"{SITE}/{p['slug']}" for p in PAGES] + build_portraits.urls()
+    urls = [f"{SITE}/"] + [f"{SITE}/{p['slug']}" for p in PAGES] + build_portraits.urls() + build_originals.urls()
     rows = "\n".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n"
-        f"    <priority>{'1.0' if u.endswith('/') else '0.7' if '/portraits/' in u else '0.8'}</priority>\n  </url>"
+        f"    <priority>{'1.0' if u.endswith('/') else '0.7' if ('/portraits/' in u or '/originals/' in u) else '0.8'}</priority>\n  </url>"
         for u in urls
     )
     (ROOT / "sitemap.xml").write_text(
@@ -244,6 +245,8 @@ if __name__ == "__main__":
     for page in PAGES:
         print("built", build(page, source).name)
     for path in build_portraits.build():
+        print("built", path.relative_to(ROOT))
+    for path in build_originals.build():
         print("built", path.relative_to(ROOT))
     write_sitemap(datetime.date.today().isoformat())
     print("updated sitemap.xml")

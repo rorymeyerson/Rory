@@ -116,3 +116,10 @@ Structured data for Google & AI search (added 2026-11-22):
 - When an original sells, change its card to <span class="sold-out">Sold</span> (see above) and
   rebuild, so the structured data also shows it as sold.
 - Check a page any time at https://search.google.com/test/rich-results
+
+Pages for originals (added 2026-12-14):
+- Each original for sale has its own page, e.g. avigailmeyerson.com/originals/rav-chaim-kanievsky,
+  with the painting, its story, the price and a "Buy the original" button that goes straight to
+  Stripe Checkout (and comes back to that page afterward). It shows "Sold" by itself once paid.
+- The pages are built by scripts/build_originals.py (edit ORIGINALS there; prices come from
+  api/_originals.js). build_pages.py runs it, and adds the pages to sitemap.xml.
