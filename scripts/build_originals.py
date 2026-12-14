@@ -53,6 +53,7 @@ ORIGINALS = [
         "story": [
             "A profound expression of the enduring bond between Hashem and His people, revealed through the "
             "holiness of His chosen mountain and the eternal connection it represents.",
+            "Woven into the painting are five scenes, each marking a moment in the mountain’s long story, so that one glance holds the generations of history that unfolded on its slopes.",
         ],
     },
 ]
