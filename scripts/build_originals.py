@@ -35,7 +35,8 @@ ORIGINALS = [
         "story": [
             "Rav Chaim Kanievsky (1928–2022) of Bnei Brak gave his whole life to Torah learning, and was known "
             "as the Sar HaTorah. Thousands came to him every day for a bracha and for guidance.",
-            "Avigail paints him bent over an open sefer, set against sepia columns of Hebrew print.",
+            "Avigail paints him bent over an open sefer, set against sepia columns of Hebrew print that "
+            "recall the pages of the Talmud he spent his life learning.",
         ],
     },
     {
