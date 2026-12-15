@@ -23,3 +23,9 @@
   white-space: nowrap; pointer-events: none; transition: opacity .3s;
 }
 .zoom.zoomed .zoom-hint { opacity: 0; }
+/* Watermark sits in the lower corner, clear of faces (Dec 2026) */
+.zoom .wm {
+  left: auto; top: auto; right: 7%; bottom: 52px;
+  transform: rotate(-8deg);
+  font-size: clamp(1.05rem, 2vw, 1.5rem);
+}
