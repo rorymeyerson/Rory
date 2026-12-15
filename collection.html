@@ -1497,6 +1497,9 @@
     </section>
 
 
+    <!-- Shown only on the About page (/about); hidden on the home page -->
+
+
     <section class="faq-wrap" id="faq" aria-labelledby="faq-title">
       <div class="section faq-grid">
         <div>
@@ -1731,7 +1734,8 @@
       // Each link has its own page address (for Google and for sharing). When that section is
       // already on this page, go there smoothly instead of reloading, and show the page's address.
       const filter = link.dataset.openTab, section = link.dataset.section;
-      if (filter || (section && document.getElementById(section))) {
+      const sectionEl = section && document.getElementById(section);
+      if (filter || (sectionEl && !sectionEl.hidden)) {
         event.preventDefault();
         if (filter) openTab(filter, filter === 'commission-info' ? 'cm-form' : 'collection');
         else document.getElementById(section).scrollIntoView({ behavior: 'smooth', block: 'start' });

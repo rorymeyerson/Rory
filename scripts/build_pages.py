@@ -205,6 +205,8 @@ def build(page, source):
     # Put the page's own section directly after the introduction
     doc, first = cut_section(doc, f'    <section class="section" id="{page["first"]}"' if page["first"] == "collection"
                              else f'    <section class="about-wrap" id="{page["first"]}"')
+    # The about section is hidden on the home page; the About page shows it
+    first = first.replace('aria-labelledby="about-title" hidden>', 'aria-labelledby="about-title">')
     anchor = '  <main id="top">\n'
     assert doc.count(anchor) == 1
     doc = doc.replace(anchor, anchor + intro + "\n" + first + "\n", 1)
