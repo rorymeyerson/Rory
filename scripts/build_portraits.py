@@ -31,8 +31,8 @@ PORTRAITS = [
     {
         "title": "Nesivos Shalom",
         "name": "the Nesivos Shalom",
-        "image": "rebbe-of-slonim-cropped",
-        "alt": "Watercolor portrait of the Nesivos Shalom, a bearded rabbi in a black hat and glasses, over orange and green washes",
+        "image": "nesivos-shalom-display",
+        "alt": "Watercolor portrait of the Nesivos Shalom, a white-bearded rabbi in a black hat and glasses, over washes of yellow, orange and green",
         "story": [
             "Rabbi Shalom Noach Berezovsky (1911–2000), the Slonimer Rebbe in Jerusalem, is remembered for Nesivos Shalom, his seforim on avodas Hashem that are learned around the world.",
             "Here he is in his black hat and glasses, against glowing orange and green.",
@@ -41,8 +41,8 @@ PORTRAITS = [
     {
         "title": "Rabbi Lopiansky",
         "name": "Rabbi Lopiansky",
-        "image": "rabbi-lopiansky",
-        "alt": "Watercolor portrait of a bearded man with glasses wearing a blue striped shirt",
+        "image": "rabbi-lopiansky-display",
+        "alt": "Watercolor portrait of Rabbi Lopiansky, a bearded rabbi with glasses and a black yarmulke in a blue shirt, against soft washes of blue and rose",
         "story": [
             "Rabbi Aharon Lopiansky is the rosh yeshiva of the Yeshiva of Greater Washington, and a maggid shiur and speaker heard by thousands.",
             "Avigail catches him mid-thought, in loose washes of blue and rose.",

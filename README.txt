@@ -134,7 +134,8 @@ Watermark and hover zoom on the portrait and original pages (added 2026-12-15):
   The watermark stays on while zoomed. The full-size file is only loaded when someone zooms.
 - Code: assets/art-zoom.css and assets/art-zoom.js, used by scripts/build_portraits.py and
   scripts/build_originals.py.
-- Chazon Ish: the site shows assets/chazon-ish-display.jpg (lighting evened so the paper is white, thin paper strip to exactly 3:4,
+- Nesivos Shalom: assets/nesivos-shalom-display.jpg (new painting photo, 2026-12-15; master assets/nesivos-shalom.jpg).
+- Chazon Ish and Rabbi Lopiansky: the site shows assets/rabbi-lopiansky-display.jpg (new painting photo, 2026-12-15) and assets/chazon-ish-display.jpg (lighting evened so the paper is white, thin paper strip to exactly 3:4,
   made by scripts/make_display_border.py). The original scan assets/chazon-ish.jpg is kept as is.
 
 Order confirmation without the webhook (added 2026-12-15):
