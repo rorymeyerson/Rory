@@ -25,9 +25,9 @@ const PRINT_SKUS = {
   'Nesivos Shalom': { '10 × 14': 'AP108179P715510', '14 × 20': 'AP108179P715518', '18 × 26': 'AP108179P715514' },
   'Rabbi Lopiansky': { '10 × 14': 'AP108179P715511', '14 × 20': 'AP108179P715515', '18 × 26': 'AP108179P715516' },
   'Rabbi Dessler': { '10 × 14': 'AP108179P715503', '14 × 20': 'AP108179P715508', '18 × 26': 'AP108179P715506' },
-  // Rabbi Jaeger: only 10 × 14, because his photo is too small for a sharp larger print (Dec 15).
-  // The larger products still exist in FinerWorks: 14 × 20 = AP108179P715531, 18 × 26 = AP108179P715532.
-  'Rabbi Jaeger': { '10 × 14': 'AP108179P715530' },
+  // Rabbi Jaeger: all three sizes again (Dec 15), at Rory's request. His photo (1263 × 1744) is
+  // low-resolution for 14 × 20 and 18 × 26; upload a sharper photo to FinerWorks for those.
+  'Rabbi Jaeger': { '10 × 14': 'AP108179P715530', '14 × 20': 'AP108179P715531', '18 × 26': 'AP108179P715532' },
   'Rabbi Shmuelevitz': { '10 × 14': 'AP108179P715528', '14 × 20': 'AP108179P715529', '18 × 26': 'AP108179P715527' },
   'Rabbi Moshe Feinstein': { '10 × 14': 'AP108179P715512', '14 × 20': 'AP108179P715519', '18 × 26': 'AP108179P715502' },
   'Chazon Ish': { '10 × 14': 'AP108179P715505', '14 × 20': 'AP108179P715504', '18 × 26': 'AP108179P715507' },

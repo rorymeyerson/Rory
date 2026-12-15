@@ -1921,7 +1921,7 @@
     printSize.addEventListener('invalid', () => sizeChips.classList.add('invalid'));
 
     // Paintings offered in fewer print sizes (keep in step with PRINT_SKUS in api/_finerworks.js).
-    const ONLY_SIZES = { 'Rabbi Jaeger': ['10 × 14'] };
+    const ONLY_SIZES = {};  // e.g. { 'Painting title': ['10 × 14'] }
     const sizesFor = (product, title) => {
       const only = product === 'watercolor' && ONLY_SIZES[title];
       return only ? PRODUCTS[product].sizes.filter(([size]) => only.includes(size)) : PRODUCTS[product].sizes;

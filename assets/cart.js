@@ -19,7 +19,7 @@
   // saved in this browser before a price change shows what checkout will actually charge.
   var PRICES = { watercolor: { '10 × 14': 79, '14 × 20': 129, '18 × 26': 199 }, kesubah: { '12 × 18': 300 } };
   // Paintings offered in fewer sizes (keep in step with PRINT_SKUS in api/_finerworks.js).
-  var ONLY_SIZES = { 'Rabbi Jaeger': ['10 × 14'] };
+  var ONLY_SIZES = {};  // e.g. { 'Painting title': ['10 × 14'] }
   function offered(it) {
     var only = (it.product || 'watercolor') === 'watercolor' && ONLY_SIZES[it.artwork];
     return !only || only.indexOf(it.size) !== -1;
