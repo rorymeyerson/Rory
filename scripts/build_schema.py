@@ -19,6 +19,10 @@ import html
 import json
 import pathlib
 import re
+import sys
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import build_portraits  # noqa: E402  (sizes offered per painting)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://avigailmeyerson.com"
@@ -207,6 +211,7 @@ def artwork(card, page_url):
 
 def portrait_print(card, sizes):
     url = f"{SITE}/prints"
+    sizes = dict(build_portraits.print_sizes(card["title"], list(sizes.items())))
     return {
         "@type": "Product",
         "@id": f"{url}#{slugify(card['title'])}",

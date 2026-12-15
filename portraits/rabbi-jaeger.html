@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Rabbi Jaeger Watercolor Portrait Print | Art by Avigail</title>
-  <meta name="description" content="Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of Rabbi Jaeger. Three sizes from $79; free US &amp; Canada shipping on orders of $100 or more.">
+  <meta name="description" content="Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of Rabbi Jaeger. One size, $79; free US &amp; Canada shipping on orders of $100 or more.">
   <link rel="canonical" href="https://avigailmeyerson.com/portraits/rabbi-jaeger">
   <meta property="og:type" content="product">
   <meta property="og:title" content="Rabbi Jaeger — watercolor portrait print">
-  <meta property="og:description" content="Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of Rabbi Jaeger. Three sizes from $79; free US &amp; Canada shipping on orders of $100 or more.">
+  <meta property="og:description" content="Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of Rabbi Jaeger. One size, $79; free US &amp; Canada shipping on orders of $100 or more.">
   <meta property="og:image" content="https://avigailmeyerson.com/assets/rabbi-jaeger.jpg">
   <meta property="og:url" content="https://avigailmeyerson.com/portraits/rabbi-jaeger">
   <link rel="icon" href="/favicon.ico">
@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/assets/shop.css">
   <link rel="stylesheet" href="/assets/art-zoom.css">
   <script src="/assets/cart.js"></script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "Rabbi Jaeger — watercolor portrait print", "description": "Rabbi Naftali Jaeger is the rosh yeshiva of Sh’or Yoshuv, the yeshiva serving the Far Rockaway and Five Towns community, founded by Rabbi Shlomo Freifeld. Avigail paints him warm and smiling in a brown hat, in a burst of pink, green and violet. It is one of her most colorful portraits.", "image": "https://avigailmeyerson.com/assets/rabbi-jaeger.jpg", "url": "https://avigailmeyerson.com/portraits/rabbi-jaeger", "brand": {"@type": "Brand", "name": "Art by Avigail"}, "category": "Gedolim Portraits", "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": 79, "highPrice": 199, "offerCount": 3, "availability": "https://schema.org/InStock"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://avigailmeyerson.com/"}, {"@type": "ListItem", "position": 2, "name": "Prints", "item": "https://avigailmeyerson.com/prints"}, {"@type": "ListItem", "position": 3, "name": "Rabbi Jaeger", "item": "https://avigailmeyerson.com/portraits/rabbi-jaeger"}]}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "name": "Rabbi Jaeger — watercolor portrait print", "description": "Rabbi Naftali Jaeger is the rosh yeshiva of Sh’or Yoshuv, the yeshiva serving the Far Rockaway and Five Towns community, founded by Rabbi Shlomo Freifeld. Avigail paints him warm and smiling in a brown hat, in a burst of pink, green and violet. It is one of her most colorful portraits.", "image": "https://avigailmeyerson.com/assets/rabbi-jaeger.jpg", "url": "https://avigailmeyerson.com/portraits/rabbi-jaeger", "brand": {"@type": "Brand", "name": "Art by Avigail"}, "category": "Gedolim Portraits", "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": 79, "highPrice": 79, "offerCount": 1, "availability": "https://schema.org/InStock"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://avigailmeyerson.com/"}, {"@type": "ListItem", "position": 2, "name": "Prints", "item": "https://avigailmeyerson.com/prints"}, {"@type": "ListItem", "position": 3, "name": "Rabbi Jaeger", "item": "https://avigailmeyerson.com/portraits/rabbi-jaeger"}]}]}</script>
   <style>
     .crumbs{margin:22px 0 0;font-size:.88rem;color:var(--muted)}
     .crumbs a{text-decoration:none}
@@ -74,7 +74,7 @@
         <div class="story"><p>Rabbi Naftali Jaeger is the rosh yeshiva of Sh’or Yoshuv, the yeshiva serving the Far Rockaway and Five Towns community, founded by Rabbi Shlomo Freifeld.</p><p>Avigail paints him warm and smiling in a brown hat, in a burst of pink, green and violet. It is one of her most colorful portraits.</p></div>
         <div class="buy" data-artwork="Rabbi Jaeger" data-image="https://avigailmeyerson.com/assets/rabbi-jaeger.jpg" data-thumb="/assets/web/rabbi-jaeger.webp" data-url="/portraits/rabbi-jaeger">
           <p class="buy-label" id="size-label">Choose a print size (inches)</p>
-          <div class="sizes" role="group" aria-labelledby="size-label"><button type="button" data-size="10 × 14" data-price="79" aria-pressed="false"><b>$79</b>10 × 14 in</button><button type="button" data-size="14 × 20" data-price="129" aria-pressed="false"><b>$129</b>14 × 20 in</button><button type="button" data-size="18 × 26" data-price="199" aria-pressed="false"><b>$199</b>18 × 26 in</button></div>
+          <div class="sizes" role="group" aria-labelledby="size-label"><button type="button" data-size="10 × 14" data-price="79" aria-pressed="false"><b>$79</b>10 × 14 in</button></div>
           <div class="buy-row">
             <div class="qty" role="group" aria-label="Quantity">
               <button type="button" data-step="-1" aria-label="One fewer" disabled>−</button>
@@ -113,6 +113,7 @@
       chosen = b; sizes.classList.remove('invalid'); err.hidden = true;
       sizes.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
     });
+    if (sizes.children.length === 1) sizes.firstElementChild.click();  // only one size: pick it
     box.querySelector('.qty').addEventListener('click', function (e) {
       var b = e.target.closest('[data-step]'); if (!b) return;
       qty = Math.max(1, Math.min(max, qty + Number(b.dataset.step)));

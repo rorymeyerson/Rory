@@ -17,6 +17,17 @@ SERIES = "Gedolim Portraits"
 # Keep in step with PRODUCTS.watercolor in index.html and PRICES in api/create-checkout-session.js
 SIZES = [("10 × 14", 79), ("14 × 20", 129), ("18 × 26", 199)]
 
+
+def print_sizes(title, sizes=SIZES):
+    """The sizes offered for one painting: a painting whose line in PRINT_SKUS
+    (api/_finerworks.js) leaves a size out is not offered in that size."""
+    js = (ROOT / "api" / "_finerworks.js").read_text().split("const PRINT_SKUS", 1)[1].split("};", 1)[0]
+    m = re.search(r"'" + re.escape(title) + r"': \{([^}]*)\}", js)
+    if not m:
+        return list(sizes)
+    keys = re.findall(r"'([^']+)':", m.group(1))
+    return [(s, p) for s, p in sizes if s in keys]
+
 PORTRAITS = [
     {
         "title": "Chafetz Chaim",
@@ -109,9 +120,12 @@ def page(p):
     e = html.escape
     s = slug(p["title"])
     url = f"{SITE}/portraits/{s}"
+    sizes = print_sizes(p["title"])
     title = f'{p["title"]} Watercolor Portrait Print | Art by Avigail'
-    desc = (f'Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of {p["name"]}. '
-            f'{["One", "Two", "Three", "Four"][len(SIZES) - 1]} sizes from ${SIZES[0][1]}; free US & Canada shipping on orders of $100 or more.')
+    desc = (f'Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of {p["name"]}. ' +
+            (f'One size, ${sizes[0][1]}' if len(sizes) == 1 else
+             f'{["One", "Two", "Three", "Four"][len(sizes) - 1]} sizes from ${sizes[0][1]}') +
+            '; free US & Canada shipping on orders of $100 or more.')
     web, full = f'/assets/web/{p["image"]}.webp', f'/assets/{p["image"]}.jpg'
     schema = {
         "@context": "https://schema.org",
@@ -124,8 +138,8 @@ def page(p):
                 "url": url,
                 "brand": {"@type": "Brand", "name": "Art by Avigail"},
                 "category": SERIES,
-                "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": SIZES[0][1],
-                           "highPrice": SIZES[-1][1], "offerCount": len(SIZES), "availability": "https://schema.org/InStock"},
+                "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": sizes[0][1],
+                           "highPrice": sizes[-1][1], "offerCount": len(sizes), "availability": "https://schema.org/InStock"},
             },
             {
                 "@type": "BreadcrumbList",
@@ -139,7 +153,7 @@ def page(p):
     }
     chips = "".join(
         f'<button type="button" data-size="{e(size)}" data-price="{price}" aria-pressed="false"><b>${price}</b>{e(size)} in</button>'
-        for size, price in SIZES)
+        for size, price in sizes)
     story = "".join(f"<p>{e(t)}</p>" for t in p["story"])
     others = "".join(
         f'<a class="other" href="/portraits/{slug(o["title"])}"><img src="/assets/web/{o["image"]}.webp" alt="" loading="lazy" decoding="async">'
@@ -259,6 +273,7 @@ def page(p):
       chosen = b; sizes.classList.remove('invalid'); err.hidden = true;
       sizes.querySelectorAll('button').forEach(function (x) {{ x.setAttribute('aria-pressed', String(x === b)); }});
     }});
+    if (sizes.children.length === 1) sizes.firstElementChild.click();  // only one size: pick it
     box.querySelector('.qty').addEventListener('click', function (e) {{
       var b = e.target.closest('[data-step]'); if (!b) return;
       qty = Math.max(1, Math.min(max, qty + Number(b.dataset.step)));

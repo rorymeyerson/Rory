@@ -113,6 +113,7 @@
       chosen = b; sizes.classList.remove('invalid'); err.hidden = true;
       sizes.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
     });
+    if (sizes.children.length === 1) sizes.firstElementChild.click();  // only one size: pick it
     box.querySelector('.qty').addEventListener('click', function (e) {
       var b = e.target.closest('[data-step]'); if (!b) return;
       qty = Math.max(1, Math.min(max, qty + Number(b.dataset.step)));

@@ -18,11 +18,18 @@
   // Current print prices (keep in step with PRICES in api/create-checkout-session.js), so a cart
   // saved in this browser before a price change shows what checkout will actually charge.
   var PRICES = { watercolor: { '10 × 14': 79, '14 × 20': 129, '18 × 26': 199 }, kesubah: { '12 × 18': 300 } };
+  // Paintings offered in fewer sizes (keep in step with PRINT_SKUS in api/_finerworks.js).
+  var ONLY_SIZES = { 'Rabbi Jaeger': ['10 × 14'] };
+  function offered(it) {
+    var only = (it.product || 'watercolor') === 'watercolor' && ONLY_SIZES[it.artwork];
+    return !only || only.indexOf(it.size) !== -1;
+  }
 
   function read() {
     var v;
     try { v = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(v)) v = []; }
     catch (e) { v = memory.slice(); }
+    v = v.filter(offered);
     v.forEach(function (it) {
       var p = PRICES[it.product || 'watercolor'];
       if (p && p[it.size]) it.price = p[it.size];

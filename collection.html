@@ -2126,19 +2126,28 @@
     });
     printSize.addEventListener('invalid', () => sizeChips.classList.add('invalid'));
 
+    // Paintings offered in fewer print sizes (keep in step with PRINT_SKUS in api/_finerworks.js).
+    const ONLY_SIZES = { 'Rabbi Jaeger': ['10 × 14'] };
+    const sizesFor = (product, title) => {
+      const only = product === 'watercolor' && ONLY_SIZES[title];
+      return only ? PRODUCTS[product].sizes.filter(([size]) => only.includes(size)) : PRODUCTS[product].sizes;
+    };
+
     // Show the starting price on every card that doesn't already show one
     document.querySelectorAll('.buy-row:not(.has-price) .buy-now').forEach(btn => {
-      const config = PRODUCTS[btn.dataset.product || 'watercolor'];
-      if (!config) return;
-      const low = Math.min(...config.sizes.map(([, price]) => price));
-      const label = (config.sizes.length > 1 ? 'From $' : '$') + low.toLocaleString('en-US') + (config.sizes.length === 1 ? ` · ${config.sizes[0][0]} print` : '');
+      const product = btn.dataset.product || 'watercolor';
+      if (!PRODUCTS[product]) return;
+      const art = btn.closest('.art-card') && btn.closest('.art-card').querySelector('.art-button');
+      const sizes = sizesFor(product, art ? art.dataset.title : '');
+      const low = Math.min(...sizes.map(([, price]) => price));
+      const label = (sizes.length > 1 ? 'From $' : '$') + low.toLocaleString('en-US') + (sizes.length === 1 ? ` · ${sizes[0][0]} print` : '');
       btn.insertAdjacentHTML('beforebegin', `<span class="price">${label}</span>`);
       btn.parentElement.classList.add('has-price');
     });
 
     function openPrintOrder(button, product = 'watercolor') {
       const thumb = button.querySelector('img');
-      const config = PRODUCTS[product];
+      const config = Object.assign({}, PRODUCTS[product], { sizes: sizesFor(product, button.dataset.title) });
       selectedProduct = product;
       selectedArtwork = button.dataset.title;
       selectedImage = button.dataset.src;

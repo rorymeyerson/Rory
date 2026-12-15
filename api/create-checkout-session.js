@@ -18,6 +18,11 @@ const PRICES = {
 
 // Prints that can go in the cart: the titles must match the site exactly.
 const CATALOG = { watercolor: Object.keys(PRINT_SKUS), kesubah: Object.keys(KESUBAH_SKUS) };
+// A painting listed in PRINT_SKUS / KESUBAH_SKUS is offered only in the sizes on its line.
+const offersSize = (product, artwork, size) => {
+  const row = (product === 'kesubah' ? KESUBAH_SKUS : PRINT_SKUS)[artwork];
+  return !row || Object.prototype.hasOwnProperty.call(row, size);
+};
 const MAX_CART_LINES = 10;
 
 // Cart checkout: several prints (portrait and kesubah prints, never originals) in one payment.
@@ -33,7 +38,7 @@ async function cartCheckout(req, res, rawItems) {
     const size = raw && typeof raw.size === 'string' ? raw.size : '';
     const qty = Math.trunc(Number(raw && raw.quantity) || 0);
     const amount = PRICES[product][size];
-    if (!CATALOG[product].includes(artwork) || !amount) {
+    if (!CATALOG[product].includes(artwork) || !amount || !offersSize(product, artwork, size)) {
       res.status(400).json({ error: `“${artwork || 'An item'}” is not available in that size. Please remove it and add it again.` });
       return;
     }
@@ -125,7 +130,7 @@ module.exports = async (req, res) => {
     return;
   }
   const amount = sizes[size];
-  if (!amount) {
+  if (!amount || (!isOriginal && !offersSize(product, artwork.trim(), size))) {
     res.status(400).json({ error: isOriginal ? 'This original is not available.' : 'Invalid print size.' });
     return;
   }
