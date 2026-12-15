@@ -132,3 +132,5 @@ Watermark and hover zoom on the portrait and original pages (added 2026-12-15):
   The watermark stays on while zoomed. The full-size file is only loaded when someone zooms.
 - Code: assets/art-zoom.css and assets/art-zoom.js, used by scripts/build_portraits.py and
   scripts/build_originals.py.
+- Chazon Ish: the site shows assets/chazon-ish-display.jpg (an even white border at exactly 3:4,
+  made by scripts/make_display_border.py). The original scan assets/chazon-ish.jpg is kept as is.

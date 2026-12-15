@@ -91,7 +91,7 @@ PORTRAITS = [
     {
         "title": "Chazon Ish",
         "name": "the Chazon Ish",
-        "image": "chazon-ish",
+        "image": "chazon-ish-display",
         "alt": "Watercolor portrait of the Chazon Ish, an elderly rabbi with a white beard, round glasses and a gray hat, against orange and yellow washes",
         "story": [
             "Rabbi Avraham Yeshaya Karelitz (1878–1953) is known by the name of his seforim, Chazon Ish. From Bnei Brak, where he settled in 1933, he became a leading posek and guide of the Torah world in Eretz Yisrael.",
