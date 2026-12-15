@@ -41,8 +41,8 @@ PORTRAITS = [
     {
         "title": "Rabbi Lopiansky",
         "name": "Rabbi Lopiansky",
-        "image": "rabbi-lopiansky",
-        "alt": "Watercolor portrait of a bearded man with glasses wearing a blue striped shirt",
+        "image": "rabbi-lopiansky-display",
+        "alt": "Watercolor portrait of Rabbi Lopiansky, a bearded rabbi with glasses and a black yarmulke in a blue shirt, against soft washes of blue and rose",
         "story": [
             "Rabbi Aharon Lopiansky is the rosh yeshiva of the Yeshiva of Greater Washington, and a maggid shiur and speaker heard by thousands.",
             "Avigail catches him mid-thought, in loose washes of blue and rose.",

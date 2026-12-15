@@ -20,7 +20,7 @@ paper = (sat < 22) & (lum > 215)
 # paper colour of this sheet, from the bare paper near the edges
 edge = np.zeros_like(paper); edge[:, :60] = edge[:, -60:] = edge[:60] = edge[-60:] = True
 PAPER = TARGET
-P = 30                                   # thin strip top and bottom
+P = int(sys.argv[4]) if len(sys.argv) > 4 else 30   # strip top and bottom
 S = int(round((0.75 * (h + 2*P) - w) / 2))  # sides make it exactly 3:4
 pm = cv2.GaussianBlur(paper.astype(np.float32), (0, 0), 3)
 yy, xx = np.mgrid[0:h, 0:w]
