@@ -917,7 +917,7 @@
       padding: calc(var(--nav-h) + 40px) 0 60px;
     }
     .hero .eyebrow { color: #e9d6b4; }
-    .hero .tagline { color: rgba(255,255,255,.92); text-shadow: 0 1px 14px rgba(0,0,0,.25); }
+    .hero .tagline { color: rgba(255,255,255,.96); text-shadow: 0 1px 3px rgba(0,0,0,.45), 0 1px 14px rgba(0,0,0,.35); }
     .hero .cta { background: #fff; color: var(--ink); }
     .hero .cta:hover { background: var(--paper); }
     .hero-logo { filter: drop-shadow(0 2px 12px rgba(0,0,0,.25)); }
@@ -1061,9 +1061,17 @@
     .hero-ctas .cta { border-radius: 999px; padding: 15px 26px; justify-content: center; }
     .hero-ctas .cta-primary { background: var(--wine); color: #fff; }
     .hero-ctas .cta-primary:hover { background: #24485c; }
-    /* Desktop: tagline + buttons float just under the signature, as before */
-    .hero-actions { position: absolute; z-index: 2; left: var(--frame); top: calc(var(--frame) + 1.6rem + clamp(200px, 25vw, 400px) * .435); }
-    .hero-actions .tagline { margin-top: 18px; }
+    /* Desktop: tagline + buttons sit in the bottom-left corner of the painting */
+    .hero-actions { position: absolute; z-index: 2; left: var(--frame); bottom: var(--frame); }
+    .hero-actions .tagline { margin-top: 0; }
+    /* Soft shade behind the bottom-left corner so the white text stays readable on the painting */
+    .hero-actions::before {
+      content: ""; position: absolute; z-index: -1; pointer-events: none;
+      left: calc(-1 * var(--frame)); bottom: calc(-1 * var(--frame));
+      width: calc(100% + 2 * var(--frame) + 260px); height: calc(100% + 2 * var(--frame) + 160px);
+      background: radial-gradient(ellipse 80% 85% at 0% 100%, rgba(18,30,46,.62) 0%, rgba(18,30,46,.45) 40%, rgba(18,30,46,0) 100%);
+    }
+    @media (max-width: 860px) { .hero-actions::before { display: none; } }
     /* Phones and tablets: painting gets the whole frame; text and buttons sit in a strip below it */
     @media (max-width: 860px) {
       .hero { display: flex; flex-direction: column; align-items: stretch; }
