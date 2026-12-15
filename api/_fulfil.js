@@ -123,7 +123,7 @@ async function fulfilSession(stripe, sessionId) {
   }
 
   // FinerWorks has the order: record it first, so no later call can send it again.
-  const { orderId, testMode } = sent;
+  const { orderId, testMode, shipping } = sent;
   await stripe.paymentIntents.update(pi.id, {
     metadata: { finerworks_order: orderId, finerworks_test: String(testMode), finerworks_status: 'handled', finerworks_lock: '' },
   });
@@ -132,7 +132,8 @@ async function fulfilSession(stripe, sessionId) {
     testMode
       ? 'A print order was paid for and sent to FinerWorks in TEST MODE. It will NOT be printed. Set FINERWORKS_LIVE=true in Vercel to place real orders.'
       : 'A print order was paid for and automatically sent to FinerWorks for printing and shipping. Nothing for you to do.',
-    [...rows, ['FinerWorks order', orderId]],
+    [...rows, ['FinerWorks order', orderId],
+      ['Shipping', shipping ? shipping.method + (shipping.rate != null ? ` ($${shipping.rate.toFixed(2)})` : '') : '']],
   );
   return { state: 'done', sent: true, test: testMode };
 }
