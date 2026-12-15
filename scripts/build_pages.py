@@ -51,7 +51,7 @@ PAGES = [
         "tab": "watercolor",
         "body_class": "subpage subpage-collection",
         "drop": ["about"],
-        "faq": ['sizes', 'ship', 'delivery', 'guarantee', 'orig', 'comm'],
+        "faq": ['sizes', 'ship', 'delivery', 'gift', 'guarantee', 'orig', 'comm'],
         "next": ['prints', 'kesubahs', 'commission'],
     },
     {
@@ -82,7 +82,7 @@ PAGES = [
         "tab": "prints",
         "body_class": "subpage subpage-collection",
         "drop": ["about"],
-        "faq": ['sizes', 'ship', 'delivery', 'guarantee', 'more'],
+        "faq": ['sizes', 'ship', 'delivery', 'gift', 'guarantee', 'more'],
         "next": ['collection', 'kesubahs', 'commission'],
     },
     {
@@ -116,7 +116,7 @@ NEXT_CARDS = {
 FAQ_QUESTIONS = {
     "sizes": "What print sizes", "ship": "Where do prints ship", "more": "Can I order more than one",
     "kes": "How do names and dates go", "comm": "Does Avigail accept commissions", "orig": "Can original paintings be shipped",
-    "delivery": "How long does delivery take", "guarantee": "What if I’m not happy",
+    "delivery": "How long does delivery take", "guarantee": "What if I’m not happy", "gift": "Can I send a print as a gift",
 }
 ABOUT_LINK_FIX = """  <script>
     // The About page has no gallery or form: let in-page shortcuts link to their own pages instead

@@ -77,8 +77,8 @@ def page(o, price):
     url = SITE + path
     medium = o["medium"].lower()
     title = f'{o["title"]}: Original {o["medium"]} Painting | Art by Avigail'
-    desc = (f'Own Avigail Meyerson’s one-of-a-kind original {medium} painting “{o["title"]}”. '
-            f'Hand-painted, only one exists. ${price:,}, shipped to the US & Canada.')
+    desc = (f'“{o["title"]}”, a one-of-a-kind original {medium} by Avigail Meyerson. '
+            f'Only one exists. ${price:,}, free shipping to the US & Canada.')
     schema = {
         "@context": "https://schema.org",
         "@graph": [
