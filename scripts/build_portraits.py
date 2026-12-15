@@ -88,6 +88,16 @@ PORTRAITS = [
             "Here he sits with pen in hand over an open sefer, against loose green washes.",
         ],
     },
+    {
+        "title": "Chazon Ish",
+        "name": "the Chazon Ish",
+        "image": "chazon-ish",
+        "alt": "Watercolor portrait of the Chazon Ish, an elderly rabbi with a white beard, round glasses and a gray hat, against orange and yellow washes",
+        "story": [
+            "Rabbi Avraham Yeshaya Karelitz (1878–1953) is known by the name of his seforim, Chazon Ish. From Bnei Brak, where he settled in 1933, he became a leading posek and guide of the Torah world in Eretz Yisrael.",
+            "Avigail paints him in a gray hat and round glasses, against warm orange and yellow washes.",
+        ],
+    },
 ]
 
 
@@ -101,7 +111,7 @@ def page(p):
     url = f"{SITE}/portraits/{s}"
     title = f'{p["title"]} Watercolor Portrait Print | Art by Avigail'
     desc = (f'Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of {p["name"]}. '
-            f'Four sizes from ${SIZES[0][1]}; free US & Canada shipping on orders of $100 or more.')
+            f'{["One", "Two", "Three", "Four"][len(SIZES) - 1]} sizes from ${SIZES[0][1]}; free US & Canada shipping on orders of $100 or more.')
     web, full = f'/assets/web/{p["image"]}.webp', f'/assets/{p["image"]}.jpg'
     schema = {
         "@context": "https://schema.org",

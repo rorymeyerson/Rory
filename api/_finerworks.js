@@ -25,6 +25,7 @@ const PRINT_SKUS = {
   'Rabbi Jaeger': { '10 × 14': '', '14 × 20': '', '18 × 26': '' },
   'Rabbi Shmuelevitz': { '10 × 14': '', '14 × 20': '', '18 × 26': '' },
   'Rabbi Moshe Feinstein': { '10 × 14': '', '14 × 20': '', '18 × 26': '' },
+  'Chazon Ish': { '10 × 14': '', '14 × 20': '', '18 × 26': '' },
 };
 
 const KESUBAH_SKUS = {
