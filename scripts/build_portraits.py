@@ -8,6 +8,7 @@ api/_finerworks.js exactly), then run:
 """
 import html
 import json
+from site_chrome import header, FOOTER, GUARANTEE
 import pathlib
 import re
 
@@ -63,7 +64,7 @@ PORTRAITS = [
         "title": "Rabbi Dessler",
         "name": "Rabbi Dessler",
         "image": "rabbi-dessler",
-        "alt": "Watercolor portrait of a bearded man in a dark hat against yellow, green and blue washes",
+        "alt": "Watercolor portrait of Rabbi Eliyahu Eliezer Dessler in a dark hat, against yellow, green and blue washes",
         "story": [
             "Rabbi Eliyahu Eliezer Dessler (1892–1953) was mashgiach of the Ponevezh Yeshiva in Bnei Brak. His mussar teachings, gathered by his students, became the classic Michtav Me’Eliyahu.",
             "Avigail sets him in a dark hat against bright yellow, green and blue.",
@@ -73,7 +74,7 @@ PORTRAITS = [
         "title": "Rabbi Jaeger",
         "name": "Rabbi Jaeger",
         "image": "rabbi-jaeger",
-        "alt": "Watercolor portrait of an older bearded man in a brown hat against pink, green and violet washes",
+        "alt": "Watercolor portrait of Rabbi Naftali Jaeger, smiling in a brown hat, against pink, green and violet washes",
         "story": [
             "Rabbi Naftali Jaeger is the rosh yeshiva of Sh’or Yoshuv, the yeshiva serving the Far Rockaway and Five Towns community, founded by Rabbi Shlomo Freifeld.",
             "Avigail paints him warm and smiling in a brown hat, in a burst of pink, green and violet. It is one of her most colorful portraits.",
@@ -83,7 +84,7 @@ PORTRAITS = [
         "title": "Rabbi Shmuelevitz",
         "name": "Rabbi Shmuelevitz",
         "image": "new-watercolor-portrait",
-        "alt": "Watercolor portrait of a bearded man in a black hat resting his cheek on his hand against teal-blue washes",
+        "alt": "Watercolor portrait of Rabbi Chaim Shmuelevitz in a black hat, resting his cheek on his hand, against teal-blue washes",
         "story": [
             "Rabbi Chaim Shmuelevitz (1902–1979) was rosh yeshiva of the Mir Yeshiva in Jerusalem; his mussar talks are collected in Sichos Mussar.",
             "Avigail paints him with his cheek resting on his hand, against cool teal-blue washes.",
@@ -93,7 +94,7 @@ PORTRAITS = [
         "title": "Rabbi Moshe Feinstein",
         "name": "Rabbi Moshe Feinstein",
         "image": "rabbi-feinstein",
-        "alt": "Watercolor portrait of an elderly rabbi with a white beard and black yarmulke, pen in hand over an open book, against loose green washes",
+        "alt": "Watercolor portrait of Rabbi Moshe Feinstein, pen in hand over an open sefer, against loose green washes",
         "story": [
             "Rabbi Moshe Feinstein (1895–1986), rosh yeshiva of Mesivtha Tifereth Jerusalem in New York, was the leading posek of his generation; his responsa fill the volumes of Igros Moshe.",
             "Here he sits with pen in hand over an open sefer, against loose green washes.",
@@ -125,7 +126,7 @@ def page(p):
     desc = (f'Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of {p["name"]}. ' +
             (f'One size, ${sizes[0][1]}' if len(sizes) == 1 else
              f'{["One", "Two", "Three", "Four"][len(sizes) - 1]} sizes from ${sizes[0][1]}') +
-            '; free US & Canada shipping on orders of $100 or more.')
+            '; free US & Canada shipping over $100.')
     web, full = f'/assets/web/{p["image"]}.webp', f'/assets/{p["image"]}.jpg'
     schema = {
         "@context": "https://schema.org",
@@ -208,19 +209,19 @@ def page(p):
     .other{{text-decoration:none;font-size:.95rem}}
     .other img{{aspect-ratio:3/4;object-fit:cover;width:100%;margin-bottom:8px;border:1px solid var(--line);background:#fff}}
     .other:hover span{{text-decoration:underline;text-underline-offset:3px}}
-    @media (max-width:860px){{.portrait{{grid-template-columns:1fr}}.others{{grid-template-columns:repeat(3,minmax(0,1fr))}}}}
+    .delivery{{margin:14px 0 0;font-weight:600;color:var(--ink);font-size:.98rem}}
+    .m-buy{{display:none}}
+    @media (max-width:860px){{.portrait{{grid-template-columns:1fr}}.others{{grid-template-columns:repeat(3,minmax(0,1fr))}}
+      .m-buy:not([hidden]){{display:flex;position:fixed;z-index:20;left:0;right:0;bottom:0;align-items:center;justify-content:space-between;gap:12px;
+        padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(251,249,245,.97);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(39,29,25,.08)}}
+      .m-buy span{{font-size:.95rem}} .m-buy b{{font-size:1.15rem}} .m-buy .btn{{min-height:44px;padding:0 20px}}
+      body.has-m-buy footer{{padding-bottom:90px}}}}
     @media (max-width:460px){{.sizes{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
   </style>
 </head>
 <body>
   <div class="wrap">
-    <header class="site-head">
-      <a class="logo" href="/" aria-label="Art by Avigail home"><span>Art by</span><img src="/assets/web/avigail-logo.webp" alt="" width="986" height="429"></a>
-      <nav class="head-links" aria-label="Shop">
-        <a href="/prints">Prints</a>
-        <a href="/cart" data-cart-link data-cart-always>Cart<span class="cart-count" data-cart-count>0</span></a>
-      </nav>
-    </header>
+{header()}
     <p class="crumbs"><a href="/">Home</a> / <a href="/prints">Prints</a> / {e(p["title"])}</p>
 
     <main class="portrait">
@@ -232,7 +233,8 @@ def page(p):
         <p class="kicker">{SERIES} · Watercolor</p>
         <h1>{e(p["title"])}</h1>
         <div class="story">{story}</div>
-        <div class="buy" data-artwork="{e(p["title"])}" data-image="{SITE}{full}" data-thumb="{web}" data-url="/portraits/{s}">
+        <div class="m-buy" hidden><span><b>From ${sizes[0][1]}</b> · {len(sizes)} size{"s" if len(sizes) > 1 else ""}</span><button class="btn btn-primary" type="button">Choose a size</button></div>
+        <div class="buy" id="buy" data-artwork="{e(p["title"])}" data-image="{SITE}{full}" data-thumb="{web}" data-url="/portraits/{s}">
           <p class="buy-label" id="size-label">Choose a print size (inches)</p>
           <div class="sizes" role="group" aria-labelledby="size-label">{chips}</div>
           <div class="buy-row">
@@ -243,7 +245,9 @@ def page(p):
             </div>
             <button class="btn btn-primary add" type="button">Add to cart</button>
           </div>
-          <p class="error" hidden></p>
+          <p class="error" role="alert" hidden></p>
+          <p class="delivery">Printed to order · arrives in 5–7 business days</p>
+          {GUARANTEE}
           <ul class="facts">
             <li>Printed from Avigail’s original hand-painted watercolor</li>
             <li>Unframed</li>
@@ -261,7 +265,7 @@ def page(p):
     </section>
   </div>
 
-  <footer><div class="wrap">© Avigail Meyerson · Art by Avigail · <a href="/">avigailmeyerson.com</a> · All artwork is the original work of Avigail Meyerson and protected by copyright.</div></footer>
+{FOOTER}
 
   <script>
   (function () {{
@@ -273,7 +277,14 @@ def page(p):
       chosen = b; sizes.classList.remove('invalid'); err.hidden = true;
       sizes.querySelectorAll('button').forEach(function (x) {{ x.setAttribute('aria-pressed', String(x === b)); }});
     }});
-    if (sizes.children.length === 1) sizes.firstElementChild.click();  // only one size: pick it
+    if (sizes.firstElementChild) sizes.firstElementChild.click();  // start with the first size (10 × 14) chosen
+    // Phones: keep the price and a "Choose a size" button on screen until the buying section shows
+    var mbuy = document.querySelector('.m-buy');
+    if (mbuy && 'IntersectionObserver' in window) {{
+      mbuy.hidden = false; document.body.classList.add('has-m-buy');
+      mbuy.querySelector('button').addEventListener('click', function () {{ box.scrollIntoView({{ behavior: 'smooth', block: 'center' }}); }});
+      new IntersectionObserver(function (en) {{ en.forEach(function (x) {{ mbuy.hidden = x.isIntersecting || x.boundingClientRect.top < 0; }}); }}).observe(box);
+    }}
     box.querySelector('.qty').addEventListener('click', function (e) {{
       var b = e.target.closest('[data-step]'); if (!b) return;
       qty = Math.max(1, Math.min(max, qty + Number(b.dataset.step)));

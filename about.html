@@ -12,12 +12,12 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="About Avigail Meyerson | Art by Avigail" />
   <meta property="og:description" content="Meet Avigail Meyerson, an artist from New Jersey who paints portraits, holy scenes, Judaica and kesubahs in oil and watercolor." />
-  <meta property="og:image" content="https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg" />
+  <meta property="og:image" content="https://avigailmeyerson.com/assets/avigail-portrait.jpg" />
   <meta property="og:url" content="https://avigailmeyerson.com/about" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="About Avigail Meyerson | Art by Avigail" />
   <meta name="twitter:description" content="Meet Avigail Meyerson, an artist from New Jersey who paints portraits, holy scenes, Judaica and kesubahs in oil and watercolor." />
-  <meta name="twitter:image" content="https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg" />
+  <meta name="twitter:image" content="https://avigailmeyerson.com/assets/avigail-portrait.jpg" />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
@@ -178,7 +178,7 @@
       color: var(--wine);
       font-weight: 600;
     }
-    .hero h1 {
+    .hero .hero-sig {
       margin: 0;
       font: 400 clamp(3.2rem, 6.4vw, 6.8rem)/.88 "Newsreader", serif;
       letter-spacing: -.045em;
@@ -336,6 +336,7 @@
     }
     .art-frame::after {
       content: "Art by Avigail";
+      content: "Art by Avigail" / "";
       position: absolute;
       left: 50%;
       top: 50%;
@@ -499,6 +500,7 @@
     .lightbox-stage { min-height: 0; display: grid; place-items: center; position: relative; padding: 8px 0 16px; }
     .lightbox-stage::after {
       content: "Art by Avigail";
+      content: "Art by Avigail" / "";
       position: absolute;
       left: 50%;
       top: 50%;
@@ -605,6 +607,7 @@
     }
     .print-preview-image-wrap::after {
       content: "Art by Avigail";
+      content: "Art by Avigail" / "";
       position: absolute;
       left: 50%;
       top: 50%;
@@ -768,7 +771,7 @@
     }
     @media (max-width: 620px) {
       .hero-copy { padding: 58px 20px 44px; }
-      .hero h1 { font-size: clamp(3.1rem, 18vw, 4.6rem); }
+      .hero .hero-sig { font-size: clamp(3.1rem, 18vw, 4.6rem); }
       .hero-logo { width: min(100%, 360px); margin-top: 5px; }
       .tagline { margin-top: 24px; }
       .hero-art { margin: 0; min-height: 0; aspect-ratio: 16 / 9; background: var(--paper-light); }
@@ -992,7 +995,7 @@
       margin: 0;
       padding: 0;
     }
-    .hero h1 { line-height: 0; }
+    .hero .hero-sig { line-height: 0; }
     .hero-logo {
       display: block;
       width: clamp(200px, 25vw, 400px);
@@ -1156,6 +1159,51 @@
     .next-card span { color: var(--muted); font-size: .95rem; }
     .next-card em { margin-top: 6px; font-style: normal; font-size: .82rem; letter-spacing: .14em; text-transform: uppercase; color: var(--wine); }
     @media (max-width: 760px) { .next-links { grid-template-columns: 1fr; } }
+
+    /* Site fixes (Dec 2026) ------------------------------------------------- */
+    /* 1. Nothing on the commission page may push the page wider than the screen */
+    body { overflow-x: clip; }
+    .commission-panel { overflow-x: clip; }
+    .cm-form-wrap { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
+    .cs-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+    @media (max-width: 900px) { .cm-form-wrap, .cs-row { grid-template-columns: minmax(0, 1fr); } }
+    .cm-alt, .contact-note { overflow-wrap: anywhere; }
+    /* 2. The hero headline is now the line that says what's sold */
+    h1.tagline { font-weight: 400; }
+    .hero h1.tagline { font-size: clamp(1.2rem, 1.9vw, 1.6rem); line-height: 1.3; font-weight: 500; }
+    @media (max-width: 860px) { .hero .hero-actions h1.tagline { font-size: 1.02rem; font-weight: 600; } }
+    /* 16. Watermark sits in the lower corner, clear of faces */
+    .art-frame::after, .print-preview-image-wrap::after {
+      left: auto; top: auto; right: 7%; bottom: 6%;
+      transform: rotate(-8deg); font-size: clamp(.95rem, 1.6vw, 1.25rem);
+    }
+    .lightbox-stage::after { top: auto; bottom: 64px; transform: translateX(-50%); font-size: clamp(1.1rem, 2.2vw, 1.6rem); }
+    /* 7. "From $X" lines (shown only once prices are set) */
+    .from-price { margin: -6px 0 18px !important; color: var(--wine) !important; font-weight: 600; letter-spacing: .04em; }
+    /* 19. Form error in words */
+    .field-error { margin: 6px 0 0; color: #b3261e; font-size: .9rem; font-weight: 600; }
+    /* 5. Satisfaction guarantee in the order window */
+    .guarantee-line { display: flex; align-items: center; gap: 12px; margin: 14px 0 0; font-size: .88rem; line-height: 1.4; color: var(--ink); grid-column: 1 / -1; }
+    .guarantee-line img { flex: none; width: 44px; height: 44px; }
+    .guarantee-line a { color: var(--wine); }
+    /* Footer policy links */
+    .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 18px 0 0; font-size: .85rem; }
+    .footer-links a { color: inherit; opacity: .85; }
+    /* 8. Commission page: one headline, and a button to the form right under it */
+    .page-ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+    .page-ctas .cta { border-radius: 999px; padding: 14px 24px; text-decoration: none; font-weight: 600; font-size: .92rem; }
+    .page-ctas .cta-primary { background: var(--wine); color: #fff; }
+    .page-ctas .cta:not(.cta-primary) { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+    [data-page="commissions"] .cs-banner h3, [data-page="commissions"] .cs-intro { display: none; }
+    [data-page="commissions"] .cs-banner { min-height: 240px; margin-bottom: 60px; }
+    [data-page="commissions"] .cs-video { margin-top: 0; }
+    .page-from { margin: 0; color: var(--wine); font-weight: 600; }
+    /* 11. Prints page: a short banner so the prints show on the first screen */
+    [data-page="prints"] .page-intro { padding: calc(var(--nav-h) + 26px) 0 22px; }
+    [data-page="prints"] .page-intro-inner { gap: 6px; }
+    [data-page="prints"] .page-intro h1 { font-size: clamp(2rem, 4vw, 3rem); }
+    [data-page="prints"] .page-intro p.page-lede { margin-top: 2px; font-size: 1rem; }
+    [data-page="prints"] #collection { padding-top: 22px; }
   </style>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://avigailmeyerson.com/#website","url":"https://avigailmeyerson.com/","name":"Art by Avigail","description":"Jewish fine art by Avigail Meyerson: Gedolim portraits, hand-painted kesubahs, commissions and portrait prints.","publisher":{"@id":"https://avigailmeyerson.com/#business"},"inLanguage":"en-US"},{"@type":"Organization","@id":"https://avigailmeyerson.com/#business","name":"Art by Avigail","alternateName":"Avigail Meyerson Fine Art","description":"Jewish fine art by Avigail Meyerson: Gedolim portraits, hand-painted kesubahs, original oil and watercolor paintings, custom commissions and fine-art prints shipped to the US and Canada.","url":"https://avigailmeyerson.com/","logo":"https://avigailmeyerson.com/assets/icon-512.png","image":"https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg","email":"meyersonavigail@gmail.com","telephone":"+1-848-373-6066","founder":{"@id":"https://avigailmeyerson.com/#avigail"},"areaServed":[{"@type":"Country","name":"United States"},{"@type":"Country","name":"Canada"}],"contactPoint":{"@type":"ContactPoint","contactType":"commissions and orders","email":"meyersonavigail@gmail.com","telephone":"+1-848-373-6066","availableLanguage":["English"]},"knowsAbout":["Jewish art","Judaica","Gedolim portraits","Kesubahs","Ketubah art"]},{"@type":"Person","@id":"https://avigailmeyerson.com/#avigail","name":"Avigail Meyerson","alternateName":"Avigail","jobTitle":"Jewish Fine Artist","description":"Avigail Meyerson is a Jewish fine artist from New Jersey who paints watercolor portraits of Gedolim and rabbanim, hand-painted kesubahs, Judaica and holy scenes such as the Kotel, in oil and watercolor.","url":"https://avigailmeyerson.com/about","image":"https://avigailmeyerson.com/assets/avigail-portrait.jpg","email":"mailto:meyersonavigail@gmail.com","telephone":"+1-848-373-6066","homeLocation":{"@type":"Place","address":{"@type":"PostalAddress","addressRegion":"NJ","addressCountry":"US"}},"knowsAbout":["Jewish fine art","Judaica","Gedolim portraits","Portraits of rabbanim","Kesubah (ketubah) art","Watercolor painting","Oil painting","Portraiture","Paintings of the Kotel (Western Wall)"],"worksFor":{"@id":"https://avigailmeyerson.com/#business"}},{"@type":"ProfilePage","@id":"https://avigailmeyerson.com/about#webpage","url":"https://avigailmeyerson.com/about","name":"About Avigail Meyerson | Art by Avigail","description":"Meet Avigail Meyerson, an artist from New Jersey who paints portraits, holy scenes, Judaica and kesubahs in oil and watercolor.","isPartOf":{"@id":"https://avigailmeyerson.com/#website"},"about":{"@id":"https://avigailmeyerson.com/#avigail"},"breadcrumb":{"@id":"https://avigailmeyerson.com/about#breadcrumb"},"inLanguage":"en-US","primaryImageOfPage":{"@type":"ImageObject","url":"https://avigailmeyerson.com/assets/hero-kotel-gallery.jpg"},"mainEntity":{"@id":"https://avigailmeyerson.com/#avigail"}},{"@type":"BreadcrumbList","@id":"https://avigailmeyerson.com/about#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://avigailmeyerson.com/"},{"@type":"ListItem","position":2,"name":"About","item":"https://avigailmeyerson.com/about"}]}]}
@@ -1181,7 +1229,7 @@
         <a href="/commissions" data-open-tab="commission-info">Commission</a>
         <a class="nav-sale" href="/chanukah-sale" data-chanukah>Chanukah Sale</a>
         <a class="nav-cart" href="/cart" data-cart-link hidden>Cart<span class="cart-count" data-cart-count>0</span></a>
-        <a class="nav-cta" href="/commissions" data-book-call>Book a call</a>
+        <a class="nav-cta" href="/commissions#call" data-book-call>Request a call</a>
       </nav>
     </div>
   </header>
@@ -1191,7 +1239,6 @@
         <p class="section-label">Meet Avigail</p>
         <h1 id="page-title">About the Artist</h1>
         <p class="page-lede">The artist behind Art by Avigail: portraits, holy scenes, Judaica and kesubahs in oil and watercolor.</p>
-        <a class="page-home" href="/">Art by Avigail home</a>
       </div>
     </section>
 
@@ -1255,6 +1302,7 @@
           <div class="cs-media"><img src="assets/web/ketubah-landscape.webp" alt="Custom watercolor kesubah of a river winding through green hills, framed on a gallery wall" loading="lazy" decoding="async" /></div>
           <div class="cs-text">
             <h4>Custom Kesubah</h4>
+            <p class="from-price" data-from-price="kesubah" hidden></p>
             <p>Your kesubah is the first document of your marriage, and it deserves to be beautiful. Avigail surrounds the words of your kesubah with a hand-painted watercolor landscape chosen together with you: rivers, mountains, trees, or a place that holds meaning for you as a couple. The result is a piece of art you'll see in your home every day.</p>
             <button class="cs-btn" type="button" data-type="Custom kesubah">Let's get started</button>
           </div>
@@ -1264,6 +1312,7 @@
           <div class="cs-media"><img src="assets/web/father-and-daughter.webp" alt="Commissioned oil portrait of a father holding his daughter, hanging in a living room" loading="lazy" decoding="async" /></div>
           <div class="cs-text">
             <h4>Custom Oil Painting</h4>
+            <p class="from-price" data-from-price="painting" hidden></p>
             <p>From a portrait of a parent or grandparent to the Kotel at sunrise, Avigail paints in rich, layered oils that capture warmth, character, and light. Each painting is designed with you, from size and composition to color, and painted by hand as a lasting family heirloom.</p>
             <button class="cs-btn" type="button" data-type="Oil painting">Let's get started</button>
           </div>
@@ -1297,7 +1346,8 @@
                 <button type="button" data-value="Custom kesubah" aria-pressed="false">Kesubah</button>
                 <button type="button" data-value="Oil painting" aria-pressed="false">Oil painting</button>
                 <button type="button" data-value="Phone call" aria-pressed="false">Just a call</button>
-              </div></div>
+              </div>
+              <p class="field-error" id="cm-type-error" role="alert" hidden>Please choose what you’d like: a kesubah, an oil painting or just a call.</p></div>
             <div class="form-field"><label for="cm-name">Name</label><input id="cm-name" name="name" autocomplete="name" required /></div>
             <div class="form-field"><label for="cm-email">Email</label><input id="cm-email" name="email" type="email" autocomplete="email" required /></div>
             <div class="form-field"><label for="cm-phone">Phone <span class="opt" id="cm-phone-opt">(optional)</span></label><input id="cm-phone" name="phone" type="tel" autocomplete="tel" /></div>
@@ -1330,10 +1380,11 @@
     <p class="section-label">Commissions & inquiries</p>
     <h2>Bring meaningful art into your space.</h2>
     <div class="footer-ctas">
-      <a class="cta cta-primary" href="/commissions" data-book-call>Book a call</a>
+      <a class="cta cta-primary" href="/commissions#call" data-book-call>Request a call</a>
       <a class="cta" href="/commissions" data-open-commission-form>Request a commission</a>
     </div>
     <p class="contact-note">Or reach Avigail directly: email <a href="mailto:meyersonavigail@gmail.com">meyersonavigail@gmail.com</a> or call / WhatsApp <a href="tel:+18483736066">+1 848 373 6066</a>.</p>
+    <nav class="footer-links" aria-label="Policies"><a href="/shipping-returns">Shipping &amp; returns</a><a href="/shipping-returns#guarantee">Satisfaction guarantee</a><a href="/privacy">Privacy</a></nav>
     <div class="footer-line" aria-hidden="true"></div>
     <p class="footer-legal">&copy; <span id="copyright-year">2026</span> Avigail Meyerson &middot; Art by Avigail. All artwork shown on this site is the original work of Avigail Meyerson and is protected by copyright. No image, artwork, or content from this site may be reproduced, downloaded, distributed, or used for personal or commercial purposes without her prior written permission.</p>
   <script>
@@ -1398,6 +1449,7 @@
           <div class="order-summary" id="order-summary" aria-live="polite"></div>
           <button class="order-submit" type="submit">Add to cart</button>
           <button class="order-buy-now" type="button">Or buy this print now</button>
+          <p class="guarantee-line"><img src="/assets/guarantee-seal.svg" alt="" width="44" height="44" /><span><strong>100% satisfaction guarantee.</strong> Not happy? 100% of your money back. <a href="/shipping-returns#guarantee">Details</a></span></p>
           <p class="payment-note">Next you'll enter your card and shipping address on Stripe's secure checkout. All prices are in US dollars.</p>
           <p class="payment-note" id="order-error" hidden></p>
         </form>
@@ -1420,9 +1472,11 @@
   <script>
     // Contact facts. Anything left null is not shown — never put a guess here.
     const CONTACT = {
-      bookingUrl: null,        // Calendly / Cal.com link; when null, "Book a call" opens the call-request form
+      bookingUrl: null,        // Calendly / Cal.com link; when null, "Request a call" opens the call-request form
       replyDays: null,         // e.g. 2 → "within 2 days"
       commissionPricing: 'Commissions take 3–4 weeks, depending on size.', // timing / price line shown above the form
+      kesubahFrom: null,       // starting price in USD for a custom kesubah, e.g. 650 → "From $650"
+      paintingFrom: null,      // starting price in USD for a custom oil painting
     };
     const tabs = document.querySelectorAll('.collection-tab');
     const cards = document.querySelectorAll('.art-card');
@@ -1753,14 +1807,19 @@
       document.getElementById('cm-details-label').textContent = call ? 'What would you like to talk about? (optional)' : 'Tell us about your idea';
       document.getElementById('cm-submit').textContent = call ? 'Request a call' : 'Send request';
       typeChips.classList.remove('invalid');
+      document.getElementById('cm-type-error').hidden = true;
       typeChips.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.value === value)));
       if (value !== 'Custom kesubah' && typeof setLikeThis === 'function') setLikeThis('');
     }
     typeChips.querySelectorAll('button').forEach(b => b.addEventListener('click', () => setCommissionType(b.dataset.value)));
     cmType.addEventListener('change', () => setCommissionType(cmType.value));
     if (CONTACT.commissionPricing) { const el = document.getElementById('cm-pricing'); el.textContent = CONTACT.commissionPricing; el.hidden = false; }
+    document.querySelectorAll('[data-from-price]').forEach(el => {
+      const from = CONTACT[el.dataset.fromPrice + 'From'];
+      if (from) { el.textContent = `From $${Number(from).toLocaleString('en-US')}`; el.hidden = false; }
+    });
     if (CONTACT.replyDays) document.getElementById('cm-reply-time').textContent = ` within ${CONTACT.replyDays} day${CONTACT.replyDays > 1 ? 's' : ''}`;
-    // "Book a call": the scheduling page when there is one, otherwise the call-request form
+    // "Request a call": the scheduling page when there is one, otherwise the call-request form
     document.querySelectorAll('[data-book-call]').forEach(link => link.addEventListener('click', event => {
       event.preventDefault();
       if (CONTACT.bookingUrl) { window.open(CONTACT.bookingUrl, '_blank', 'noopener'); return; }
@@ -1770,7 +1829,19 @@
       document.getElementById('cm-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
       try { history.replaceState(null, '', '/commissions#call'); } catch (e) {}
     }));
-    cmType.addEventListener('invalid', () => { typeChips.classList.add('invalid'); typeChips.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+    // Arriving from a "Request a call" link on another page (/commissions#call): open the form with "Just a call" chosen
+    if (location.hash === '#call') setTimeout(() => {
+      const tab = document.querySelector('.collection-tab[data-filter="commission-info"]');
+      if (tab && tab.getAttribute('aria-pressed') !== 'true') tab.click();
+      setCommissionType('Phone call');
+      document.getElementById('cm-form').scrollIntoView({ block: 'start' });
+    }, 0);
+    // 19. A missing choice gets words, not only a red outline
+    const typeError = document.getElementById('cm-type-error');
+    cmType.addEventListener('invalid', () => {
+      typeChips.classList.add('invalid'); typeError.hidden = false;
+      typeChips.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
     document.querySelectorAll('.cm-type button, .cs-btn[data-type]').forEach(btn => btn.addEventListener('click', () => {
       setCommissionType(btn.dataset.type);
       document.getElementById('cm-form').scrollIntoView({ behavior: 'smooth' });
@@ -1924,7 +1995,8 @@
       shipsTo: 'US & Canada',
       shippingUsd: 10,         // what the buyer pays for shipping on orders under freeShippingMinUsd
       freeShippingMinUsd: 100, // orders of this much or more (items only) ship free
-      deliveryDays: null,      // e.g. { min: 7, max: 12 } business days
+      deliveryDays: { min: 5, max: 7 }, // prints: printed to order, then delivered (from Rory, Dec 2026)
+      printPaper: null,        // e.g. 'Printed on watercolor paper with a white border' — fill in only once confirmed
       printDetails: 'Unframed',  // one line about the physical print (framing may be offered later)
       maxQty: 5,
     };
@@ -1950,7 +2022,8 @@
       const rows = [
         `<div class="row"><span>${isOriginal ? 'Original painting' : `${size} in print`}${qty > 1 ? ` × ${qty}` : ''}</span><span>${usd(item)}</span></div>`,
         `<div class="row muted"><span>Free shipping to ${SHOP.shipsTo} on orders of ${usd(SHOP.freeShippingMinUsd)}+</span></div>`,
-        SHOP.deliveryDays ? `<div class="row muted"><span>Delivery</span><span>${SHOP.deliveryDays.min}–${SHOP.deliveryDays.max} business days</span></div>` : '',
+        SHOP.deliveryDays && !isOriginal ? `<div class="row muted"><span>Printed to order · arrives in ${SHOP.deliveryDays.min}–${SHOP.deliveryDays.max} business days</span></div>` : '',
+        SHOP.printPaper && !isOriginal ? `<div class="row muted"><span>${SHOP.printPaper}</span></div>` : '',
         SHOP.printDetails && !isOriginal ? `<div class="row muted"><span>${SHOP.printDetails}</span></div>` : '',
         selectedProduct === 'kesubah' ? '<div class="row muted"><span>Printed as pictured, with space for your names and dates to be added later. Want your own design? <a href="/commissions" data-open-commission-form>Commission a custom kesubah</a>.</span></div>' : '',
         `<div class="row total"><span>Subtotal</span><span>${usd(item)}</span></div>`,

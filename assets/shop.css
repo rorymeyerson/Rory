@@ -27,3 +27,14 @@ h1,h2,h3{font-family:"Newsreader",serif;font-weight:400;margin:0;text-wrap:balan
 .error{color:#a0522d;font-size:.95rem}
 footer{margin-top:72px;padding:28px 0;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:.9rem}
 @media (max-width:560px){.site-head .logo span{display:none}.head-links{gap:14px;font-size:.74rem}}
+/* Full menu on every shop page (Dec 2026): wraps under the logo on smaller screens */
+.site-head{flex-wrap:wrap;row-gap:10px}
+.head-links{flex-wrap:wrap;justify-content:flex-end;row-gap:10px}
+@media (max-width:900px){.head-links{gap:16px;font-size:.74rem;letter-spacing:.1em}}
+@media (max-width:760px){.head-links{width:100%;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}.head-links::-webkit-scrollbar{display:none}.head-links a{white-space:nowrap}}
+/* 100% satisfaction guarantee seal */
+.guarantee{display:flex;align-items:center;gap:12px;margin:16px 0 0;font-size:.93rem;line-height:1.45;color:var(--ink)}
+.guarantee img{width:56px;height:56px;flex:none}
+.guarantee a{color:var(--wine)}
+footer .foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 20px;margin:0 0 8px}
+footer p{margin:0 0 6px}

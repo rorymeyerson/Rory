@@ -18,6 +18,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_schema  # noqa: E402  (structured data for Google / AI answer engines)
 import build_portraits  # noqa: E402  (one page per watercolor portrait: /portraits/<name>)
 import build_originals  # noqa: E402  (one page per original for sale: /originals/<name>)
+import build_policies  # noqa: E402  (/shipping-returns, /privacy, 404 page)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://avigailmeyerson.com"
@@ -27,6 +28,7 @@ PAGES = [
         "slug": "about",
         "title": "About Avigail Meyerson | Art by Avigail",
         "description": "Meet Avigail Meyerson, an artist from New Jersey who paints portraits, holy scenes, Judaica and kesubahs in oil and watercolor.",
+        "image": "/assets/avigail-portrait.jpg",
         "kicker": "Meet Avigail",
         "h1": "About the Artist",
         "lede": "The artist behind Art by Avigail: portraits, holy scenes, Judaica and kesubahs in oil and watercolor.",
@@ -43,18 +45,21 @@ PAGES = [
         "description": "Browse Avigail Meyerson's watercolor portraits, original oil paintings and kesubahs, with fine-art prints of selected works.",
         "kicker": "Selected paintings",
         "h1": "The Collection",
-        "lede": "Watercolor portraits, original oil paintings and kesubahs by Avigail Meyerson. Select any piece to see it up close.",
+        "lede": "Watercolor portraits, original oil paintings and kesubahs by Avigail Meyerson. Select a piece for a closer look, its story and print sizes.",
+        "image": "/assets/hero-kotel-gallery.jpg",
         "first": "collection",
         "tab": "watercolor",
         "body_class": "subpage subpage-collection",
         "drop": ["about"],
-        "faq": ['sizes', 'ship', 'orig', 'comm'],
+        "faq": ['sizes', 'ship', 'delivery', 'guarantee', 'orig', 'comm'],
         "next": ['prints', 'kesubahs', 'commission'],
     },
     {
         "slug": "kesubahs",
         "title": "Hand-Painted Kesubahs | Art by Avigail",
-        "description": "Hand-painted kesubahs by Avigail Meyerson, with the words of the kesubah set within her original watercolor artwork. Choose a design you love and she paints one for your wedding.",
+        "description": "Hand-painted kesubahs by Avigail Meyerson: the words of your kesubah set within her original watercolor art, painted by hand for your wedding.",
+        "image": "/assets/kesubah-mountains.jpg",
+        "from": "kesubah",
         "kicker": "Kesubahs",
         "h1": "Hand-Painted Kesubahs",
         "lede": "Each kesubah sets the words of the kesubah within Avigail's original watercolor artwork, painted by hand. See one you love? Tap “Get one like this” and Avigail will paint one for your wedding, or start from your own idea.",
@@ -72,17 +77,20 @@ PAGES = [
         "kicker": "Prints",
         "h1": "Fine-Art Prints",
         "lede": "Prints of Avigail's watercolor portraits in three sizes, from $79. Free shipping to the US and Canada on orders of $100 or more.",
+        "image": "/assets/chafetz-chaim.jpg",
         "first": "collection",
         "tab": "prints",
         "body_class": "subpage subpage-collection",
         "drop": ["about"],
-        "faq": ['sizes', 'ship', 'more'],
+        "faq": ['sizes', 'ship', 'delivery', 'guarantee', 'more'],
         "next": ['collection', 'kesubahs', 'commission'],
     },
     {
         "slug": "commissions",
         "title": "Commission Artwork | Art by Avigail",
         "description": "Commission an original painting or kesubah from Avigail Meyerson: a personal conversation, a sketch for your approval, then a piece painted by hand.",
+        "image": "/assets/oil-portrait-blue.jpg",
+        "ctas": True,
         "kicker": "Commissions",
         "h1": "Commission a Painting",
         "lede": "Every commission begins with a conversation about your vision, the people or places that matter to you, and the space it will live in. Avigail prepares a sketch for your approval, then paints your piece by hand.",
@@ -108,6 +116,7 @@ NEXT_CARDS = {
 FAQ_QUESTIONS = {
     "sizes": "What print sizes", "ship": "Where do prints ship", "more": "Can I order more than one",
     "kes": "How do names and dates go", "comm": "Does Avigail accept commissions", "orig": "Can original paintings be shipped",
+    "delivery": "How long does delivery take", "guarantee": "What if I’m not happy",
 }
 ABOUT_LINK_FIX = """  <script>
     // The About page has no gallery or form: let in-page shortcuts link to their own pages instead
@@ -181,6 +190,10 @@ def set_meta(doc, page):
         (r'<meta name="twitter:title" content="[^"]*" />', f'<meta name="twitter:title" content="{t}" />'),
         (r'<meta name="twitter:description" content="[^"]*" />', f'<meta name="twitter:description" content="{d}" />'),
     ]
+    if page.get("image"):  # each page shares its own picture
+        img = SITE + page["image"]
+        subs += [(r'<meta property="og:image" content="[^"]*" />', f'<meta property="og:image" content="{img}" />'),
+                 (r'<meta name="twitter:image" content="[^"]*" />', f'<meta name="twitter:image" content="{img}" />')]
     for pattern, repl in subs:
         doc, n = re.subn(pattern, repl, doc, count=1, flags=re.S)
         assert n == 1, f"could not set {pattern} on {page['slug']}"
@@ -193,12 +206,17 @@ def build(page, source):
 
     # Replace the homepage opening with this page's heading and introduction
     doc, _hero = cut_section(doc, '    <section class="hero"')
+    extra = ""
+    if page.get("from"):  # "From $X", filled in by the page script once the price is set
+        extra += f'\n        <p class="page-from" data-from-price="{page["from"]}" hidden></p>'
+    if page.get("ctas"):
+        extra += ('\n        <div class="page-ctas"><a class="cta cta-primary" href="#cm-form" data-scroll="cm-form">Start your request</a>'
+                  '<a class="cta" href="/commissions#call" data-book-call>Request a call</a></div>')
     intro = f'''    <section class="page-intro" aria-labelledby="page-title">
       <div class="page-intro-inner">
         <p class="section-label">{html.escape(page["kicker"])}</p>
         <h1 id="page-title">{html.escape(page["h1"])}</h1>
-        <p class="page-lede">{html.escape(page["lede"])}</p>
-        <a class="page-home" href="/">Art by Avigail home</a>
+        <p class="page-lede">{html.escape(page["lede"])}</p>{extra}
       </div>
     </section>
 '''
@@ -224,7 +242,8 @@ def build(page, source):
 
 
 def write_sitemap(today):
-    urls = [f"{SITE}/"] + [f"{SITE}/{p['slug']}" for p in PAGES] + build_portraits.urls() + build_originals.urls()
+    urls = ([f"{SITE}/"] + [f"{SITE}/{p['slug']}" for p in PAGES] + build_portraits.urls() + build_originals.urls()
+            + build_policies.urls())
     rows = "\n".join(
         f"  <url>\n    <loc>{u}</loc>\n    <lastmod>{today}</lastmod>\n    <changefreq>monthly</changefreq>\n"
         f"    <priority>{'1.0' if u.endswith('/') else '0.7' if ('/portraits/' in u or '/originals/' in u) else '0.8'}</priority>\n  </url>"
@@ -249,6 +268,8 @@ if __name__ == "__main__":
     for path in build_portraits.build():
         print("built", path.relative_to(ROOT))
     for path in build_originals.build():
+        print("built", path.relative_to(ROOT))
+    for path in build_policies.build():
         print("built", path.relative_to(ROOT))
     write_sitemap(datetime.date.today().isoformat())
     print("updated sitemap.xml")

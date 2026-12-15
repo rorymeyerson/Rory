@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Chazon Ish Watercolor Portrait Print | Art by Avigail</title>
-  <meta name="description" content="Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of the Chazon Ish. Three sizes from $79; free US &amp; Canada shipping on orders of $100 or more.">
+  <meta name="description" content="Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of the Chazon Ish. Three sizes from $79; free US &amp; Canada shipping over $100.">
   <link rel="canonical" href="https://avigailmeyerson.com/portraits/chazon-ish">
   <meta property="og:type" content="product">
   <meta property="og:title" content="Chazon Ish — watercolor portrait print">
-  <meta property="og:description" content="Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of the Chazon Ish. Three sizes from $79; free US &amp; Canada shipping on orders of $100 or more.">
+  <meta property="og:description" content="Fine-art print of Avigail Meyerson’s hand-painted watercolor portrait of the Chazon Ish. Three sizes from $79; free US &amp; Canada shipping over $100.">
   <meta property="og:image" content="https://avigailmeyerson.com/assets/chazon-ish-display.jpg">
   <meta property="og:url" content="https://avigailmeyerson.com/portraits/chazon-ish">
   <link rel="icon" href="/favicon.ico">
@@ -48,7 +48,13 @@
     .other{text-decoration:none;font-size:.95rem}
     .other img{aspect-ratio:3/4;object-fit:cover;width:100%;margin-bottom:8px;border:1px solid var(--line);background:#fff}
     .other:hover span{text-decoration:underline;text-underline-offset:3px}
-    @media (max-width:860px){.portrait{grid-template-columns:1fr}.others{grid-template-columns:repeat(3,minmax(0,1fr))}}
+    .delivery{margin:14px 0 0;font-weight:600;color:var(--ink);font-size:.98rem}
+    .m-buy{display:none}
+    @media (max-width:860px){.portrait{grid-template-columns:1fr}.others{grid-template-columns:repeat(3,minmax(0,1fr))}
+      .m-buy:not([hidden]){display:flex;position:fixed;z-index:20;left:0;right:0;bottom:0;align-items:center;justify-content:space-between;gap:12px;
+        padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(251,249,245,.97);border-top:1px solid var(--line);box-shadow:0 -6px 18px rgba(39,29,25,.08)}
+      .m-buy span{font-size:.95rem} .m-buy b{font-size:1.15rem} .m-buy .btn{min-height:44px;padding:0 20px}
+      body.has-m-buy footer{padding-bottom:90px}}
     @media (max-width:460px){.sizes{grid-template-columns:repeat(2,minmax(0,1fr))}}
   </style>
 </head>
@@ -56,8 +62,13 @@
   <div class="wrap">
     <header class="site-head">
       <a class="logo" href="/" aria-label="Art by Avigail home"><span>Art by</span><img src="/assets/web/avigail-logo.webp" alt="" width="986" height="429"></a>
-      <nav class="head-links" aria-label="Shop">
+      <nav class="head-links" aria-label="Main">
+        <a href="/about">About</a>
+        <a href="/collection">Collection</a>
+        <a href="/kesubahs">Kesubahs</a>
         <a href="/prints">Prints</a>
+        <a href="/commissions">Commission</a>
+        <a href="/commissions#call">Request a call</a>
         <a href="/cart" data-cart-link data-cart-always>Cart<span class="cart-count" data-cart-count>0</span></a>
       </nav>
     </header>
@@ -72,7 +83,8 @@
         <p class="kicker">Gedolim Portraits · Watercolor</p>
         <h1>Chazon Ish</h1>
         <div class="story"><p>Rabbi Avraham Yeshaya Karelitz (1878–1953) is known by the name of his seforim, Chazon Ish. From Bnei Brak, where he settled in 1933, he became a leading posek and guide of the Torah world in Eretz Yisrael.</p><p>Avigail paints him in a gray hat and round glasses, against warm orange and yellow washes.</p></div>
-        <div class="buy" data-artwork="Chazon Ish" data-image="https://avigailmeyerson.com/assets/chazon-ish-display.jpg" data-thumb="/assets/web/chazon-ish-display.webp" data-url="/portraits/chazon-ish">
+        <div class="m-buy" hidden><span><b>From $79</b> · 3 sizes</span><button class="btn btn-primary" type="button">Choose a size</button></div>
+        <div class="buy" id="buy" data-artwork="Chazon Ish" data-image="https://avigailmeyerson.com/assets/chazon-ish-display.jpg" data-thumb="/assets/web/chazon-ish-display.webp" data-url="/portraits/chazon-ish">
           <p class="buy-label" id="size-label">Choose a print size (inches)</p>
           <div class="sizes" role="group" aria-labelledby="size-label"><button type="button" data-size="10 × 14" data-price="79" aria-pressed="false"><b>$79</b>10 × 14 in</button><button type="button" data-size="14 × 20" data-price="129" aria-pressed="false"><b>$129</b>14 × 20 in</button><button type="button" data-size="18 × 26" data-price="199" aria-pressed="false"><b>$199</b>18 × 26 in</button></div>
           <div class="buy-row">
@@ -83,7 +95,9 @@
             </div>
             <button class="btn btn-primary add" type="button">Add to cart</button>
           </div>
-          <p class="error" hidden></p>
+          <p class="error" role="alert" hidden></p>
+          <p class="delivery">Printed to order · arrives in 5–7 business days</p>
+          <p class="guarantee"><img src="/assets/guarantee-seal.svg" alt="" width="56" height="56"><span><strong>100% satisfaction guarantee.</strong> Not happy with your print? You get 100% of your money back. <a href="/shipping-returns#guarantee">Details</a></span></p>
           <ul class="facts">
             <li>Printed from Avigail’s original hand-painted watercolor</li>
             <li>Unframed</li>
@@ -101,7 +115,10 @@
     </section>
   </div>
 
-  <footer><div class="wrap">© Avigail Meyerson · Art by Avigail · <a href="/">avigailmeyerson.com</a> · All artwork is the original work of Avigail Meyerson and protected by copyright.</div></footer>
+  <footer><div class="wrap">
+    <p class="foot-links"><a href="/shipping-returns">Shipping &amp; returns</a><a href="/shipping-returns#guarantee">Satisfaction guarantee</a><a href="/privacy">Privacy</a><a href="mailto:meyersonavigail@gmail.com">meyersonavigail@gmail.com</a></p>
+    <p>© Avigail Meyerson · Art by Avigail · All artwork is the original work of Avigail Meyerson and protected by copyright.</p>
+  </div></footer>
 
   <script>
   (function () {
@@ -113,7 +130,14 @@
       chosen = b; sizes.classList.remove('invalid'); err.hidden = true;
       sizes.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
     });
-    if (sizes.children.length === 1) sizes.firstElementChild.click();  // only one size: pick it
+    if (sizes.firstElementChild) sizes.firstElementChild.click();  // start with the first size (10 × 14) chosen
+    // Phones: keep the price and a "Choose a size" button on screen until the buying section shows
+    var mbuy = document.querySelector('.m-buy');
+    if (mbuy && 'IntersectionObserver' in window) {
+      mbuy.hidden = false; document.body.classList.add('has-m-buy');
+      mbuy.querySelector('button').addEventListener('click', function () { box.scrollIntoView({ behavior: 'smooth', block: 'center' }); });
+      new IntersectionObserver(function (en) { en.forEach(function (x) { mbuy.hidden = x.isIntersecting || x.boundingClientRect.top < 0; }); }).observe(box);
+    }
     box.querySelector('.qty').addEventListener('click', function (e) {
       var b = e.target.closest('[data-step]'); if (!b) return;
       qty = Math.max(1, Math.min(max, qty + Number(b.dataset.step)));

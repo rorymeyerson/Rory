@@ -12,6 +12,7 @@ When an original sells, you can simply leave its page up: it shows "Sold" by its
 """
 import html
 import json
+from site_chrome import header, FOOTER
 import pathlib
 import re
 
@@ -176,14 +177,7 @@ def page(o, price):
 </head>
 <body>
   <div class="wrap">
-    <header class="site-head">
-      <a class="logo" href="/" aria-label="Art by Avigail home"><span>Art by</span><img src="/assets/web/avigail-logo.webp" alt="" width="986" height="429"></a>
-      <nav class="head-links" aria-label="Shop">
-        <a href="/collection">Collection</a>
-        <a href="/prints">Prints</a>
-        <a href="/cart" data-cart-link data-cart-always>Cart<span class="cart-count" data-cart-count>0</span></a>
-      </nav>
-    </header>
+{header()}
     <p class="crumbs"><a href="/">Home</a> / <a href="/collection">Collection</a> / Originals / {e(o["title"])}</p>
 
     <main class="original">
@@ -217,7 +211,7 @@ def page(o, price):
 {more}
   </div>
 
-  <footer><div class="wrap">© Avigail Meyerson · Art by Avigail · <a href="/">avigailmeyerson.com</a> · All artwork is the original work of Avigail Meyerson and protected by copyright.</div></footer>
+{FOOTER}
 
   <script>
   (function () {{

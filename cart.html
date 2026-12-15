@@ -45,9 +45,13 @@
   <div class="wrap">
     <header class="site-head">
       <a class="logo" href="/" aria-label="Art by Avigail home"><span>Art by</span><img src="/assets/web/avigail-logo.webp" alt="" width="986" height="429"></a>
-      <nav class="head-links" aria-label="Shop">
-        <a href="/prints">Prints</a>
+      <nav class="head-links" aria-label="Main">
+        <a href="/about">About</a>
+        <a href="/collection">Collection</a>
         <a href="/kesubahs">Kesubahs</a>
+        <a href="/prints">Prints</a>
+        <a href="/commissions">Commission</a>
+        <a href="/commissions#call">Request a call</a>
       </nav>
     </header>
 
@@ -58,7 +62,10 @@
     </main>
   </div>
 
-  <footer><div class="wrap">© Art by Avigail · <a href="/">avigailmeyerson.com</a> · Questions? <a href="mailto:meyersonavigail@gmail.com">meyersonavigail@gmail.com</a></div></footer>
+  <footer><div class="wrap">
+    <p class="foot-links"><a href="/shipping-returns">Shipping &amp; returns</a><a href="/shipping-returns#guarantee">Satisfaction guarantee</a><a href="/privacy">Privacy</a><a href="mailto:meyersonavigail@gmail.com">meyersonavigail@gmail.com</a></p>
+    <p>© Avigail Meyerson · Art by Avigail</p>
+  </div></footer>
 
   <script>
   (function () {
@@ -110,6 +117,8 @@
         '<div class="row total"><span>Total</span><span>' + usd(subtotal + shipping) + '</span></div>' +
         '<button class="btn btn-primary" id="checkout" type="button">Checkout securely</button>' +
         '<p class="note">You’ll enter your card and shipping address on Stripe’s secure checkout. Prices in US dollars. Prints are unframed.</p>' +
+        '<p class="note">Printed to order · arrives in 5–7 business days.</p>' +
+        '<p class="guarantee"><img src="/assets/guarantee-seal.svg" alt="" width="56" height="56"><span><strong>100% satisfaction guarantee.</strong> Not happy with your print? You get 100% of your money back. <a href="/shipping-returns#guarantee">Details</a></span></p>' +
         '<p class="error" id="cart-error" hidden></p></aside></div>';
     }
 
