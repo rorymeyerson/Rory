@@ -1829,7 +1829,10 @@
       // already on this page, go there smoothly instead of reloading, and show the page's address.
       const filter = link.dataset.openTab, section = link.dataset.section;
       const sectionEl = section && document.getElementById(section);
-      if (filter || (sectionEl && !sectionEl.hidden)) {
+      // Only stay on this page when the part it points to is shown here (on /about the shop is not, so go to its page)
+      const tabEl = filter && document.getElementById(filter === 'commission-info' ? 'cm-form' : 'collection');
+      const tabHere = !!tabEl && !tabEl.closest('[hidden]');
+      if (tabHere || (!filter && sectionEl && !sectionEl.closest('[hidden]'))) {
         event.preventDefault();
         if (filter) openTab(filter, filter === 'commission-info' ? 'cm-form' : 'collection');
         else document.getElementById(section).scrollIntoView({ behavior: 'smooth', block: 'start' });
