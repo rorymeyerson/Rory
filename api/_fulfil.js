@@ -84,7 +84,7 @@ async function fulfilSession(stripe, sessionId) {
   let manualReason = '';
   const noSku = items.filter(it => it.product !== 'original' && it.size && !skuFor(it.artwork, it.size, it.product));
   const isTest = items.some(it => it.product === 'testprint');
-  // TEMPORARY: the $1 test order (/test-print) must never print for real.
+  // The old $1 test order (removed Dec 15) must never print for real if one is ever confirmed late.
   if (isTest && isLive()) manualReason = 'This was a $1 TEST order, but live printing (FINERWORKS_LIVE) is on, so it was NOT sent to FinerWorks. Please refund it in Stripe.';
   else if (items.some(it => it.product === 'original')) manualReason = 'This is the ORIGINAL painting, so it ships from you, not FinerWorks.';
   else if (items.some(it => !it.product || !it.size)) manualReason = 'This order was placed before automatic printing was set up.';

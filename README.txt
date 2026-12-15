@@ -142,5 +142,3 @@ Order confirmation without the webhook (added 2026-12-15):
   assets/cart.js then calls /api/confirm-order, which looks the payment up in Stripe and
   sends the order on (FinerWorks + Gail's email). /api/stripe-webhook does the same as a
   backup. Both use api/_fulfil.js, and an order is never sent twice.
-- /api/stripe-check shows which Stripe account and mode the site's key belongs to and
-  whether the FinerWorks and Resend settings exist (true/false). It never shows a key.
