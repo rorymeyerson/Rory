@@ -6,12 +6,13 @@ the delivery time and the satisfaction guarantee come from Rory (Dec 2026). Leav
 not confirmed rather than guess.
 """
 import html
+import json
 import pathlib
 
 from site_chrome import header, FOOTER, GUARANTEE
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://avigailmeyerson.com"
+SITE = "https://www.avigailmeyerson.com"
 UPDATED = "December 15, 2026"
 
 STYLE = """  <style>
@@ -41,6 +42,13 @@ STYLE = """  <style>
 def shell(path, title, description, body, index=True):
     e = html.escape
     canonical = f'\n  <link rel="canonical" href="{SITE}{path}">' if path else ""
+    crumbs = ""
+    if path:  # Home > this page, so Google can show where the page sits
+        name = title.split(" | ")[0]
+        ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": name, "item": f"{SITE}{path}"}]}
+        crumbs = '\n  <script type="application/ld+json">' + json.dumps(ld, ensure_ascii=False) + '</script>'
     robots = "" if index else '\n  <meta name="robots" content="noindex">'
     return f'''<!doctype html>
 <html lang="en">
@@ -49,11 +57,12 @@ def shell(path, title, description, body, index=True):
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{e(title)}</title>
   <meta name="description" content="{e(description)}">{canonical}{robots}
+  <meta property="og:site_name" content="Art by Avigail">
   <meta property="og:title" content="{e(title)}">
   <meta property="og:description" content="{e(description)}">
   <meta property="og:image" content="{SITE}/assets/hero-kotel-gallery.jpg">
   <link rel="icon" href="/favicon.ico">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">{crumbs}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
@@ -161,7 +170,7 @@ NOT_FOUND = '''    <main class="lost">
     </main>'''
 
 PAGES = [
-    ("shipping-returns.html", "/shipping-returns", "Shipping, Delivery & Satisfaction Guarantee | Art by Avigail",
+    ("shipping-returns.html", "/shipping-returns", "Shipping & Returns | Art by Avigail",
      "Prints ship to the US and Canada, free on orders of $100 or more, and arrive in 5–7 business days. Every print has a 100% money-back guarantee.",
      SHIPPING, True),
     ("privacy.html", "/privacy", "Privacy Policy | Art by Avigail",

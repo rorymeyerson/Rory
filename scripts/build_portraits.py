@@ -13,7 +13,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://avigailmeyerson.com"
+SITE = "https://www.avigailmeyerson.com"
 SERIES = "Gedolim Portraits"
 # Keep in step with PRODUCTS.watercolor in index.html and PRICES in api/create-checkout-session.js
 SIZES = [("10 × 14", 79), ("14 × 20", 129), ("18 × 26", 199)]
@@ -168,6 +168,7 @@ def page(p):
   <meta name="description" content="{e(desc)}">
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Art by Avigail">
   <meta property="og:title" content="{e(p["title"])} — watercolor portrait print">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:image" content="{SITE}{full}">

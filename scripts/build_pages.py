@@ -21,7 +21,7 @@ import build_originals  # noqa: E402  (one page per original for sale: /original
 import build_policies  # noqa: E402  (/shipping-returns, /privacy, 404 page)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://avigailmeyerson.com"
+SITE = "https://www.avigailmeyerson.com"
 
 PAGES = [
     {
@@ -41,7 +41,7 @@ PAGES = [
     },
     {
         "slug": "collection",
-        "title": "Collection: Oil Paintings & Watercolor Portraits | Art by Avigail",
+        "title": "Collection of Paintings | Art by Avigail",
         "description": "Browse Avigail Meyerson's watercolor portraits, original oil paintings and kesubahs, with fine-art prints of selected works.",
         "kicker": "Selected paintings",
         "h1": "The Collection",
@@ -72,7 +72,7 @@ PAGES = [
     },
     {
         "slug": "prints",
-        "title": "Fine-Art Prints | Art by Avigail",
+        "title": "Gedolim Portrait Prints | Art by Avigail",
         "description": "Fine-art prints of Avigail Meyerson's watercolor portraits in three sizes from $79, with free shipping to the US and Canada on orders of $100 or more.",
         "kicker": "Prints",
         "h1": "Fine-Art Prints",
@@ -87,7 +87,7 @@ PAGES = [
     },
     {
         "slug": "commissions",
-        "title": "Commission Artwork | Art by Avigail",
+        "title": "Commission a Painting or Kesubah | Art by Avigail",
         "description": "Commission an original painting or kesubah from Avigail Meyerson: a personal conversation, a sketch for your approval, then a piece painted by hand.",
         "image": "/assets/oil-portrait-blue.jpg",
         "ctas": True,

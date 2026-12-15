@@ -25,7 +25,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_portraits  # noqa: E402  (sizes offered per painting)
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://avigailmeyerson.com"
+SITE = "https://www.avigailmeyerson.com"
 
 PERSON_ID = f"{SITE}/#avigail"
 BUSINESS_ID = f"{SITE}/#business"
@@ -153,6 +153,7 @@ def website():
         "@id": WEBSITE_ID,
         "url": f"{SITE}/",
         "name": "Art by Avigail",
+        "alternateName": ["Avigail Meyerson", "avigailmeyerson.com"],
         "description": "Jewish fine art by Avigail Meyerson: Gedolim portraits, hand-painted kesubahs, commissions and portrait prints.",
         "publisher": {"@id": BUSINESS_ID},
         "inLanguage": "en-US",

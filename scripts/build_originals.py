@@ -17,7 +17,7 @@ import pathlib
 import re
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SITE = "https://avigailmeyerson.com"
+SITE = "https://www.avigailmeyerson.com"
 
 ORIGINALS = [
     {
@@ -128,6 +128,7 @@ def page(o, price):
   <meta name="description" content="{e(desc)}">
   <link rel="canonical" href="{url}">
   <meta property="og:type" content="product">
+  <meta property="og:site_name" content="Art by Avigail">
   <meta property="og:title" content="{e(o["title"])} — original {medium} by Avigail Meyerson">
   <meta property="og:description" content="{e(desc)}">
   <meta property="og:image" content="{SITE}{o["share"]}">
