@@ -98,6 +98,27 @@
   document.head.appendChild(style);
 
   window.Cart = Cart;
+
+  // After a Stripe payment, the thank-you page opens with ?order=success&session_id=cs_...
+  // Tell the site the order is paid (/api/confirm-order), so it is sent on even if Stripe's
+  // webhook never arrives. Safe to repeat: an order is never sent twice. Quiet for the buyer;
+  // the page fires 'order:confirmed' with the short status for anything that wants it.
+  (function () {
+    var q = location.search;
+    var m = /[?&]session_id=(cs_(?:test|live)_[A-Za-z0-9]+)/.exec(q);
+    if (!m || !/[?&]order=success\b/.test(q)) return;
+    var send = function (tries) {
+      var again = function () { if (tries < 4) setTimeout(function () { send(tries + 1); }, 4000); };
+      fetch('/api/confirm-order', {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ session_id: m[1] }), keepalive: true
+      }).then(function (r) { return r.json(); }).then(function (d) {
+        try { window.dispatchEvent(new CustomEvent('order:confirmed', { detail: d })); } catch (e) {}
+        if (!d || d.state === 'in_progress' || d.state === 'not_paid' || d.state === 'error') again();
+      }).catch(again);
+    };
+    send(1);
+  })();
   window.addEventListener('storage', function (e) { if (e.key === KEY) render(); });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', render); else render();
 })();

@@ -136,3 +136,11 @@ Watermark and hover zoom on the portrait and original pages (added 2026-12-15):
   scripts/build_originals.py.
 - Chazon Ish: the site shows assets/chazon-ish-display.jpg (an even white border at exactly 3:4,
   made by scripts/make_display_border.py). The original scan assets/chazon-ish.jpg is kept as is.
+
+Order confirmation without the webhook (added 2026-12-15):
+- After payment, Stripe sends the buyer back with ?order=success&session_id=cs_...
+  assets/cart.js then calls /api/confirm-order, which looks the payment up in Stripe and
+  sends the order on (FinerWorks + Gail's email). /api/stripe-webhook does the same as a
+  backup. Both use api/_fulfil.js, and an order is never sent twice.
+- /api/stripe-check shows which Stripe account and mode the site's key belongs to and
+  whether the FinerWorks and Resend settings exist (true/false). It never shows a key.

@@ -90,7 +90,7 @@ async function cartCheckout(req, res, rawItems) {
         },
       ],
       phone_number_collection: { enabled: true },
-      success_url: `${origin}/cart?order=success`,
+      success_url: `${origin}/cart?order=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/cart`,
       metadata,
     });
@@ -137,7 +137,7 @@ async function testCheckout(req, res) {
         },
       }],
       phone_number_collection: { enabled: true },
-      success_url: `${origin}/test-print?order=success`,
+      success_url: `${origin}/test-print?order=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/test-print?order=cancelled`,
       metadata: { artwork: TEST_PRINT.artwork, size: TEST_PRINT.size, product: 'testprint', qty: '1' },
     });
@@ -253,7 +253,7 @@ module.exports = async (req, res) => {
         },
       ],
       phone_number_collection: { enabled: true },
-      success_url: `${origin}${back}?order=success`,
+      success_url: `${origin}${back}?order=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}${back}?order=cancelled&cs={CHECKOUT_SESSION_ID}`,
       // Read by /api/stripe-webhook to send the print to FinerWorks.
       metadata: { artwork: artwork.slice(0, 450), size, product, qty: String(qty), ...(isOriginal && { original: artwork }) },
