@@ -1960,9 +1960,20 @@
       printDialog.showModal();
     }
 
+    // Gedolim portraits: the picture, the name and "Buy print" all go to the portrait's own page
+    // (the same link as the name), instead of the quick order window.
+    function portraitPage(card) {
+      if (!card || card.dataset.category !== 'watercolor') return null;
+      const link = card.querySelector('.card-copy h3 a[href]');
+      return link ? link.getAttribute('href') : null;
+    }
+
     document.querySelectorAll('.buy-now').forEach(buyButton => {
       buyButton.addEventListener('click', () => {
-        openPrintOrder(buyButton.closest('.art-card').querySelector('.art-button'), buyButton.dataset.product || 'watercolor');
+        const card = buyButton.closest('.art-card');
+        const page = portraitPage(card);
+        if (page) { location.href = page; return; }
+        openPrintOrder(card.querySelector('.art-button'), buyButton.dataset.product || 'watercolor');
       });
     });
 
@@ -1970,10 +1981,8 @@
       button.addEventListener('click', () => {
         const thumb = button.querySelector('img');
         const card = button.closest('.art-card');
-        if (card.dataset.category === 'watercolor') {
-          openPrintOrder(button);
-          return;
-        }
+        const page = portraitPage(card);
+        if (page) { location.href = page; return; }
         openLightbox(button, thumb);
       });
     });
