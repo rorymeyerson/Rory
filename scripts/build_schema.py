@@ -153,7 +153,7 @@ def website():
         "@id": WEBSITE_ID,
         "url": f"{SITE}/",
         "name": "Art by Avigail",
-        "description": "Jewish fine art by Avigail Meyerson: Gedolim portraits, kesubahs, commissions and prints.",
+        "description": "Jewish fine art by Avigail Meyerson: Gedolim portraits, hand-painted kesubahs, commissions and portrait prints.",
         "publisher": {"@id": BUSINESS_ID},
         "inLanguage": "en-US",
     }
@@ -373,8 +373,7 @@ def graph_for(slug, source, title, description):
               "highPrice": max(prices["watercolor"].values()),
               "itemOffered": {"@type": "Product", "name": "Gedolim watercolor portrait prints",
                               "url": f"{SITE}/prints"}},
-             {"@type": "Offer", "price": min(prices["kesubah"].values()), "priceCurrency": "USD",
-              "itemOffered": {"@type": "Product", "name": "Kesubah prints", "url": f"{SITE}/kesubahs"}}]
+]  # kesubahs are painted to order (the custom-kesubah service), not sold as prints
     elif slug == "about":
         page["mainEntity"] = {"@id": PERSON_ID}
     elif slug == "collection":
@@ -386,8 +385,10 @@ def graph_for(slug, source, title, description):
         items = [portrait_print(c, prices["watercolor"]) for c in portraits if c["product"] == "print"]
         graph.append(item_list("Gedolim watercolor portrait prints", items, url))
     elif slug == "kesubahs":
-        items = [kesubah_print(c, prices["kesubah"]) for c in kesubahs if c["product"] == "kesubah"]
-        graph.append(item_list("Kesubah prints", items, url))
+        # Kesubahs are painted to order ("Get one like this" starts a commission), so they are listed
+        # as artworks with the custom-kesubah service, not as prints for sale.
+        items = [artwork(c, url) for c in kesubahs]
+        graph.append(item_list("Kesubahs by Avigail Meyerson", items, url))
         graph.append(services()[0])
     elif slug == "commissions":
         page["mainEntity"] = [{"@id": s["@id"]} for s in services()]

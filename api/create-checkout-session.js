@@ -17,7 +17,8 @@ const PRICES = {
 };
 
 // Prints that can go in the cart: the titles must match the site exactly.
-const CATALOG = { watercolor: Object.keys(PRINT_SKUS), kesubah: Object.keys(KESUBAH_SKUS) };
+// Kesubahs are no longer sold as prints (Dec 15): they are painted to order through the commission form.
+const CATALOG = { watercolor: Object.keys(PRINT_SKUS), kesubah: [] };
 // A painting listed in PRINT_SKUS / KESUBAH_SKUS is offered only in the sizes on its line.
 const offersSize = (product, artwork, size) => {
   const row = (product === 'kesubah' ? KESUBAH_SKUS : PRINT_SKUS)[artwork];

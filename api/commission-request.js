@@ -41,6 +41,7 @@ module.exports = async (req, res) => {
   const email = clean(body.email, 200);
   const phone = clean(body.phone, 60);
   const type = clean(body.type, 120);
+  const likeThis = clean(body.likeThis, 160);  // e.g. Kesubah like “River Rocks”
   const details = clean(body.details, 5000);
   const size = clean(body.size, 120);
   const budget = clean(body.budget, 120);
@@ -73,6 +74,7 @@ module.exports = async (req, res) => {
     ['Email', email],
     ['Phone', phone || '-'],
     ['Request', type],
+    ...(likeThis ? [['Design', likeThis]] : []),
     ...(bestTime ? [['Best time to call', bestTime]] : []),
     ...(size ? [['Size', size]] : []),
     ...(budget ? [['Budget', budget]] : []),

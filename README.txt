@@ -143,3 +143,11 @@ Order confirmation without the webhook (added 2026-12-15):
   assets/cart.js then calls /api/confirm-order, which looks the payment up in Stripe and
   sends the order on (FinerWorks + Gail's email). /api/stripe-webhook does the same as a
   backup. Both use api/_fulfil.js, and an order is never sent twice.
+
+Kesubahs are painted to order, not sold as prints (2026-12-15):
+- Each kesubah card has "Painted to order" and a "Get one like this" button. It opens the commission
+  form set to Kesubah, with a "Starting from …" box showing that design; the request email to Avigail
+  includes "Design: Kesubah like “…”".
+- Checkout refuses kesubah prints (CATALOG in api/create-checkout-session.js), and any kesubah print
+  left in a shopper's saved cart is dropped (assets/cart.js). Search listings show the kesubahs as
+  artworks with the custom-kesubah service (scripts/build_schema.py).

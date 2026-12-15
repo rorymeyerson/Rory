@@ -21,6 +21,7 @@
   // Paintings offered in fewer sizes (keep in step with PRINT_SKUS in api/_finerworks.js).
   var ONLY_SIZES = {};  // e.g. { 'Painting title': ['10 × 14'] }
   function offered(it) {
+    if (it.product === 'kesubah') return false;  // kesubahs are painted to order now, not sold as prints
     var only = (it.product || 'watercolor') === 'watercolor' && ONLY_SIZES[it.artwork];
     return !only || only.indexOf(it.size) !== -1;
   }

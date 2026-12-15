@@ -54,15 +54,15 @@ PAGES = [
     {
         "slug": "kesubahs",
         "title": "Hand-Painted Kesubahs | Art by Avigail",
-        "description": "Kesubahs by Avigail Meyerson, with the words of the kesubah set within her original watercolor artwork. Order a fine-art print or commission your own.",
+        "description": "Hand-painted kesubahs by Avigail Meyerson, with the words of the kesubah set within her original watercolor artwork. Choose a design you love and she paints one for your wedding.",
         "kicker": "Kesubahs",
         "h1": "Hand-Painted Kesubahs",
-        "lede": "Each kesubah sets the words of the kesubah within Avigail's original watercolor artwork. Order a fine-art print, or commission a kesubah painted for your wedding.",
+        "lede": "Each kesubah sets the words of the kesubah within Avigail's original watercolor artwork, painted by hand. See one you love? Tap “Get one like this” and Avigail will paint one for your wedding, or start from your own idea.",
         "first": "collection",
         "tab": "kesubahs",
         "body_class": "subpage subpage-collection",
         "drop": ["about"],
-        "faq": ['kes', 'sizes', 'ship'],
+        "faq": ['kes', 'comm'],
         "next": ['custom-kesubah', 'prints', 'about'],
     },
     {
@@ -100,7 +100,7 @@ PAGES = [
 NEXT_CARDS = {
     "collection": ("/collection", "Collection", "Original oils, watercolors and kesubahs", "See the collection"),
     "prints": ("/prints", "Prints", "Watercolor portraits from $79", "Shop prints"),
-    "kesubahs": ("/kesubahs", "Kesubahs", "Hand-painted kesubah prints", "See kesubahs"),
+    "kesubahs": ("/kesubahs", "Kesubahs", "Hand-painted kesubahs, painted to order", "See kesubahs"),
     "commission": ("/commissions", "Commission a piece", "A painting or kesubah made for you", "Start a commission"),
     "custom-kesubah": ("/commissions", "Custom kesubah", "Your own landscape and colors, painted by hand", "Request a custom kesubah"),
     "about": ("/about", "About Avigail", "The artist and her story", "Meet Avigail"),
