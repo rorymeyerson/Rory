@@ -1675,9 +1675,10 @@
       if (title) { img.src = thumb || ''; img.alt = `The ${title} kesubah`; }
       box.hidden = !title;
     }
-    document.querySelectorAll('.like-this').forEach(btn => btn.addEventListener('click', () => {
-      const card = btn.closest('.art-card');
-      const title = card.querySelector('.art-button').dataset.title;
+    function startLikeThis(title) {
+      const card = [...document.querySelectorAll('.art-card[data-category="kesubahs"]')]
+        .find(c => c.querySelector('.art-button').dataset.title === title);
+      if (!card) return;
       const thumb = card.querySelector('.art-frame img').getAttribute('src');
       const tab = document.querySelector('.collection-tab[data-filter="commission-info"]');
       if (tab) tab.click();
@@ -1686,7 +1687,22 @@
       document.getElementById('cm-form').scrollIntoView({ behavior: 'smooth', block: 'start' });
       setTimeout(() => document.getElementById('cm-name').focus({ preventScroll: true }), 700);
       try { history.replaceState(null, '', '/commissions#custom-kesubah'); } catch (e) {}
+    }
+    // On a section page (e.g. /kesubahs) go to the Commissions page, so its own banner shows;
+    // on the home page, which has no banner, just open the form in place.
+    const onSectionPage = !!document.getElementById('page-title');
+    const onCommissionsPage = /^\/commissions(\.html)?$/.test(location.pathname);
+    document.querySelectorAll('.like-this').forEach(btn => btn.addEventListener('click', () => {
+      const title = btn.closest('.art-card').querySelector('.art-button').dataset.title;
+      if (onSectionPage && !onCommissionsPage) {
+        location.href = '/commissions?like=' + encodeURIComponent(title) + '#custom-kesubah';
+        return;
+      }
+      startLikeThis(title);
     }));
+    // Arriving from "Get one like this" on another page
+    const likeParam = new URLSearchParams(location.search).get('like');
+    if (likeParam) setTimeout(() => startLikeThis(likeParam), 0);
     document.getElementById('cm-like-clear').addEventListener('click', () => setLikeThis(''));
 
     // Navbar
