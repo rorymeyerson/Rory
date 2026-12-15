@@ -15,9 +15,19 @@
   var MAX_QTY = 5, MAX_LINES = 10;
   var memory = [];
 
+  // Current print prices (keep in step with PRICES in api/create-checkout-session.js), so a cart
+  // saved in this browser before a price change shows what checkout will actually charge.
+  var PRICES = { watercolor: { '10 × 14': 79, '14 × 20': 129, '18 × 26': 199 }, kesubah: { '12 × 18': 300 } };
+
   function read() {
-    try { var v = JSON.parse(localStorage.getItem(KEY) || '[]'); return Array.isArray(v) ? v : []; }
-    catch (e) { return memory.slice(); }
+    var v;
+    try { v = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(v)) v = []; }
+    catch (e) { v = memory.slice(); }
+    v.forEach(function (it) {
+      var p = PRICES[it.product || 'watercolor'];
+      if (p && p[it.size]) it.price = p[it.size];
+    });
+    return v;
   }
   function write(items) {
     memory = items.slice();

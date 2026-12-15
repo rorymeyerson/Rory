@@ -37,9 +37,11 @@ Deploying (Vercel, free tier):
 5. In Stripe Dashboard → Settings → Notifications, turn on email
    notifications for successful payments so Avigail is alerted per order.
 
-Print sizes/prices (USD): 10x14 $50, 14x20 $80, 18x26 $140.
-These are defined in api/create-checkout-session.js (VALID_SIZES) and in
-the <select> in index.html — update both together if prices change.
+Print sizes/prices (USD): 10x14 $79, 14x20 $129, 18x26 $199.
+These are defined in api/create-checkout-session.js (PRICES), assets/cart.js (PRICES),
+scripts/build_portraits.py (SIZES), the sizes list and FAQ in index.html, and the
+"from $" text in scripts/build_pages.py and cart.html — update them together if prices change,
+then run python3 scripts/build_pages.py.
 
 Section pages (added 2026-10-11):
 - about.html, collection.html, kesubahs.html, prints.html, commissions.html are

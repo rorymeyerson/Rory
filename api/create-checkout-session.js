@@ -7,9 +7,9 @@ const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
 const PRICES = {
   watercolor: {
-    '10 × 14': 50,
-    '14 × 20': 80,
-    '18 × 26': 140,
+    '10 × 14': 79,
+    '14 × 20': 129,
+    '18 × 26': 199,
   },
   kesubah: {
     '12 × 18': 300,

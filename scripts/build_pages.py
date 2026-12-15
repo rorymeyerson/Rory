@@ -68,10 +68,10 @@ PAGES = [
     {
         "slug": "prints",
         "title": "Fine-Art Prints | Art by Avigail",
-        "description": "Fine-art prints of Avigail Meyerson's watercolor portraits in three sizes from $50, with free shipping to the US and Canada on orders of $100 or more.",
+        "description": "Fine-art prints of Avigail Meyerson's watercolor portraits in three sizes from $79, with free shipping to the US and Canada on orders of $100 or more.",
         "kicker": "Prints",
         "h1": "Fine-Art Prints",
-        "lede": "Prints of Avigail's watercolor portraits in three sizes, from $50. Free shipping to the US and Canada on orders of $100 or more.",
+        "lede": "Prints of Avigail's watercolor portraits in three sizes, from $79. Free shipping to the US and Canada on orders of $100 or more.",
         "first": "collection",
         "tab": "prints",
         "body_class": "subpage subpage-collection",
@@ -99,7 +99,7 @@ PAGES = [
 # Each section page shows only its own content, then a "Keep exploring" strip (no repeated bio / FAQ)
 NEXT_CARDS = {
     "collection": ("/collection", "Collection", "Original oils, watercolors and kesubahs", "See the collection"),
-    "prints": ("/prints", "Prints", "Watercolor portraits from $50", "Shop prints"),
+    "prints": ("/prints", "Prints", "Watercolor portraits from $79", "Shop prints"),
     "kesubahs": ("/kesubahs", "Kesubahs", "Hand-painted kesubah prints", "See kesubahs"),
     "commission": ("/commissions", "Commission a piece", "A painting or kesubah made for you", "Start a commission"),
     "custom-kesubah": ("/commissions", "Custom kesubah", "Your own landscape and colors, painted by hand", "Request a custom kesubah"),
