@@ -163,6 +163,7 @@ def page(p):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/shop.css">
+  <link rel="stylesheet" href="/assets/art-zoom.css">
   <script src="/assets/cart.js"></script>
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
   <style>
@@ -171,7 +172,6 @@ def page(p):
     .crumbs a:hover{{text-decoration:underline}}
     .portrait{{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:start;padding:28px 0 0}}
     .art{{margin:0;background:#fff;padding:clamp(12px,2vw,20px);border:1px solid var(--line);box-shadow:0 3px 0 #e6decf}}
-    .art a{{display:block;cursor:zoom-in}}
     .art figcaption{{margin-top:10px;font-size:.85rem;color:var(--muted);text-align:center}}
     .info h1{{margin:12px 0 18px;font-size:clamp(2.4rem,5vw,3.6rem);line-height:1}}
     .story p{{margin:0 0 14px;font-size:1.12rem;color:#43352e}}
@@ -211,8 +211,8 @@ def page(p):
 
     <main class="portrait">
       <figure class="art">
-        <a href="{full}" target="_blank" rel="noopener"><img src="{web}" alt="{e(p["alt"])}"></a>
-        <figcaption>Tap the painting to see it full size</figcaption>
+        <div class="zoom" data-full="{full}"><img src="{web}" alt="{e(p["alt"])}"><span class="wm" aria-hidden="true">Art by Avigail</span><p class="zoom-hint" aria-hidden="true">Hover to magnify</p></div>
+        <figcaption>© Avigail Meyerson · Art by Avigail</figcaption>
       </figure>
       <div class="info">
         <p class="kicker">{SERIES} · Watercolor</p>
@@ -273,6 +273,7 @@ def page(p):
     }});
   }})();
   </script>
+  <script src="/assets/art-zoom.js"></script>
   <script src="/assets/sale-countdown.js"></script>
 </body>
 </html>

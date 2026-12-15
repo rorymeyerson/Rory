@@ -1,0 +1,25 @@
+/* Painting viewer on the portrait and original pages: watermark + hover magnifier.
+   Markup: <div class="zoom" data-full="/assets/x.jpg"><img src="/assets/web/x.webp" alt="..."><span class="wm">Art by Avigail</span><p class="zoom-hint">Hover to magnify</p></div> */
+.zoom { position: relative; overflow: hidden; line-height: 0; cursor: zoom-in; touch-action: pan-y;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.zoom img { display: block; width: 100%; height: auto; transition: transform .2s ease-out; will-change: transform;
+  -webkit-user-drag: none; pointer-events: none; }
+.zoom.zoomed { cursor: zoom-out; touch-action: none; }
+.zoom.zoomed img { transform: scale(2.6); transition: transform .12s ease-out; }
+/* The watermark sits over the painting and stays put while zoomed, so it shows on every view */
+.zoom .wm {
+  position: absolute; left: 50%; top: 50%; z-index: 1;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  color: rgba(39, 29, 25, .24);
+  font: 500 clamp(1.45rem, 3.5vw, 2.7rem)/1 "Newsreader", serif;
+  letter-spacing: .05em; white-space: nowrap;
+  text-shadow: 0 1px 5px rgba(255, 255, 255, .55);
+  pointer-events: none;
+}
+.zoom .zoom-hint {
+  position: absolute; bottom: 12px; left: 50%; z-index: 1; transform: translateX(-50%); margin: 0;
+  padding: 6px 14px; border-radius: 999px; background: rgba(18, 14, 13, .6); color: #e9e1dc;
+  font: 500 .7rem/1.2 "DM Sans", sans-serif; letter-spacing: .14em; text-transform: uppercase;
+  white-space: nowrap; pointer-events: none; transition: opacity .3s;
+}
+.zoom.zoomed .zoom-hint { opacity: 0; }

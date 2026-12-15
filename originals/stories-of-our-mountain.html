@@ -17,6 +17,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/shop.css">
+  <link rel="stylesheet" href="/assets/art-zoom.css">
   <script src="/assets/cart.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "@id": "https://avigailmeyerson.com/originals/stories-of-our-mountain#original", "name": "Stories of Our Mountain — original watercolor painting", "description": "A profound expression of the enduring bond between Hashem and His people, revealed through the holiness of His chosen mountain and the eternal connection it represents. Woven into the painting are five scenes, each marking a moment in the mountain’s long story, so that one glance holds the generations of history that unfolded on its slopes.", "image": ["https://avigailmeyerson.com/assets/mountain/full.jpg", "https://avigailmeyerson.com/assets/sunshine-on-mountain.jpg"], "url": "https://avigailmeyerson.com/originals/stories-of-our-mountain", "brand": {"@type": "Brand", "name": "Art by Avigail"}, "category": "Original paintings", "offers": {"@type": "Offer", "price": 1800, "priceCurrency": "USD", "url": "https://avigailmeyerson.com/originals/stories-of-our-mountain", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://avigailmeyerson.com/"}, {"@type": "ListItem", "position": 2, "name": "Collection", "item": "https://avigailmeyerson.com/collection"}, {"@type": "ListItem", "position": 3, "name": "Stories of Our Mountain", "item": "https://avigailmeyerson.com/originals/stories-of-our-mountain"}]}]}</script>
   <style>
@@ -25,7 +26,6 @@
     .crumbs a:hover{text-decoration:underline}
     .original{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:start;padding:28px 0 0}
     .art{margin:0;background:#fff;padding:clamp(12px,2vw,20px);border:1px solid var(--line);box-shadow:0 3px 0 #e6decf}
-    .art a{display:block;cursor:zoom-in}
     .art figcaption{margin-top:10px;font-size:.85rem;color:var(--muted);text-align:center}
     .views{display:flex;gap:10px;margin-top:14px}
     .views button{display:flex;flex-direction:column;align-items:center;gap:6px;width:96px;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:500 .78rem/1.1 "DM Sans",sans-serif;cursor:pointer}
@@ -69,8 +69,8 @@
     <main class="original">
       <div>
         <figure class="art">
-          <a href="/assets/mountain/full.jpg" target="_blank" rel="noopener" id="main-link"><img id="main-img" src="/assets/web/mountain-full.webp" alt="Watercolor of the Temple beneath rainbow-colored beams of light, with Hebrew text, mountains and tiny figures"></a>
-          <figcaption id="main-cap">The full painting · tap to see it full size</figcaption>
+          <div class="zoom" id="main-zoom" data-full="/assets/mountain/full.jpg"><img id="main-img" src="/assets/web/mountain-full.webp" alt="Watercolor of the Temple beneath rainbow-colored beams of light, with Hebrew text, mountains and tiny figures"><span class="wm" aria-hidden="true">Art by Avigail</span><p class="zoom-hint" aria-hidden="true">Hover to magnify</p></div>
+          <figcaption id="main-cap">The full painting</figcaption>
         </figure>
         <div class="views" role="group" aria-label="Views of the painting"><button type="button" data-web="/assets/web/mountain-full.webp" data-full="/assets/mountain/full.jpg" data-cap="The full painting" data-alt="Watercolor of the Temple beneath rainbow-colored beams of light, with Hebrew text, mountains and tiny figures" aria-pressed="true"><img src="/assets/web/mountain-full.webp" alt="" loading="lazy" decoding="async"><span>The full painting</span></button><button type="button" data-web="/assets/web/sunshine-on-mountain.webp" data-full="/assets/sunshine-on-mountain.jpg" data-cap="On the wall" data-alt="The framed Stories of Our Mountain watercolor above a beige sofa in a living room" aria-pressed="false"><img src="/assets/web/sunshine-on-mountain.webp" alt="" loading="lazy" decoding="async"><span>On the wall</span></button></div>
       </div>
@@ -108,12 +108,12 @@
   (function () {
     var box = document.querySelector('.buy'), title = box.dataset.artwork;
     var btn = document.getElementById('buy-original'), err = box.querySelector('.error'), notice = document.getElementById('notice');
-    var mainImg = document.getElementById('main-img'), mainLink = document.getElementById('main-link'), mainCap = document.getElementById('main-cap');
+    var mainZoom = document.getElementById('main-zoom'), mainCap = document.getElementById('main-cap');
 
     document.querySelector('.views').addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b) return;
-      mainImg.src = b.dataset.web; mainImg.alt = b.dataset.alt; mainLink.href = b.dataset.full;
-      mainCap.textContent = b.dataset.cap + ' · tap to see it full size';
+      ArtZoom.show(mainZoom, b.dataset.web, b.dataset.full, b.dataset.alt);
+      mainCap.textContent = b.dataset.cap;
       this.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
     });
 
@@ -161,6 +161,7 @@
     if (params.has('order')) history.replaceState({}, '', location.pathname);
   })();
   </script>
+  <script src="/assets/art-zoom.js"></script>
   <script src="/assets/sale-countdown.js"></script>
 </body>
 </html>

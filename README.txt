@@ -123,3 +123,12 @@ Pages for originals (added 2026-12-14):
   Stripe Checkout (and comes back to that page afterward). It shows "Sold" by itself once paid.
 - The pages are built by scripts/build_originals.py (edit ORIGINALS there; prices come from
   api/_originals.js). build_pages.py runs it, and adds the pages to sitemap.xml.
+
+Watermark and hover zoom on the portrait and original pages (added 2026-12-15):
+- On the Gedolim prints, clicking the picture, the name or "Buy print" opens the portrait's own
+  page (no more quick order pop-up).
+- The painting on each portrait and original page carries an "Art by Avigail" watermark and
+  magnifies where the mouse hovers (on phones: tap to magnify, drag to look around, tap again).
+  The watermark stays on while zoomed. The full-size file is only loaded when someone zooms.
+- Code: assets/art-zoom.css and assets/art-zoom.js, used by scripts/build_portraits.py and
+  scripts/build_originals.py.

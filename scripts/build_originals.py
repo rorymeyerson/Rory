@@ -137,6 +137,7 @@ def page(o, price):
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/shop.css">
+  <link rel="stylesheet" href="/assets/art-zoom.css">
   <script src="/assets/cart.js"></script>
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
   <style>
@@ -145,7 +146,6 @@ def page(o, price):
     .crumbs a:hover{{text-decoration:underline}}
     .original{{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(32px,6vw,72px);align-items:start;padding:28px 0 0}}
     .art{{margin:0;background:#fff;padding:clamp(12px,2vw,20px);border:1px solid var(--line);box-shadow:0 3px 0 #e6decf}}
-    .art a{{display:block;cursor:zoom-in}}
     .art figcaption{{margin-top:10px;font-size:.85rem;color:var(--muted);text-align:center}}
     .views{{display:flex;gap:10px;margin-top:14px}}
     .views button{{display:flex;flex-direction:column;align-items:center;gap:6px;width:96px;padding:6px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:500 .78rem/1.1 "DM Sans",sans-serif;cursor:pointer}}
@@ -189,8 +189,8 @@ def page(o, price):
     <main class="original">
       <div>
         <figure class="art">
-          <a href="{main_full}" target="_blank" rel="noopener" id="main-link"><img id="main-img" src="{main_web}" alt="{e(main_alt)}"></a>
-          <figcaption id="main-cap">{e(main_cap)} · tap to see it full size</figcaption>
+          <div class="zoom" id="main-zoom" data-full="{main_full}"><img id="main-img" src="{main_web}" alt="{e(main_alt)}"><span class="wm" aria-hidden="true">Art by Avigail</span><p class="zoom-hint" aria-hidden="true">Hover to magnify</p></div>
+          <figcaption id="main-cap">{e(main_cap)}</figcaption>
         </figure>
         <div class="views" role="group" aria-label="Views of the painting">{thumbs}</div>
       </div>
@@ -223,12 +223,12 @@ def page(o, price):
   (function () {{
     var box = document.querySelector('.buy'), title = box.dataset.artwork;
     var btn = document.getElementById('buy-original'), err = box.querySelector('.error'), notice = document.getElementById('notice');
-    var mainImg = document.getElementById('main-img'), mainLink = document.getElementById('main-link'), mainCap = document.getElementById('main-cap');
+    var mainZoom = document.getElementById('main-zoom'), mainCap = document.getElementById('main-cap');
 
     document.querySelector('.views').addEventListener('click', function (ev) {{
       var b = ev.target.closest('button'); if (!b) return;
-      mainImg.src = b.dataset.web; mainImg.alt = b.dataset.alt; mainLink.href = b.dataset.full;
-      mainCap.textContent = b.dataset.cap + ' · tap to see it full size';
+      ArtZoom.show(mainZoom, b.dataset.web, b.dataset.full, b.dataset.alt);
+      mainCap.textContent = b.dataset.cap;
       this.querySelectorAll('button').forEach(function (x) {{ x.setAttribute('aria-pressed', String(x === b)); }});
     }});
 
@@ -276,6 +276,7 @@ def page(o, price):
     if (params.has('order')) history.replaceState({{}}, '', location.pathname);
   }})();
   </script>
+  <script src="/assets/art-zoom.js"></script>
   <script src="/assets/sale-countdown.js"></script>
 </body>
 </html>
