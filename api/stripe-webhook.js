@@ -16,7 +16,7 @@
 // finerworks_order / finerworks_status), so repeat notifications never
 // place a second order.
 const Stripe = require('stripe');
-const { isConfigured, skuFor, recipientFrom, submitOrder } = require('./_finerworks');
+const { isConfigured, isLive, skuFor, recipientFrom, submitOrder } = require('./_finerworks');
 const { notify } = require('./_email');
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
@@ -109,7 +109,7 @@ module.exports = async (req, res) => {
         qty: Math.max(1, Math.trunc(Number(meta.qty) || 1)),
       });
     }
-    const describe = it => (it.product === 'original' ? 'Original painting' : it.product === 'kesubah' ? `Kesubah print, ${it.size}` : `Print, ${it.size}`);
+    const describe = it => (it.product === 'testprint' ? `$1 test print, ${it.size}` : it.product === 'original' ? 'Original painting' : it.product === 'kesubah' ? `Kesubah print, ${it.size}` : `Print, ${it.size}`);
     const headline = items.length > 1 ? `${items[0].artwork} + ${items.length - 1} more` : items[0].artwork;
     const rows = [
       ...(items.length > 1
@@ -125,7 +125,10 @@ module.exports = async (req, res) => {
     // If any print in a cart can't go automatically, the whole order comes to her, so it ships together.
     let manualReason = '';
     const noSku = items.filter(it => it.product !== 'original' && it.size && !skuFor(it.artwork, it.size, it.product));
-    if (items.some(it => it.product === 'original')) manualReason = 'This is the ORIGINAL painting, so it ships from you, not FinerWorks.';
+    const isTest = items.some(it => it.product === 'testprint');
+    // TEMPORARY: the $1 test order (/test-print) must never print for real.
+    if (isTest && isLive()) manualReason = 'This was a $1 TEST order, but live printing (FINERWORKS_LIVE) is on, so it was NOT sent to FinerWorks. Please refund it in Stripe.';
+    else if (items.some(it => it.product === 'original')) manualReason = 'This is the ORIGINAL painting, so it ships from you, not FinerWorks.';
     else if (items.some(it => !it.product || !it.size)) manualReason = 'This order was placed before automatic printing was set up.';
     else if (noSku.length) manualReason = `There is no FinerWorks SKU yet for ${noSku.map(it => `“${it.artwork}” at ${it.size}`).join(', ')} (api/_finerworks.js), so please place this print order in FinerWorks yourself.`;
     else if (!isConfigured()) manualReason = 'FinerWorks API keys are not set in Vercel yet, so please place this print order in FinerWorks yourself.';
@@ -141,6 +144,7 @@ module.exports = async (req, res) => {
     try {
       const { orderId, testMode } = await submitOrder({
         orderPo: pi.id,
+        forceTest: isTest,
         recipient: recipientFrom(ship),
         items: items.map(it => ({ sku: skuFor(it.artwork, it.size, it.product), title: `${it.artwork} ${it.size}`, qty: it.qty })),
       });

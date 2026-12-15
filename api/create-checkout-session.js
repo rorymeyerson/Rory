@@ -101,6 +101,53 @@ async function cartCheckout(req, res, rawItems) {
   }
 }
 
+// TEMPORARY: a hidden $1 test order (/test-print) that runs the whole order path,
+// Stripe -> /api/stripe-webhook -> FinerWorks, for Chafetz Chaim 10 × 14.
+// It is refused while FINERWORKS_LIVE is "true", so a $1 order can never be printed for real.
+const TEST_PRINT = { artwork: 'Chafetz Chaim', size: '10 × 14', usd: 1 };
+
+async function testCheckout(req, res) {
+  if (process.env.FINERWORKS_LIVE === 'true') {
+    res.status(403).json({ error: 'The $1 test order is switched off while live printing is on.' });
+    return;
+  }
+  const origin = req.headers.origin || `https://${req.headers.host}`;
+  try {
+    const session = await stripe.checkout.sessions.create({
+      mode: 'payment',
+      payment_method_types: ['card'],
+      line_items: [{
+        price_data: {
+          currency: 'usd',
+          product_data: {
+            name: `TEST ORDER — ${TEST_PRINT.artwork} ${TEST_PRINT.size} print (FinerWorks test mode, not printed)`,
+            description: 'Checks the order path from payment to FinerWorks. Nothing is printed or shipped.',
+          },
+          unit_amount: TEST_PRINT.usd * 100,
+        },
+        quantity: 1,
+      }],
+      adaptive_pricing: { enabled: false },
+      shipping_address_collection: { allowed_countries: SHOP.SHIP_COUNTRIES },
+      shipping_options: [{
+        shipping_rate_data: {
+          type: 'fixed_amount',
+          display_name: 'No shipping charge (test order)',
+          fixed_amount: { amount: 0, currency: 'usd' },
+        },
+      }],
+      phone_number_collection: { enabled: true },
+      success_url: `${origin}/test-print?order=success`,
+      cancel_url: `${origin}/test-print?order=cancelled`,
+      metadata: { artwork: TEST_PRINT.artwork, size: TEST_PRINT.size, product: 'testprint', qty: '1' },
+    });
+    res.status(200).json({ url: session.url });
+  } catch (err) {
+    console.error('Stripe test checkout error:', err);
+    res.status(500).json({ error: 'Could not start the test checkout.' });
+  }
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
@@ -112,6 +159,10 @@ module.exports = async (req, res) => {
   }
 
   const { artwork, size, image, product = 'watercolor' } = req.body || {};
+  if (product === 'testprint') {
+    await testCheckout(req, res);
+    return;
+  }
   const qty = Math.trunc(Number((req.body || {}).quantity) || 1);
   const isOriginal = product === 'original';
   const sizes = isOriginal ? { Original: ORIGINALS[artwork] } : PRICES[product];

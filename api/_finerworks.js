@@ -67,8 +67,8 @@ function recipientFrom({ name, address, phone, email }) {
 // Places one order (one shipment). Pass either a single print (sku, title, qty) or
 // items: [{ sku, title, qty }] for a cart. Resolves to { orderId, testMode } or throws
 // with FinerWorks' message.
-async function submitOrder({ orderPo, recipient, sku, title, qty = 1, items }) {
-  const testMode = !isLive();
+async function submitOrder({ orderPo, recipient, sku, title, qty = 1, items, forceTest = false }) {
+  const testMode = forceTest || !isLive();
   const list = items && items.length ? items : [{ sku, title, qty }];
   const body = {
     orders: [
