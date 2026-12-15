@@ -31,8 +31,8 @@ PORTRAITS = [
     {
         "title": "Nesivos Shalom",
         "name": "the Nesivos Shalom",
-        "image": "rebbe-of-slonim-cropped",
-        "alt": "Watercolor portrait of the Nesivos Shalom, a bearded rabbi in a black hat and glasses, over orange and green washes",
+        "image": "nesivos-shalom-display",
+        "alt": "Watercolor portrait of the Nesivos Shalom, a white-bearded rabbi in a black hat and glasses, over washes of yellow, orange and green",
         "story": [
             "Rabbi Shalom Noach Berezovsky (1911–2000), the Slonimer Rebbe in Jerusalem, is remembered for Nesivos Shalom, his seforim on avodas Hashem that are learned around the world.",
             "Here he is in his black hat and glasses, against glowing orange and green.",
