@@ -18,13 +18,13 @@
 // A blank SKU means that print is NOT sent automatically; Gail gets an email
 // with the order details instead, so she can place it by hand.
 const PRINT_SKUS = {
-  'Chafetz Chaim': { '10 × 14': '', '14 × 20': '', '18 × 26': '', '26 × 38': '' },
-  'Nesivos Shalom': { '10 × 14': '', '14 × 20': '', '18 × 26': '', '26 × 38': '' },
-  'Rabbi Lopiansky': { '10 × 14': '', '14 × 20': '', '18 × 26': '', '26 × 38': '' },
-  'Rabbi Dessler': { '10 × 14': '', '14 × 20': '', '18 × 26': '', '26 × 38': '' },
-  'Rabbi Jaeger': { '10 × 14': '', '14 × 20': '', '18 × 26': '', '26 × 38': '' },
-  'Rabbi Shmuelevitz': { '10 × 14': '', '14 × 20': '', '18 × 26': '', '26 × 38': '' },
-  'Rabbi Moshe Feinstein': { '10 × 14': '', '14 × 20': '', '18 × 26': '', '26 × 38': '' },
+  'Chafetz Chaim': { '10 × 14': '', '14 × 20': '', '18 × 26': '' },
+  'Nesivos Shalom': { '10 × 14': '', '14 × 20': '', '18 × 26': '' },
+  'Rabbi Lopiansky': { '10 × 14': '', '14 × 20': '', '18 × 26': '' },
+  'Rabbi Dessler': { '10 × 14': '', '14 × 20': '', '18 × 26': '' },
+  'Rabbi Jaeger': { '10 × 14': '', '14 × 20': '', '18 × 26': '' },
+  'Rabbi Shmuelevitz': { '10 × 14': '', '14 × 20': '', '18 × 26': '' },
+  'Rabbi Moshe Feinstein': { '10 × 14': '', '14 × 20': '', '18 × 26': '' },
 };
 
 const KESUBAH_SKUS = {

@@ -37,7 +37,7 @@ Deploying (Vercel, free tier):
 5. In Stripe Dashboard → Settings → Notifications, turn on email
    notifications for successful payments so Avigail is alerted per order.
 
-Print sizes/prices (USD): 10x14 $50, 14x20 $80, 18x26 $140, 26x38 $220.
+Print sizes/prices (USD): 10x14 $50, 14x20 $80, 18x26 $140.
 These are defined in api/create-checkout-session.js (VALID_SIZES) and in
 the <select> in index.html — update both together if prices change.
 

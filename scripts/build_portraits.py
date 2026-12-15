@@ -15,7 +15,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SITE = "https://avigailmeyerson.com"
 SERIES = "Gedolim Portraits"
 # Keep in step with PRODUCTS.watercolor in index.html and PRICES in api/create-checkout-session.js
-SIZES = [("10 × 14", 50), ("14 × 20", 80), ("18 × 26", 140), ("26 × 38", 220)]
+SIZES = [("10 × 14", 50), ("14 × 20", 80), ("18 × 26", 140)]
 
 PORTRAITS = [
     {
