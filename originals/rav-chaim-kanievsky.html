@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="/assets/shop.css">
   <link rel="stylesheet" href="/assets/art-zoom.css">
   <script src="/assets/cart.js"></script>
+  <script src="/assets/ship-to.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "@id": "https://www.avigailmeyerson.com/originals/rav-chaim-kanievsky#original", "name": "Rav Chaim Kanievsky — original watercolor painting", "description": "Rav Chaim Kanievsky (1928–2022) of Bnei Brak gave his whole life to Torah learning, and was known as the Sar HaTorah. Thousands came to him every day for a bracha and for guidance. Avigail paints him bent over an open sefer, set against sepia columns of Hebrew print that recall the pages of the Talmud he spent his life learning.", "image": ["https://www.avigailmeyerson.com/assets/kanievsky/full.jpg", "https://www.avigailmeyerson.com/assets/kanievsky-room.jpg"], "url": "https://www.avigailmeyerson.com/originals/rav-chaim-kanievsky", "brand": {"@type": "Brand", "name": "Art by Avigail"}, "category": "Original paintings", "offers": {"@type": "Offer", "price": 1800, "priceCurrency": "USD", "url": "https://www.avigailmeyerson.com/originals/rav-chaim-kanievsky", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.avigailmeyerson.com/"}, {"@type": "ListItem", "position": 2, "name": "Collection", "item": "https://www.avigailmeyerson.com/collection"}, {"@type": "ListItem", "position": 3, "name": "Rav Chaim Kanievsky", "item": "https://www.avigailmeyerson.com/originals/rav-chaim-kanievsky"}]}]}</script>
   <style>
     .crumbs{margin:22px 0 0;font-size:.88rem;color:var(--muted)}
@@ -93,7 +94,7 @@
           <ul class="facts">
             <li>Avigail’s original hand-painted watercolor, not a print. Only one exists</li>
             <li>Ships to the US &amp; Canada, free</li>
-            <li>Secure checkout with Stripe; your shipping details are collected on the next step</li>
+            <li>Secure checkout with Stripe; you’ll enter your shipping address first</li>
           </ul>
           <p class="commission">Would you like a painting made for you? <a href="/commissions">Commission a piece</a>.</p>
         </div>
@@ -131,12 +132,18 @@
     }
 
     btn.addEventListener('click', function () {
-      err.hidden = true; btn.disabled = true; btn.textContent = 'Redirecting to checkout…';
+      err.hidden = true;
+      if (!window.ShipTo) return checkout();
+      ShipTo.ask().then(function (ship) { if (ship) checkout(ship); });
+    });
+
+    function checkout(ship) {
+      btn.disabled = true; btn.textContent = 'Redirecting to checkout…';
       fetch('/api/create-checkout-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ product: 'original', artwork: title, size: 'Original', quantity: 1,
-          image: box.dataset.image, return_path: '/originals/rav-chaim-kanievsky' }),
+          image: box.dataset.image, return_path: '/originals/rav-chaim-kanievsky', ship: ship }),
       })
         .then(function (r) { return r.json().then(function (d) { return [r.ok, d]; }); })
         .then(function (res) {
@@ -149,7 +156,7 @@
           err.textContent = e.message || 'Something went wrong starting checkout. Please try again.';
           err.hidden = false; btn.disabled = false; btn.textContent = 'Buy the original';
         });
-    });
+    }
 
     // Show "Sold" automatically once Stripe has a paid order for this painting
     fetch('/api/originals').then(function (r) { return r.ok ? r.json() : {}; })

@@ -141,6 +141,7 @@ def page(o, price):
   <link rel="stylesheet" href="/assets/shop.css">
   <link rel="stylesheet" href="/assets/art-zoom.css">
   <script src="/assets/cart.js"></script>
+  <script src="/assets/ship-to.js"></script>
   <script type="application/ld+json">{json.dumps(schema, ensure_ascii=False)}</script>
   <style>
     .crumbs{{margin:22px 0 0;font-size:.88rem;color:var(--muted)}}
@@ -203,7 +204,7 @@ def page(o, price):
           <ul class="facts">
             <li>Avigail’s original hand-painted {medium}, not a print. Only one exists</li>
             <li>Ships to the US &amp; Canada, free</li>
-            <li>Secure checkout with Stripe; your shipping details are collected on the next step</li>
+            <li>Secure checkout with Stripe; you’ll enter your shipping address first</li>
           </ul>
           <p class="commission">Would you like a painting made for you? <a href="/commissions">Commission a piece</a>.</p>
         </div>
@@ -233,12 +234,18 @@ def page(o, price):
     }}
 
     btn.addEventListener('click', function () {{
-      err.hidden = true; btn.disabled = true; btn.textContent = 'Redirecting to checkout…';
+      err.hidden = true;
+      if (!window.ShipTo) return checkout();
+      ShipTo.ask().then(function (ship) {{ if (ship) checkout(ship); }});
+    }});
+
+    function checkout(ship) {{
+      btn.disabled = true; btn.textContent = 'Redirecting to checkout…';
       fetch('/api/create-checkout-session', {{
         method: 'POST',
         headers: {{ 'Content-Type': 'application/json' }},
         body: JSON.stringify({{ product: 'original', artwork: title, size: 'Original', quantity: 1,
-          image: box.dataset.image, return_path: '{path}' }}),
+          image: box.dataset.image, return_path: '{path}', ship: ship }}),
       }})
         .then(function (r) {{ return r.json().then(function (d) {{ return [r.ok, d]; }}); }})
         .then(function (res) {{
@@ -251,7 +258,7 @@ def page(o, price):
           err.textContent = e.message || 'Something went wrong starting checkout. Please try again.';
           err.hidden = false; btn.disabled = false; btn.textContent = 'Buy the original';
         }});
-    }});
+    }}
 
     // Show "Sold" automatically once Stripe has a paid order for this painting
     fetch('/api/originals').then(function (r) {{ return r.ok ? r.json() : {{}}; }})

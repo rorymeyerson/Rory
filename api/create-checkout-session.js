@@ -2,6 +2,7 @@ const Stripe = require('stripe');
 const { ORIGINALS, RESERVATION_MINUTES, originalStatus } = require('./_originals');
 const SHOP = require('./_shop');
 const { PRINT_SKUS, KESUBAH_SKUS, SAMPLE_SKUS } = require('./_finerworks');
+const ShipTo = require('../assets/ship-to');
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -38,8 +39,33 @@ const offersSize = (product, artwork, size) => {
 };
 const MAX_CART_LINES = 10;
 
+// The address step (assets/ship-to.js) sends ship: { name, line1, ... }. It is checked again here and
+// saved on the payment. Without one (an old page still open in a browser), Stripe asks for it instead.
+const asksStripe = { shipping_address_collection: { allowed_countries: SHOP.SHIP_COUNTRIES } };
+function addressOf(ship) {
+  if (!ship) return { params: asksStripe };
+  const problem = ShipTo.check(ship);
+  if (problem) return { problem };
+  const { name, ...address } = ShipTo.clean(ship);
+  return { params: { payment_intent_data: { shipping: { name, address } } } };
+}
+async function createSession(params, address) {
+  const merge = extra => ({
+    ...params, ...extra,
+    ...((params.payment_intent_data || extra.payment_intent_data) && { payment_intent_data: { ...params.payment_intent_data, ...extra.payment_intent_data } }),
+  });
+  try {
+    return await stripe.checkout.sessions.create(merge(address.params));
+  } catch (err) {
+    if (address.params === asksStripe || err.type !== 'StripeInvalidRequestError') throw err;
+    // Never lose a sale over the address step: let Stripe collect the address instead.
+    console.error('Checkout with a saved address was refused, asking on Stripe instead:', err.message);
+    return stripe.checkout.sessions.create(merge(asksStripe));
+  }
+}
+
 // Cart checkout: several prints (portrait and kesubah prints, never originals) in one payment.
-async function cartCheckout(req, res, rawItems) {
+async function cartCheckout(req, res, rawItems, address) {
   if (!Array.isArray(rawItems) || rawItems.length < 1 || rawItems.length > MAX_CART_LINES) {
     res.status(400).json({ error: `Your cart can hold 1–${MAX_CART_LINES} different prints.` });
     return;
@@ -80,7 +106,7 @@ async function cartCheckout(req, res, rawItems) {
   items.forEach((it, i) => { metadata[`item_${i}`] = JSON.stringify([it.artwork, it.size, it.product, it.qty]).slice(0, 490); });
 
   try {
-    const session = await stripe.checkout.sessions.create({
+    const session = await createSession({
       mode: 'payment',
       payment_method_types: ['card'],
       line_items: items.map(it => ({
@@ -96,7 +122,6 @@ async function cartCheckout(req, res, rawItems) {
         quantity: it.qty,
       })),
       adaptive_pricing: { enabled: false },
-      shipping_address_collection: { allowed_countries: SHOP.SHIP_COUNTRIES },
       shipping_options: [
         {
           shipping_rate_data: {
@@ -111,7 +136,7 @@ async function cartCheckout(req, res, rawItems) {
       success_url: `${origin}/cart?order=success&session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${origin}/cart`,
       metadata,
-    });
+    }, address);
     res.status(200).json({ url: session.url });
   } catch (err) {
     console.error('Stripe cart checkout error:', err);
@@ -124,8 +149,13 @@ module.exports = async (req, res) => {
     res.status(405).json({ error: 'Method not allowed' });
     return;
   }
+  const address = addressOf((req.body || {}).ship);
+  if (address.problem) {
+    res.status(400).json({ error: address.problem.message, address: true });
+    return;
+  }
   if (req.body && req.body.items !== undefined) {
-    await cartCheckout(req, res, req.body.items);
+    await cartCheckout(req, res, req.body.items, address);
     return;
   }
 
@@ -186,7 +216,7 @@ module.exports = async (req, res) => {
       }
     }
 
-    const session = await stripe.checkout.sessions.create({
+    const session = await createSession({
       mode: 'payment',
       payment_method_types: ['card'],
       line_items: [
@@ -208,7 +238,6 @@ module.exports = async (req, res) => {
       // Charge and display in US dollars for everyone. (Adaptive Pricing would
       // otherwise show visitors abroad a converted price, e.g. shekels from Israel.)
       adaptive_pricing: { enabled: false },
-      shipping_address_collection: { allowed_countries: SHOP.SHIP_COUNTRIES },
       shipping_options: [
         {
           shipping_rate_data: {
@@ -228,7 +257,7 @@ module.exports = async (req, res) => {
         payment_intent_data: { metadata: { original: artwork } },
         expires_at: Math.floor(Date.now() / 1000) + RESERVATION_MINUTES * 60 + 60,
       }),
-    });
+    }, address);
 
     res.status(200).json({ url: session.url });
   } catch (err) {

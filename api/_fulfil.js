@@ -17,8 +17,10 @@ const LOCK_MS = 2 * 60 * 1000;
 const money = cents => `$${(cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
 
 function shippingOf(session) {
-  const ship = (session.collected_information && session.collected_information.shipping_details) || session.shipping_details;
+  let ship = (session.collected_information && session.collected_information.shipping_details) || session.shipping_details;
   const cust = session.customer_details || {};
+  // Orders since Dec 2026: the address is taken on the site first (assets/ship-to.js) and saved on the payment.
+  if (!ship && session.payment_intent && session.payment_intent.shipping) ship = session.payment_intent.shipping;
   if (!ship || !ship.address) return null;
   return { name: ship.name || cust.name, address: ship.address, phone: cust.phone, email: cust.email };
 }
@@ -29,6 +31,27 @@ function addressLines(s) {
   return [s.name, a.line1, a.line2, `${a.city || ''}${a.state ? ', ' + a.state : ''} ${a.postal_code || ''}`.trim(), a.country].filter(Boolean).join('\n');
 }
 
+// Every order is a list of items: a cart has item_0, item_1, ...; older single orders have artwork/size/product/qty.
+function itemsOf(session) {
+  const meta = session.metadata || {};
+  const items = [];
+  if (meta.cart) {
+    for (let i = 0; i < Number(meta.cart); i++) {
+      try {
+        const [artwork, size, product, qty] = JSON.parse(meta[`item_${i}`] || 'null');
+        items.push({ artwork, size, product, qty: Math.max(1, Math.trunc(Number(qty) || 1)) });
+      } catch (e) { items.push({ artwork: '(unreadable — see Stripe)', size: '', product: '', qty: 1 }); }
+    }
+  } else {
+    items.push({
+      product: meta.product || (meta.original ? 'original' : ''),
+      artwork: meta.artwork || meta.original || '(unknown — see Stripe)',
+      size: meta.size || '',
+      qty: Math.max(1, Math.trunc(Number(meta.qty) || 1)),
+    });
+  }
+  return items;
+}
 
 // Resolves to { state: 'not_paid' | 'in_progress' | 'done' | 'failed', ... }.
 async function fulfilSession(stripe, sessionId) {
@@ -46,16 +69,20 @@ async function fulfilSession(stripe, sessionId) {
 }
 
 async function sendOrder(stripe, sessionId) {
-  const session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ['payment_intent'] });
+  const session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ['payment_intent.latest_charge'] });
   const pi = session.payment_intent;
   if (session.payment_status !== 'paid' || !pi || typeof pi !== 'object') {
     return { state: 'not_paid' };
   }
 
-  const meta = session.metadata || {};
   const piMeta = pi.metadata || {};
   if (piMeta.finerworks_order || piMeta.finerworks_status === 'handled') {
     return { state: 'done', duplicate: true, test: piMeta.finerworks_test === 'true' };
+  }
+  // Refunded before it was printed (a retry can come days later): don't print it.
+  if (pi.latest_charge && pi.latest_charge.refunded) {
+    await stripe.paymentIntents.update(pi.id, { metadata: { finerworks_status: 'handled', finerworks_note: 'Refunded before printing.' } });
+    return { state: 'done', refunded: true };
   }
   // Another call (the webhook or the thank-you page) is sending this order right now.
   if (piMeta.finerworks_status === 'sending' && Date.now() - Number(piMeta.finerworks_lock || 0) < LOCK_MS) {
@@ -65,23 +92,7 @@ async function sendOrder(stripe, sessionId) {
   const ship = shippingOf(session);
   const markHandled = extra => stripe.paymentIntents.update(pi.id, { metadata: { finerworks_status: 'handled', ...extra } });
 
-  // Every order is a list of items: a cart has item_0, item_1, ...; older single orders have artwork/size/product/qty.
-  let items = [];
-  if (meta.cart) {
-    for (let i = 0; i < Number(meta.cart); i++) {
-      try {
-        const [artwork, size, product, qty] = JSON.parse(meta[`item_${i}`] || 'null');
-        items.push({ artwork, size, product, qty: Math.max(1, Math.trunc(Number(qty) || 1)) });
-      } catch (e) { items.push({ artwork: '(unreadable — see Stripe)', size: '', product: '', qty: 1 }); }
-    }
-  } else {
-    items.push({
-      product: meta.product || (meta.original ? 'original' : ''),
-      artwork: meta.artwork || meta.original || '(unknown — see Stripe)',
-      size: meta.size || '',
-      qty: Math.max(1, Math.trunc(Number(meta.qty) || 1)),
-    });
-  }
+  const items = itemsOf(session);
   const customer = { session, items, ship, alreadyThanked: piMeta.customer_email === 'sent' };
   const describe = it => (it.product === 'testprint' ? `$1 test print, ${it.size}` : it.product === 'original' ? 'Original painting' : it.product === 'sample' ? `Sample kesubah print, ${it.size}` : it.product === 'kesubah' ? `Kesubah print, ${it.size}` : `Print, ${it.size}`);
   const headline = items.length > 1 ? `${items[0].artwork} + ${items.length - 1} more` : items[0].artwork;
@@ -154,4 +165,4 @@ async function sendOrder(stripe, sessionId) {
   return { state: 'done', sent: true, test: testMode, customer };
 }
 
-module.exports = { fulfilSession };
+module.exports = { fulfilSession, shippingOf, itemsOf };

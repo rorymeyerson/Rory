@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders | Art by Avigail</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/owner.css">
+</head>
+<body>
+  <main id="signin" hidden>
+    <div class="painting" role="img" aria-label="Painting of the Kotel by Avigail"></div>
+    <section>
+      <img class="logo" src="/assets/web/avigail-logo.webp" alt="Avigail" width="986" height="429">
+      <div id="ask">
+        <h1>Your orders</h1>
+        <p>For Rory and Avigail. Enter your email and we’ll send you a link to sign in.</p>
+        <form id="ask-form">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
+          <button class="btn" type="submit">Email me a link</button>
+        </form>
+        <p class="problem" id="ask-problem" role="alert"></p>
+      </div>
+      <div id="sent" hidden>
+        <h1>Check your email</h1>
+        <p>If <strong id="sent-to"></strong> is an owner’s address, a sign-in link is on its way. It works for about 20 minutes. Open it on this device.</p>
+        <p>Nothing after a minute? Look in spam. You can ask for another link in 10 minutes.</p>
+        <button class="btn quiet" id="again" type="button">Use a different email</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="desk" hidden>
+    <div class="glance"><div class="in">
+      <header>
+        <img src="/assets/web/avigail-logo.webp" alt="Art by Avigail" width="986" height="429">
+        <nav><button id="refresh" type="button">Refresh</button><button id="leave" type="button">Sign out</button></nav>
+      </header>
+      <div class="top">
+        <div><p id="hello"></p><h1 id="headline" aria-live="polite"></h1></div>
+        <dl id="now"></dl>
+      </div>
+      <ul id="needs"></ul>
+    </div></div>
+    <p class="notes" id="notes" hidden></p>
+    <div class="in body">
+      <section id="orders" aria-labelledby="orders-title">
+        <div class="bar">
+          <h2 id="orders-title">Orders</h2>
+          <input id="search" type="search" placeholder="Name, artwork, city or number" aria-label="Search orders">
+          <button class="btn quiet" id="export" type="button">Export</button>
+        </div>
+        <div class="tabs" id="tabs" role="group" aria-label="Show"></div>
+        <div id="list"></div>
+        <button class="btn quiet" id="more" type="button" hidden>Show more</button>
+      </section>
+      <section id="numbers" aria-labelledby="numbers-title">
+        <div class="bar"><h2 id="numbers-title">Money</h2>
+          <select id="period" aria-label="Time period"><option value="month">This month</option><option value="30">Last 30 days</option><option value="year">This year</option><option value="all">All time</option></select></div>
+        <div id="money"></div>
+        <h3>Sales by month</h3>
+        <div id="months"></div>
+        <h3>Best sellers</h3>
+        <ol id="best"></ol>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="order" aria-labelledby="o-title"></dialog>
+  <p id="toast" role="status"></p>
+  <script src="/assets/owner.js"></script>
+</body>
+</html>

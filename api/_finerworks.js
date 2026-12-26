@@ -156,4 +156,46 @@ async function submitOrder({ orderPo, recipient, sku, title, qty = 1, items, for
   return { orderId: String(placed.order_id || placed.order_confirmation_id), testMode, shipping };
 }
 
-module.exports = { PRINT_SKUS, KESUBAH_SKUS, SAMPLE_SKUS, isLive, isConfigured, skuFor, recipientFrom, submitOrder };
+// Production status and tracking for orders already placed: Map of FinerWorks order id ->
+// { label, processing, shipments: [{ number, url, carrier, shipped, eta, delivered }] }.
+const chunks = (list, n) => Array.from({ length: Math.ceil(list.length / n) }, (_, i) => list.slice(i * n, i * n + n));
+async function post(path, body) {
+  const response = await fetch(`https://v2.api.finerworks.com/v3/${path}`, {
+    method: 'POST', headers: apiHeaders(), body: JSON.stringify(body), signal: AbortSignal.timeout(20000),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok || (data.status && data.status.success === false)) {
+    throw new Error(`FinerWorks ${path}: ${(data.status && data.status.message) || `HTTP ${response.status}`}`);
+  }
+  return data;
+}
+async function orderStatuses(orderIds) {
+  const found = new Map();
+  for (const ids of chunks(orderIds.map(Number).filter(Boolean), 25)) {
+    const data = await post('fetch_order_status', { order_pos: null, order_ids: ids, account_key: null });
+    for (const o of data.orders || []) {
+      found.set(String(o.order_id), {
+        label: String(o.order_status_label || ''),
+        processing: Boolean(o.processing),
+        shipments: (o.shipments || []).filter(Boolean).map(s => ({
+          number: String(s.tracking_number || ''),
+          url: /^https?:\/\//i.test(s.tracking_url || '') ? s.tracking_url : '',
+          carrier: String(s.carrier || ''),
+          shipped: s.shipment_date || null, eta: s.eta_date || null, delivered: s.delivery_date || null,
+        })),
+      });
+    }
+  }
+  return found;
+}
+// What FinerWorks charged for each order: Map of FinerWorks order id -> dollars.
+async function orderTotals(orderIds) {
+  const found = new Map();
+  for (const ids of chunks(orderIds.map(Number).filter(Boolean), 25)) {
+    const data = await post('list_orders', { order_ids: ids, per_page: 25, page_number: 1, show_cancelled: true });
+    for (const o of data.orders || []) if (Number(o.total) > 0) found.set(String(o.order_id), Number(o.total));
+  }
+  return found;
+}
+
+module.exports = { orderStatuses, orderTotals, PRINT_SKUS, KESUBAH_SKUS, SAMPLE_SKUS, isLive, isConfigured, skuFor, recipientFrom, submitOrder };

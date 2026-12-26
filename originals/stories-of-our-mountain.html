@@ -20,6 +20,7 @@
   <link rel="stylesheet" href="/assets/shop.css">
   <link rel="stylesheet" href="/assets/art-zoom.css">
   <script src="/assets/cart.js"></script>
+  <script src="/assets/ship-to.js"></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Product", "@id": "https://www.avigailmeyerson.com/originals/stories-of-our-mountain#original", "name": "Stories of Our Mountain — original watercolor painting", "description": "A profound expression of the enduring bond between Hashem and His people, revealed through the holiness of His chosen mountain and the eternal connection it represents. Woven into the painting are five scenes, each marking a moment in the mountain’s long story, so that one glance holds the generations of history that unfolded on its slopes.", "image": ["https://www.avigailmeyerson.com/assets/mountain/full.jpg", "https://www.avigailmeyerson.com/assets/sunshine-on-mountain.jpg"], "url": "https://www.avigailmeyerson.com/originals/stories-of-our-mountain", "brand": {"@type": "Brand", "name": "Art by Avigail"}, "category": "Original paintings", "offers": {"@type": "Offer", "price": 1800, "priceCurrency": "USD", "url": "https://www.avigailmeyerson.com/originals/stories-of-our-mountain", "availability": "https://schema.org/InStock", "itemCondition": "https://schema.org/NewCondition"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.avigailmeyerson.com/"}, {"@type": "ListItem", "position": 2, "name": "Collection", "item": "https://www.avigailmeyerson.com/collection"}, {"@type": "ListItem", "position": 3, "name": "Stories of Our Mountain", "item": "https://www.avigailmeyerson.com/originals/stories-of-our-mountain"}]}]}</script>
   <style>
     .crumbs{margin:22px 0 0;font-size:.88rem;color:var(--muted)}
@@ -93,7 +94,7 @@
           <ul class="facts">
             <li>Avigail’s original hand-painted watercolor, not a print. Only one exists</li>
             <li>Ships to the US &amp; Canada, free</li>
-            <li>Secure checkout with Stripe; your shipping details are collected on the next step</li>
+            <li>Secure checkout with Stripe; you’ll enter your shipping address first</li>
           </ul>
           <p class="commission">Would you like a painting made for you? <a href="/commissions">Commission a piece</a>.</p>
         </div>
@@ -131,12 +132,18 @@
     }
 
     btn.addEventListener('click', function () {
-      err.hidden = true; btn.disabled = true; btn.textContent = 'Redirecting to checkout…';
+      err.hidden = true;
+      if (!window.ShipTo) return checkout();
+      ShipTo.ask().then(function (ship) { if (ship) checkout(ship); });
+    });
+
+    function checkout(ship) {
+      btn.disabled = true; btn.textContent = 'Redirecting to checkout…';
       fetch('/api/create-checkout-session', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ product: 'original', artwork: title, size: 'Original', quantity: 1,
-          image: box.dataset.image, return_path: '/originals/stories-of-our-mountain' }),
+          image: box.dataset.image, return_path: '/originals/stories-of-our-mountain', ship: ship }),
       })
         .then(function (r) { return r.json().then(function (d) { return [r.ok, d]; }); })
         .then(function (res) {
@@ -149,7 +156,7 @@
           err.textContent = e.message || 'Something went wrong starting checkout. Please try again.';
           err.hidden = false; btn.disabled = false; btn.textContent = 'Buy the original';
         });
-    });
+    }
 
     // Show "Sold" automatically once Stripe has a paid order for this painting
     fetch('/api/originals').then(function (r) { return r.ok ? r.json() : {}; })

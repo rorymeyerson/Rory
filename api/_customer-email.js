@@ -158,4 +158,4 @@ async function thankCustomer({ session, items, ship }) {
   }
 }
 
-module.exports = { buildCustomerEmail, thankCustomer };
+module.exports = { buildCustomerEmail, thankCustomer, SITE, FROM, REPLY_TO, COPY_TO, OFFER, esc, greetingName, pictureOf };
