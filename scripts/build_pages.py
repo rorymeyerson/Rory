@@ -16,6 +16,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import build_schema  # noqa: E402  (structured data for Google / AI answer engines)
+import build_samples  # noqa: E402  (sample kesubah pages: /samples/<name>)
 import build_portraits  # noqa: E402  (one page per watercolor portrait: /portraits/<name>)
 import build_originals  # noqa: E402  (one page per original for sale: /originals/<name>)
 import build_policies  # noqa: E402  (/shipping-returns, /privacy, 404 page)
@@ -266,6 +267,8 @@ if __name__ == "__main__":
     for page in PAGES:
         print("built", build(page, source).name)
     for path in build_portraits.build():
+        print("built", path.relative_to(ROOT))
+    for path in build_samples.build():
         print("built", path.relative_to(ROOT))
     for path in build_originals.build():
         print("built", path.relative_to(ROOT))

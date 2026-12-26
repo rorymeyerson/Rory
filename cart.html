@@ -97,7 +97,7 @@
       var free = subtotal >= FREE_SHIPPING_MIN_USD;
       var shipping = free ? 0 : SHIPPING_USD;
       var lines = items.map(function (it) {
-        var kind = it.product === 'kesubah' ? 'Kesubah print' : 'Print';
+        var kind = it.product === 'sample' ? 'Sample print' : it.product === 'kesubah' ? 'Kesubah print' : 'Print';
         var title = it.url ? '<a href="' + esc(it.url) + '">' + esc(it.artwork) + '</a>' : esc(it.artwork);
         return '<li class="line" data-key="' + esc(it.key) + '">' +
           '<img src="' + esc(it.thumb || it.image) + '" alt="" loading="lazy">' +

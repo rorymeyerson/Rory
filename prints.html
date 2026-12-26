@@ -814,6 +814,7 @@
     .buy-now:hover { background: #274d62; }
     /* Kesubahs are painted to order: "Get one like this" starts a commission based on that design */
     .like-this { background: var(--wine); color: #fff; border: 0; border-radius: 999px; padding: 11px 22px; font-weight: 600; font-size: .88rem; cursor: pointer; box-shadow: 0 6px 16px rgba(49, 95, 120, .25); transition: background .2s; white-space: nowrap; }
+    a.like-this { display: inline-block; text-decoration: none; }
     .like-this:hover { background: #274d62; }
     .like-this:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
     .made-to-order { font-family: "Newsreader", Georgia, serif; font-size: 1.1rem; font-style: italic; color: var(--ink); }
@@ -1367,6 +1368,19 @@
           </figcaption>
         </figure>
 
+        <!-- Sample print, always last among the kesubahs. Opens its own page (scripts/build_samples.py) -->
+        <figure class="art-card" data-category="kesubahs" data-page-link="/samples/calla-lilies-kesubah" hidden>
+          <button class="art-button" type="button" data-src="assets/kesubah-calla-lilies-sample.jpg" data-title="Calla Lilies Sample Kesubah" data-medium="Line drawing">
+            <span class="art-frame"><img src="assets/web/kesubah-calla-lilies-sample.webp" alt="Sample kesubah with black Hebrew lettering between two tall stems of line-drawn calla lilies on white" loading="lazy" decoding="async" /></span>
+          </button>
+          <figcaption class="card-copy">
+            <h3><a href="/samples/calla-lilies-kesubah">Calla Lilies Sample Kesubah</a></h3>
+            <p>A printed sample, so you can feel the paper and see the kesubah lettering up close before you order your own.</p>
+            <span class="medium">Kesubahs · Sample print</span>
+            <div class="buy-row has-price"><span class="price">$25</span><a class="like-this" href="/samples/calla-lilies-kesubah">Order a sample</a></div>
+          </figcaption>
+        </figure>
+
         <figure class="art-card" data-category="watercolor">
           <button class="art-button" type="button" data-src="assets/chafetz-chaim.jpg" data-title="Chafetz Chaim" data-medium="Watercolor">
             <span class="art-frame"><img src="assets/web/chafetz-chaim.webp" alt="Watercolor portrait of the Chafetz Chaim, an elderly rabbi with a white beard and dark yarmulke, over green and orange washes" loading="lazy" decoding="async" /></span>
@@ -1762,7 +1776,7 @@
     // on the home page, which has no banner, just open the form in place.
     const onSectionPage = !!document.getElementById('page-title');
     const onCommissionsPage = /^\/commissions(\.html)?$/.test(location.pathname);
-    document.querySelectorAll('.like-this').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('button.like-this').forEach(btn => btn.addEventListener('click', () => {
       const title = btn.closest('.art-card').querySelector('.art-button').dataset.title;
       if (onSectionPage && !onCommissionsPage) {
         location.href = '/commissions?like=' + encodeURIComponent(title) + '#custom-kesubah';
@@ -2338,6 +2352,7 @@
     // Gedolim portraits: the picture, the name and "Buy print" all go to the portrait's own page
     // (the same link as the name), instead of the quick order window.
     function portraitPage(card) {
+      if (card && card.dataset.pageLink) return card.dataset.pageLink;  // sample kesubah
       if (!card || card.dataset.category !== 'watercolor') return null;
       const link = card.querySelector('.card-copy h3 a[href]');
       return link ? link.getAttribute('href') : null;

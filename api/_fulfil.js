@@ -83,7 +83,7 @@ async function sendOrder(stripe, sessionId) {
     });
   }
   const customer = { session, items, ship, alreadyThanked: piMeta.customer_email === 'sent' };
-  const describe = it => (it.product === 'testprint' ? `$1 test print, ${it.size}` : it.product === 'original' ? 'Original painting' : it.product === 'kesubah' ? `Kesubah print, ${it.size}` : `Print, ${it.size}`);
+  const describe = it => (it.product === 'testprint' ? `$1 test print, ${it.size}` : it.product === 'original' ? 'Original painting' : it.product === 'sample' ? `Sample kesubah print, ${it.size}` : it.product === 'kesubah' ? `Kesubah print, ${it.size}` : `Print, ${it.size}`);
   const headline = items.length > 1 ? `${items[0].artwork} + ${items.length - 1} more` : items[0].artwork;
   const rows = [
     ...(items.length > 1

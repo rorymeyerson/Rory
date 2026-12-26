@@ -13,7 +13,7 @@ const DELIVERY = '5–7 business days';  // as on /shipping-returns
 
 // Paintings with a picture in assets/email/ (the file name is the title in lower case with dashes).
 const ART = ['Chafetz Chaim', 'Nesivos Shalom', 'Rabbi Lopiansky', 'Rabbi Dessler', 'Rabbi Jaeger', 'Rabbi Shmuelevitz',
-  'Rabbi Moshe Feinstein', 'Chazon Ish', 'Rav Chaim Kanievsky', 'Stories of Our Mountain'];
+  'Rabbi Moshe Feinstein', 'Chazon Ish', 'Rav Chaim Kanievsky', 'Stories of Our Mountain', 'Calla Lilies Sample Kesubah'];
 const pictureOf = title => (ART.includes(title) ? `${SITE}/assets/email/${title.toLowerCase().replace(/ /g, '-')}.jpg` : null);
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -33,7 +33,7 @@ function buildCustomerEmail({ session, items, ship }) {
   const hasOriginal = items.some(it => it.product === 'original');
   const count = items.reduce((n, it) => n + it.qty, 0);
   const piece = hasOriginal ? 'painting' : count > 1 ? 'prints' : 'print';
-  const describe = it => (it.product === 'original' ? 'One-of-a-kind original painting' : `Fine-art print, ${it.size} in, unframed`);
+  const describe = it => (it.product === 'original' ? 'One-of-a-kind original painting' : it.product === 'sample' ? `Sample kesubah print, ${it.size} in, unframed` : `Fine-art print, ${it.size} in, unframed`);
   const total = session.amount_total || 0;
   const shipping = (session.total_details || {}).amount_shipping || 0;
   const subtotal = session.amount_subtotal == null ? total - shipping : session.amount_subtotal;

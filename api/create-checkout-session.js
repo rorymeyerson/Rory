@@ -1,7 +1,7 @@
 const Stripe = require('stripe');
 const { ORIGINALS, RESERVATION_MINUTES, originalStatus } = require('./_originals');
 const SHOP = require('./_shop');
-const { PRINT_SKUS, KESUBAH_SKUS } = require('./_finerworks');
+const { PRINT_SKUS, KESUBAH_SKUS, SAMPLE_SKUS } = require('./_finerworks');
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 
@@ -14,6 +14,10 @@ const PRICES = {
   kesubah: {
     '12 × 18': 300,
   },
+  // Sample kesubahs (scripts/build_samples.py; keep in step with PRICES in assets/cart.js)
+  sample: {
+    '12 × 16': 25,
+  },
 };
 
 // Paintings whose prints cost something other than PRICES.watercolor (delete a line to go back
@@ -25,9 +29,10 @@ const priceFor = (product, artwork, size) =>
 
 // Prints that can go in the cart: the titles must match the site exactly.
 // Kesubahs are no longer sold as prints (Dec 15): they are painted to order through the commission form.
-const CATALOG = { watercolor: Object.keys(PRINT_SKUS), kesubah: [] };
+const CATALOG = { watercolor: Object.keys(PRINT_SKUS), kesubah: [], sample: Object.keys(SAMPLE_SKUS) };
 // A painting listed in PRINT_SKUS / KESUBAH_SKUS is offered only in the sizes on its line.
 const offersSize = (product, artwork, size) => {
+  if (product === 'sample') return Boolean(SAMPLE_SKUS[artwork] && size in SAMPLE_SKUS[artwork]);
   const row = (product === 'kesubah' ? KESUBAH_SKUS : PRINT_SKUS)[artwork];
   return !row || Object.prototype.hasOwnProperty.call(row, size);
 };
@@ -41,7 +46,7 @@ async function cartCheckout(req, res, rawItems) {
   }
   const items = [];
   for (const raw of rawItems) {
-    const product = raw && raw.product === 'kesubah' ? 'kesubah' : 'watercolor';
+    const product = raw && ['kesubah', 'sample'].includes(raw.product) ? raw.product : 'watercolor';
     const artwork = raw && typeof raw.artwork === 'string' ? raw.artwork.trim() : '';
     const size = raw && typeof raw.size === 'string' ? raw.size : '';
     const qty = Math.trunc(Number(raw && raw.quantity) || 0);

@@ -39,6 +39,13 @@ const KESUBAH_SKUS = {
   'Canopy of Trees': { '12 × 18': '' },
 };
 
+// Sample kesubahs (page: /samples/<name>). Each is one size.
+// While the SKU is blank, a paid order is emailed to Avigail and Rory instead of being printed.
+const SAMPLE_SKUS = {
+  'Calla Lilies Sample Kesubah': { '12 × 16': '' },
+};
+const SKUS = { watercolor: PRINT_SKUS, kesubah: KESUBAH_SKUS, sample: SAMPLE_SKUS };
+
 const API_URL = 'https://v2.api.finerworks.com/v3/submit_orders_v2';
 const SHIPPING_URL = 'https://v2.api.finerworks.com/v3/list_shipping_options_multiple';
 // Used only if FinerWorks can't list the options for an order (the code the site always used before).
@@ -47,7 +54,7 @@ const FALLBACK_SHIPPING = 'SD';
 const isLive = () => process.env.FINERWORKS_LIVE === 'true';
 const isConfigured = () => Boolean(process.env.FINERWORKS_WEB_API_KEY && process.env.FINERWORKS_APP_KEY);
 const skuFor = (artwork, size, product = 'watercolor') =>
-  (((product === 'kesubah' ? KESUBAH_SKUS : PRINT_SKUS)[artwork] || {})[size] || '').trim();
+  (((SKUS[product] || PRINT_SKUS)[artwork] || {})[size] || '').trim();
 
 const cut = (value, max) => String(value || '').trim().slice(0, max);
 
@@ -149,4 +156,4 @@ async function submitOrder({ orderPo, recipient, sku, title, qty = 1, items, for
   return { orderId: String(placed.order_id || placed.order_confirmation_id), testMode, shipping };
 }
 
-module.exports = { PRINT_SKUS, KESUBAH_SKUS, isLive, isConfigured, skuFor, recipientFrom, submitOrder };
+module.exports = { PRINT_SKUS, KESUBAH_SKUS, SAMPLE_SKUS, isLive, isConfigured, skuFor, recipientFrom, submitOrder };

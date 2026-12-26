@@ -157,3 +157,9 @@ Customer thank-you email (added 2026-12-26):
   order, shipping address and 10% off a commission (code THANKYOU10, applied by Avigail by hand).
   Replies go to meyersonavigail@gmail.com. Sent once per order (payment metadata customer_email).
 - The offer is the OFFER line at the top of that file. Pictures: scripts/build_email_images.py.
+
+Sample kesubahs (added 2026-12-26):
+- /samples/calla-lilies-kesubah is a printed sample ($25, 12 × 16) that people can order to feel the paper
+  and see the lettering. Its card is the last one on the Kesubahs page. See scripts/build_samples.py.
+- Paste its FinerWorks SKU into SAMPLE_SKUS in api/_finerworks.js. Until then, paid orders are emailed
+  to Avigail and Rory and nothing is printed.
