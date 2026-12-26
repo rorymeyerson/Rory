@@ -19,9 +19,7 @@ const PRICES = {
 // Paintings whose prints cost something other than PRICES.watercolor (delete a line to go back
 // to the normal price). Keep in step with SPECIAL_PRICES in assets/cart.js and index.html;
 // the portrait pages and structured data read it from here (scripts/build_portraits.py).
-const SPECIAL_PRICES = {
-  'Nesivos Shalom': { '10 × 14': 10, '14 × 20': 10, '18 × 26': 10 },
-};
+const SPECIAL_PRICES = {};  // e.g. { 'Painting title': { '10 × 14': 60, '14 × 20': 99, '18 × 26': 150 } }
 const priceFor = (product, artwork, size) =>
   ((product === 'watercolor' && SPECIAL_PRICES[artwork]) || PRICES[product])[size];
 

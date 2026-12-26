@@ -151,3 +151,9 @@ Kesubahs are painted to order, not sold as prints (2026-12-15):
 - Checkout refuses kesubah prints (CATALOG in api/create-checkout-session.js), and any kesubah print
   left in a shopper's saved cart is dropped (assets/cart.js). Search listings show the kesubahs as
   artworks with the custom-kesubah service (scripts/build_schema.py).
+
+Customer thank-you email (added 2026-12-26):
+- As soon as an order is paid, the buyer gets a branded email (api/_customer-email.js) with their
+  order, shipping address and 10% off a commission (code THANKYOU10, applied by Avigail by hand).
+  Replies go to meyersonavigail@gmail.com. Sent once per order (payment metadata customer_email).
+- The offer is the OFFER line at the top of that file. Pictures: scripts/build_email_images.py.

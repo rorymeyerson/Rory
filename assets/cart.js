@@ -19,7 +19,7 @@
   // saved in this browser before a price change shows what checkout will actually charge.
   var PRICES = { watercolor: { '10 × 14': 79, '14 × 20': 129, '18 × 26': 199 }, kesubah: { '12 × 18': 300 } };
   // Paintings with their own prices (keep in step with SPECIAL_PRICES in api/create-checkout-session.js).
-  var SPECIAL_PRICES = { 'Nesivos Shalom': { '10 × 14': 10, '14 × 20': 10, '18 × 26': 10 } };
+  var SPECIAL_PRICES = {};
   // Paintings offered in fewer sizes (keep in step with PRINT_SKUS in api/_finerworks.js).
   var ONLY_SIZES = {};  // e.g. { 'Painting title': ['10 × 14'] }
   function offered(it) {

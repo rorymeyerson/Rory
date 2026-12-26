@@ -10,6 +10,7 @@
 // the same order. Repeat calls never place a second order.
 const { isConfigured, isLive, skuFor, recipientFrom, submitOrder } = require('./_finerworks');
 const { notify } = require('./_email');
+const { thankCustomer } = require('./_customer-email');
 
 const LOCK_MS = 2 * 60 * 1000;
 
@@ -31,6 +32,20 @@ function addressLines(s) {
 
 // Resolves to { state: 'not_paid' | 'in_progress' | 'done' | 'failed', ... }.
 async function fulfilSession(stripe, sessionId) {
+  const { customer, ...result } = await sendOrder(stripe, sessionId);
+  // The order comes first; then the customer's thank-you email, once per order (saved on the
+  // payment, so Stripe's retries of a failed order don't email them again).
+  if (customer && !customer.alreadyThanked) {
+    try {
+      if (await thankCustomer(customer)) {
+        await stripe.paymentIntents.update(customer.session.payment_intent.id, { metadata: { customer_email: 'sent' } });
+      }
+    } catch (err) { console.error('Customer email step failed:', err); }
+  }
+  return result;
+}
+
+async function sendOrder(stripe, sessionId) {
   const session = await stripe.checkout.sessions.retrieve(sessionId, { expand: ['payment_intent'] });
   const pi = session.payment_intent;
   if (session.payment_status !== 'paid' || !pi || typeof pi !== 'object') {
@@ -67,6 +82,7 @@ async function fulfilSession(stripe, sessionId) {
       qty: Math.max(1, Math.trunc(Number(meta.qty) || 1)),
     });
   }
+  const customer = { session, items, ship, alreadyThanked: piMeta.customer_email === 'sent' };
   const describe = it => (it.product === 'testprint' ? `$1 test print, ${it.size}` : it.product === 'original' ? 'Original painting' : it.product === 'kesubah' ? `Kesubah print, ${it.size}` : `Print, ${it.size}`);
   const headline = items.length > 1 ? `${items[0].artwork} + ${items.length - 1} more` : items[0].artwork;
   const rows = [
@@ -95,7 +111,7 @@ async function fulfilSession(stripe, sessionId) {
   if (manualReason) {
     await notify(`New order to handle: ${headline}`, `A new order was paid on avigailmeyerson.com.\n${manualReason}`, rows);
     await markHandled({ finerworks_note: manualReason.slice(0, 450) });
-    return { state: 'done', manual: true };
+    return { state: 'done', manual: true, customer };
   }
 
   // Claim the order before sending it, so the webhook and the thank-you page never both send it.
@@ -119,7 +135,7 @@ async function fulfilSession(stripe, sessionId) {
       );
     }
     await stripe.paymentIntents.update(pi.id, { metadata: { finerworks_status: 'failed', finerworks_lock: '', finerworks_error: err.message.slice(0, 450) } });
-    return { state: 'failed' };
+    return { state: 'failed', customer };
   }
 
   // FinerWorks has the order: record it first, so no later call can send it again.
@@ -135,7 +151,7 @@ async function fulfilSession(stripe, sessionId) {
     [...rows, ['FinerWorks order', orderId],
       ['Shipping', shipping ? shipping.method + (shipping.rate != null ? ` ($${shipping.rate.toFixed(2)})` : '') : '']],
   );
-  return { state: 'done', sent: true, test: testMode };
+  return { state: 'done', sent: true, test: testMode, customer };
 }
 
 module.exports = { fulfilSession };
