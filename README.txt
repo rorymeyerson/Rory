@@ -155,7 +155,7 @@ Kesubahs are painted to order, not sold as prints (2026-12-15):
 Customer thank-you email (added 2026-12-26):
 - As soon as an order is paid, the buyer gets a branded email (api/_customer-email.js) with their
   order, shipping address and 10% off a commission (code THANKYOU10, applied by Avigail by hand).
-  Replies go to meyersonavigail@gmail.com. Sent once per order (payment metadata customer_email).
+  Replies go to meyersonavigail@gmail.com; Rory gets a hidden copy (COPY_TO). Sent once per order (payment metadata customer_email).
 - The offer is the OFFER line at the top of that file. Pictures: scripts/build_email_images.py.
 
 Sample kesubahs (added 2026-12-26):

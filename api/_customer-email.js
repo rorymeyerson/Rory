@@ -7,6 +7,9 @@ const SITE = 'https://www.avigailmeyerson.com';
 const FROM = process.env.ORDERS_FROM_CUSTOMER || 'Art by Avigail <orders@avigailmeyerson.com>';
 const REPLY_TO = process.env.ORDERS_REPLY_TO || 'meyersonavigail@gmail.com';
 
+// Gets a hidden copy (bcc) of every customer email. Customers can't see it.
+const COPY_TO = 'rorymeyerson@gmail.com';
+
 // The thank-you offer. Avigail applies it by hand when a customer mentions the code.
 const OFFER = { percent: 10, code: 'THANKYOU10' };
 const DELIVERY = '5–7 business days';  // as on /shipping-returns
@@ -139,12 +142,13 @@ ${hasOriginal ? '' : `
 async function thankCustomer({ session, items, ship }) {
   const to = (session.customer_details || {}).email;
   if (!process.env.RESEND_API_KEY || !to) return false;
+  const bcc = to.trim().toLowerCase() === COPY_TO ? undefined : [COPY_TO];  // no second copy when Rory is the buyer
   try {
     const r = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       // Resend ignores a repeat with the same key, so two calls at once still send one email.
       headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json', 'Idempotency-Key': `thank-you-${session.id}` },
-      body: JSON.stringify({ from: FROM, to: [to], reply_to: REPLY_TO, ...buildCustomerEmail({ session, items, ship }) }),
+      body: JSON.stringify({ from: FROM, to: [to], bcc, reply_to: REPLY_TO, ...buildCustomerEmail({ session, items, ship }) }),
     });
     if (!r.ok) console.error('Customer email failed:', r.status, await r.text());
     return r.ok;
