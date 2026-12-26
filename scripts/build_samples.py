@@ -20,7 +20,7 @@ SAMPLES = [{
     "size": "12 × 16",
     "image": "sample-kesubah",
     "alt": "Sample kesubah with black Hebrew lettering between two tall stems of line-drawn flowers on white",
-    "story": ["Thinking about a kesubah? Order this sample to feel the paper and see the lettering up close.",
+    "story": ["Thinking about a kesubah? Order this 12 by 16 inch sample to feel the paper and see the lettering up close.",
               "Hand-drawn flowers frame the words, under the verse “Ani l’dodi v’dodi li,” I am my beloved’s and my beloved is mine."],
 }]
 
@@ -52,10 +52,10 @@ def page(s):
     sub(re.escape(bp.SITE) + old, url, 2)
     sub(r'data-url="' + old + '"', f'data-url="/samples/{s["slug"]}"')
     sub(r'<a href="/prints">Prints</a> / ', '<a href="/kesubahs">Kesubahs</a> / ')
-    sub(r'<p class="kicker">[^<]*· Watercolor</p>', '<p class="kicker">Kesubahs · Sample print</p>')
-    sub(r'<div class="m-buy" hidden>.*?</div>', f'<div class="m-buy" hidden><span><b>${usd}</b> · {e(s["size"])} in</span><button class="btn btn-primary" type="button">Order a sample</button></div>')
+    sub(r'<p class="kicker">[^<]*· Watercolor</p>', '<p class="kicker">Kesubahs · Sample print · 12 by 16 in</p>')
+    sub(r'<div class="m-buy" hidden>.*?</div>', f'<div class="m-buy" hidden><span><b>${usd}</b> · {e(s["size"].replace('×', 'by'))} in</span><button class="btn btn-primary" type="button">Order a sample</button></div>')
     sub(r'Choose a print size \(inches\)', "Sample size (inches)")
-    sub(r'(?<=aria-labelledby="size-label">)<button.*?(?=</div>)', f'<button type="button" data-size="{e(s["size"])}" data-price="{usd}" aria-pressed="false"><b>${usd}</b>{e(s["size"])} in</button>')
+    sub(r'(?<=aria-labelledby="size-label">)<button.*?(?=</div>)', f'<button type="button" data-size="{e(s["size"])}" data-price="{usd}" aria-pressed="false"><b>${usd}</b>{e(s["size"].replace('×', 'by'))} in</button>')
     sub(r"<li>Printed from Avigail’s original hand-painted watercolor</li>",
         "<li><strong>For viewing only.</strong> This is a sample, not a kesubah to use at a wedding</li>\n            <li>Printed from Avigail’s original drawing</li>")
     sub(r'<p class="commission">.*?</p>', '<p class="commission">Ready for your own? Every wedding kesubah is painted by hand for the couple. <a href="/commissions#custom-kesubah">Request a custom kesubah</a>.</p>')
