@@ -19,9 +19,18 @@ SERIES = "Gedolim Portraits"
 SIZES = [("10 × 14", 79), ("14 × 20", 129), ("18 × 26", 199)]
 
 
+def special_prices(title):
+    """Prices of a painting listed in SPECIAL_PRICES (api/create-checkout-session.js), else {}."""
+    js = (ROOT / "api" / "create-checkout-session.js").read_text().split("const SPECIAL_PRICES", 1)[1].split("};", 1)[0]
+    m = re.search(r"'" + re.escape(title) + r"': \{([^}]*)\}", js)
+    return {k: int(v) for k, v in re.findall(r"'([^']+)': (\d+)", m.group(1))} if m else {}
+
+
 def print_sizes(title, sizes=SIZES):
     """The sizes offered for one painting: a painting whose line in PRINT_SKUS
     (api/_finerworks.js) leaves a size out is not offered in that size."""
+    special = special_prices(title)
+    sizes = [(s, special.get(s, p)) for s, p in sizes]
     js = (ROOT / "api" / "_finerworks.js").read_text().split("const PRINT_SKUS", 1)[1].split("};", 1)[0]
     m = re.search(r"'" + re.escape(title) + r"': \{([^}]*)\}", js)
     if not m:

@@ -18,6 +18,8 @@
   // Current print prices (keep in step with PRICES in api/create-checkout-session.js), so a cart
   // saved in this browser before a price change shows what checkout will actually charge.
   var PRICES = { watercolor: { '10 × 14': 79, '14 × 20': 129, '18 × 26': 199 }, kesubah: { '12 × 18': 300 } };
+  // Paintings with their own prices (keep in step with SPECIAL_PRICES in api/create-checkout-session.js).
+  var SPECIAL_PRICES = { 'Nesivos Shalom': { '10 × 14': 10, '14 × 20': 10, '18 × 26': 10 } };
   // Paintings offered in fewer sizes (keep in step with PRINT_SKUS in api/_finerworks.js).
   var ONLY_SIZES = {};  // e.g. { 'Painting title': ['10 × 14'] }
   function offered(it) {
@@ -32,7 +34,8 @@
     catch (e) { v = memory.slice(); }
     v = v.filter(offered);
     v.forEach(function (it) {
-      var p = PRICES[it.product || 'watercolor'];
+      var product = it.product || 'watercolor';
+      var p = (product === 'watercolor' && SPECIAL_PRICES[it.artwork]) || PRICES[product];
       if (p && p[it.size]) it.price = p[it.size];
     });
     return v;

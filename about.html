@@ -2063,9 +2063,12 @@
 
     // Paintings offered in fewer print sizes (keep in step with PRINT_SKUS in api/_finerworks.js).
     const ONLY_SIZES = {};  // e.g. { 'Painting title': ['10 × 14'] }
+    // Paintings with their own prices (keep in step with SPECIAL_PRICES in api/create-checkout-session.js).
+    const SPECIAL_PRICES = { 'Nesivos Shalom': { '10 × 14': 10, '14 × 20': 10, '18 × 26': 10 } };
     const sizesFor = (product, title) => {
       const only = product === 'watercolor' && ONLY_SIZES[title];
-      return only ? PRODUCTS[product].sizes.filter(([size]) => only.includes(size)) : PRODUCTS[product].sizes;
+      const special = (product === 'watercolor' && SPECIAL_PRICES[title]) || {};
+      return PRODUCTS[product].sizes.filter(([size]) => !only || only.includes(size)).map(([size, price]) => [size, special[size] || price]);
     };
 
     // Show the starting price on every card that doesn't already show one

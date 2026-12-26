@@ -16,6 +16,15 @@ const PRICES = {
   },
 };
 
+// Paintings whose prints cost something other than PRICES.watercolor (delete a line to go back
+// to the normal price). Keep in step with SPECIAL_PRICES in assets/cart.js and index.html;
+// the portrait pages and structured data read it from here (scripts/build_portraits.py).
+const SPECIAL_PRICES = {
+  'Nesivos Shalom': { '10 × 14': 10, '14 × 20': 10, '18 × 26': 10 },
+};
+const priceFor = (product, artwork, size) =>
+  ((product === 'watercolor' && SPECIAL_PRICES[artwork]) || PRICES[product])[size];
+
 // Prints that can go in the cart: the titles must match the site exactly.
 // Kesubahs are no longer sold as prints (Dec 15): they are painted to order through the commission form.
 const CATALOG = { watercolor: Object.keys(PRINT_SKUS), kesubah: [] };
@@ -38,7 +47,7 @@ async function cartCheckout(req, res, rawItems) {
     const artwork = raw && typeof raw.artwork === 'string' ? raw.artwork.trim() : '';
     const size = raw && typeof raw.size === 'string' ? raw.size : '';
     const qty = Math.trunc(Number(raw && raw.quantity) || 0);
-    const amount = PRICES[product][size];
+    const amount = priceFor(product, artwork, size);
     if (!CATALOG[product].includes(artwork) || !amount || !offersSize(product, artwork, size)) {
       res.status(400).json({ error: `“${artwork || 'An item'}” is not available in that size. Please remove it and add it again.` });
       return;
@@ -130,7 +139,7 @@ module.exports = async (req, res) => {
     res.status(400).json({ error: 'Missing artwork.' });
     return;
   }
-  const amount = sizes[size];
+  const amount = isOriginal ? sizes[size] : priceFor(product, artwork.trim(), size);
   if (!amount || (!isOriginal && !offersSize(product, artwork.trim(), size))) {
     res.status(400).json({ error: isOriginal ? 'This original is not available.' : 'Invalid print size.' });
     return;
