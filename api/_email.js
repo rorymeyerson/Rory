@@ -1,5 +1,7 @@
-// Sends a notification email to Avigail through Resend (same setup as the commission form).
-const TO = process.env.ORDERS_TO || process.env.COMMISSION_TO || 'meyersonavigail@gmail.com';
+// Sends order notification emails to Avigail and Rory through Resend (same setup as the commission form).
+// ORDERS_TO can override the recipients (comma-separated).
+const TO = (process.env.ORDERS_TO || 'meyersonavigail@gmail.com,rorymeyerson@gmail.com')
+  .split(',').map(s => s.trim()).filter(Boolean);
 const FROM = process.env.ORDERS_FROM || 'Art by Avigail Orders <orders@avigailmeyerson.com>';
 const FALLBACK_FROM = 'Art by Avigail <onboarding@resend.dev>';
 
@@ -16,16 +18,25 @@ async function notify(subject, intro, rows = []) {
         ${rows.map(([k, v]) => `<tr><td style="padding:3px 16px 3px 0;color:#6b5c54;vertical-align:top">${escapeHtml(k)}</td><td style="padding:3px 0"><strong>${escapeHtml(v).replace(/\n/g, '<br>')}</strong></td></tr>`).join('')}
       </table>
     </div>`;
-  const send = from => fetch('https://api.resend.com/emails', {
+  const send = (from, to) => fetch('https://api.resend.com/emails', {
     method: 'POST',
     headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-    body: JSON.stringify({ from, to: [TO], subject, text, html }),
+    body: JSON.stringify({ from, to, subject, text, html }),
   });
   try {
-    let r = await send(FROM);
-    if (!r.ok && (r.status === 403 || r.status === 422)) r = await send(FALLBACK_FROM);
-    if (!r.ok) console.error('Order email failed:', r.status, await r.text());
-    return r.ok;
+    const r = await send(FROM, TO);
+    if (r.ok) return true;
+    console.error('Order email failed:', r.status, await r.text());
+    if (r.status !== 403 && r.status !== 422) return false;
+    // The shared sender only delivers to the Resend account's own address and rejects the whole
+    // email otherwise, so try each recipient separately.
+    let sent = false;
+    for (const to of TO) {
+      const f = await send(FALLBACK_FROM, [to]);
+      if (f.ok) sent = true;
+      else console.error('Order email fallback failed:', f.status, await f.text());
+    }
+    return sent;
   } catch (err) {
     console.error('Order email error:', err);
     return false;
