@@ -13,7 +13,7 @@ const DELIVERY = '5–7 business days';  // as on /shipping-returns
 
 // Paintings with a picture in assets/email/ (the file name is the title in lower case with dashes).
 const ART = ['Chafetz Chaim', 'Nesivos Shalom', 'Rabbi Lopiansky', 'Rabbi Dessler', 'Rabbi Jaeger', 'Rabbi Shmuelevitz',
-  'Rabbi Moshe Feinstein', 'Chazon Ish', 'Rav Chaim Kanievsky', 'Stories of Our Mountain', 'Calla Lilies Sample Kesubah'];
+  'Rabbi Moshe Feinstein', 'Chazon Ish', 'Rav Chaim Kanievsky', 'Stories of Our Mountain', 'Sample Kesubah'];
 const pictureOf = title => (ART.includes(title) ? `${SITE}/assets/email/${title.toLowerCase().replace(/ /g, '-')}.jpg` : null);
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

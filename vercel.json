@@ -1,3 +1,10 @@
 {
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/samples/calla-lilies-kesubah",
+      "destination": "/samples/kesubah",
+      "permanent": false
+    }
+  ]
 }

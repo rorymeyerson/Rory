@@ -21,7 +21,7 @@ ART = {
     "chazon-ish": "chazon-ish-display.jpg",
     "rav-chaim-kanievsky": "kanievsky/full.jpg",
     "stories-of-our-mountain": "mountain/full.jpg",
-    "calla-lilies-sample-kesubah": "kesubah-calla-lilies-sample.jpg",
+    "sample-kesubah": "sample-kesubah.jpg",
 }
 
 

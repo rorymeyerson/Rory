@@ -159,7 +159,7 @@ Customer thank-you email (added 2026-12-26):
 - The offer is the OFFER line at the top of that file. Pictures: scripts/build_email_images.py.
 
 Sample kesubahs (added 2026-12-26):
-- /samples/calla-lilies-kesubah is a printed sample ($25, 12 × 16) that people can order to feel the paper
+- /samples/kesubah is a printed sample ($25, 12 × 16) that people can order to feel the paper
   and see the lettering. Its card is the last one on the Kesubahs page. See scripts/build_samples.py.
 - Paste its FinerWorks SKU into SAMPLE_SKUS in api/_finerworks.js. Until then, paid orders are emailed
   to Avigail and Rory and nothing is printed.

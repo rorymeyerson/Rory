@@ -15,13 +15,13 @@ import build_portraits as bp
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SAMPLES = [{
-    "slug": "calla-lilies-kesubah",
-    "title": "Calla Lilies Sample Kesubah",
+    "slug": "kesubah",
+    "title": "Sample Kesubah",
     "size": "12 × 16",
-    "image": "kesubah-calla-lilies-sample",
-    "alt": "Sample kesubah with black Hebrew lettering between two tall stems of line-drawn calla lilies on white",
+    "image": "sample-kesubah",
+    "alt": "Sample kesubah with black Hebrew lettering between two tall stems of line-drawn flowers on white",
     "story": ["Thinking about a kesubah? Order this sample to feel the paper and see the lettering up close.",
-              "Hand-drawn calla lilies frame the words, under the verse “Ani l’dodi v’dodi li,” I am my beloved’s and my beloved is mine."],
+              "Hand-drawn flowers frame the words, under the verse “Ani l’dodi v’dodi li,” I am my beloved’s and my beloved is mine."],
 }]
 
 
