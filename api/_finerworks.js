@@ -42,7 +42,7 @@ const KESUBAH_SKUS = {
 // Sample kesubahs (page: /samples/<name>). Each is one size.
 // While the SKU is blank, a paid order is emailed to Avigail and Rory instead of being printed.
 const SAMPLE_SKUS = {
-  'Sample Kesubah': { '12 × 16': '' },
+  'Sample Kesubah': { '12 × 16': 'AP108179P717857' },
 };
 const SKUS = { watercolor: PRINT_SKUS, kesubah: KESUBAH_SKUS, sample: SAMPLE_SKUS };
 

@@ -161,5 +161,5 @@ Customer thank-you email (added 2026-12-26):
 Sample kesubahs (added 2026-12-26):
 - /samples/kesubah is a printed sample ($25, 12 × 16) that people can order to feel the paper
   and see the lettering. Its card is the last one on the Kesubahs page. See scripts/build_samples.py.
-- Paste its FinerWorks SKU into SAMPLE_SKUS in api/_finerworks.js. Until then, paid orders are emailed
+- Its FinerWorks SKU is in SAMPLE_SKUS in api/_finerworks.js. If a SKU is blank, paid orders are emailed
   to Avigail and Rory and nothing is printed.
