@@ -43,7 +43,7 @@
   function load() {
     document.body.classList.add('busy');
     if (!data) { $('signin').hidden = true; $('desk').hidden = false; $('hello').textContent = ''; $('headline').textContent = 'Getting your orders…'; }
-    return call().then(function (d) { data = d; draw(); }).catch(function (x) {
+    return call().then(function (d) { var first = !data; data = d; draw(); if (first) window.scrollTo(0, 0); }).catch(function (x) {
       if (x.code === 401) signin();
       else if (data) toast(x.message);
       else { $('headline').textContent = 'Your orders didn’t load'; $('hello').textContent = x.message + ' Press Refresh to try again.'; }

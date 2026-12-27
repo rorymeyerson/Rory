@@ -35,8 +35,9 @@ input,select{height:44px;padding:0 14px;border:1px solid #b9a998;border-radius:8
 .glance header{display:flex;align-items:center;justify-content:space-between;padding:18px 0 34px}
 .glance header img{width:112px;height:auto;filter:brightness(1.35)}
 .glance nav{display:flex;gap:4px;margin-right:-14px}
-.glance nav button{min-height:44px;padding:0 14px;border:0;background:none;color:#d5e0e5;border-radius:999px}
-.glance nav button:hover{background:rgba(255,255,255,.1);color:#fff}
+.glance nav :is(a,button){display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;background:none;color:#d5e0e5;border-radius:999px;text-decoration:none;white-space:nowrap}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.glance nav :is(a,button):hover{background:rgba(255,255,255,.1);color:#fff}
 .glance :focus-visible{outline-color:#fff}
 .top{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;flex-wrap:wrap}
 #hello{margin:0 0 6px;color:#b9ccd4}
@@ -127,7 +128,7 @@ input,select{height:44px;padding:0 14px;border:1px solid #b9a998;border-radius:8
 @media (max-width:760px){
   #signin{grid-template-columns:minmax(0,1fr);grid-template-rows:30dvh 1fr}#signin section{justify-content:flex-start;padding:32px 0}#signin .logo{width:140px;margin-bottom:24px}#signin h1{font-size:2.4rem}
   .in{width:calc(100% - 36px)}
-  .glance{padding-bottom:28px}.glance header{padding:12px 0 22px}.glance header img{width:92px}
+  .glance{padding-bottom:28px}.glance header{padding:12px 0 22px}.glance header img{width:84px}.glance nav{gap:0;margin-right:-9px}.glance nav :is(a,button){padding:0 9px;font-size:.94rem}
   .top{display:block}#now{justify-content:space-between;gap:12px;margin-top:24px}#now dd{font-size:1.75rem}
   #needs:not(:empty){margin-top:24px}
   .body{padding-top:30px}
@@ -141,3 +142,4 @@ input,select{height:44px;padding:0 14px;border:1px solid #b9a998;border-radius:8
   #order .pad{padding:18px 20px 40px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+@media (max-width:380px){.glance header img{width:66px}.glance nav svg{display:none}.glance nav :is(a,button){padding:0 7px;font-size:.88rem}}
