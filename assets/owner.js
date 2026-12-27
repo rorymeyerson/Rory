@@ -1,4 +1,4 @@
-/* The private owner page (/owner). Data and sign-in: api/owner.js. */
+/* The private orders page (/login). Data and sign-in: api/owner.js. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
@@ -17,20 +17,26 @@
   };
 
   /* ---------- sign in ---------- */
-  function signin(problem) {
-    data = null;
-    $('desk').hidden = true; $('signin').hidden = false; $('ask').hidden = false; $('sent').hidden = true;
-    $('ask-problem').textContent = problem || '';
+  var token = '';
+  function view(name, problem) {
+    data = null; document.title = 'Sign in | Art by Avigail';
+    $('desk').hidden = true; $('signin').hidden = false;
+    ['enter', 'ask', 'sent', 'choose'].forEach(function (v) { $(v).hidden = v !== name; });
+    var p = $(name).querySelector('.problem'); if (p) p.textContent = problem || '';
   }
-  $('ask-form').addEventListener('submit', function (e) {
-    e.preventDefault();
-    var email = $('email').value.trim(), b = this.querySelector('button');
-    b.disabled = true; $('ask-problem').textContent = '';
-    call({ do: 'link', email: email }).then(function () {
-      $('sent-to').textContent = email; $('ask').hidden = true; $('sent').hidden = false;
-    }).catch(function (x) { $('ask-problem').textContent = x.message; }).then(function () { b.disabled = false; });
-  });
-  $('again').addEventListener('click', function () { signin(); $('email').focus(); });
+  function signin(problem) { $('password').value = ''; view('enter', problem); }
+  function form(name, send) {
+    $(name + '-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var b = this.querySelector('.btn'), p = $(name).querySelector('.problem');
+      b.disabled = true; p.textContent = '';
+      send().catch(function (x) { if (x.code === 410) view('ask', x.message); else p.textContent = x.message; }).then(function () { b.disabled = false; });
+    });
+  }
+  form('enter', function () { return call({ do: 'enter', user: $('user').value, password: $('password').value }).then(function () { $('password').value = ''; return load(); }); });
+  form('ask', function () { var email = $('email').value.trim(); return call({ do: 'link', email: email }).then(function () { view('sent'); $('sent-to').textContent = email; }); });
+  form('choose', function () { return call({ do: 'choose', token: token, user: $('new-user').value, password: $('new-password').value }).then(function () { token = ''; $('new-password').value = ''; return load(); }); });
+  $('show').addEventListener('change', function () { $('new-password').type = this.checked ? 'text' : 'password'; });
   $('leave').addEventListener('click', function () { call({ do: 'leave' }).catch(function () {}).then(function () { signin(); }); });
 
   /* ---------- loading ---------- */
@@ -70,7 +76,7 @@
 
   /* ---------- the page ---------- */
   function draw() {
-    $('signin').hidden = true; $('desk').hidden = false;
+    $('signin').hidden = true; $('desk').hidden = false; document.title = 'Orders | Art by Avigail';
     var h = new Date().getHours(), all = real(), now = new Date();
     $('hello').textContent = 'Good ' + (h < 5 ? 'evening' : h < 12 ? 'morning' : h < 18 ? 'afternoon' : 'evening') + ', ' + data.you;
     var needs = [];
@@ -168,7 +174,8 @@
   document.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) { if (e.target === $('order')) $('order').close(); return; }
     var d = b.dataset;
-    if (d.open) open(d.open);
+    if (d.view) { view(d.view); $(d.view === 'ask' ? 'email' : 'user').focus(); }
+    else if (d.open) open(d.open);
     else if (d.tab) { tab = d.tab; shown = PAGE; drawList(); $('tabs').querySelector('[data-tab=' + tab + ']').focus(); }
     else if (d.copy) copy(b, d.copy);
     else if (d.clear && !d.sure) { var was = b.textContent; d.sure = 1; b.textContent = d.flag === 'failed' ? 'Yes, I placed it myself' : 'Yes, I’m sure'; setTimeout(function () { if (!b.disabled) { delete d.sure; b.textContent = was; } }, 5000); }
@@ -181,9 +188,14 @@
   $('period').addEventListener('change', drawMoney);
 
   /* ---------- start ---------- */
-  var token = /^#([\w-]+\.[\w-]+)$/.exec(location.hash);
-  if (token) {
+  var link = /^#([\w-]+\.[\w-]+)$/.exec(location.hash);
+  if (link) {
+    token = link[1];
     history.replaceState(null, '', location.pathname);
-    call({ do: 'open', token: token[1] }).then(load).catch(function (x) { signin(x.message); });
+    call({ do: 'peek', token: token }).then(function (d) {
+      view('choose'); $('choose-title').textContent = d.user ? 'Choose a new password' : 'Create your login';
+      if (d.user) $('new-user').value = d.user;
+      $(d.user ? 'new-password' : 'new-user').focus();
+    }).catch(function (x) { view('ask', x.message); });
   } else load();
 })();

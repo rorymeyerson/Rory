@@ -164,9 +164,10 @@ Sample kesubahs (added 2026-12-26):
 - Its FinerWorks SKU is in SAMPLE_SKUS in api/_finerworks.js. If a SKU is blank, paid orders are emailed
   to Avigail and Rory and nothing is printed.
 
-Owner page (added 2026-12-27): https://www.avigailmeyerson.com/owner
-- Private orders page for Rory and Avigail (owner.html, assets/owner.*, api/owner.js). Sign-in is by
-  emailed link; the allowed addresses are OWNERS in api/_owner-auth.js. No database: sales come from
+Owner page (added 2026-12-27): https://www.avigailmeyerson.com/login
+- Private orders page for Rory and Avigail (login.html, assets/owner.*, api/owner.js). Not linked
+  from the site. Username and password; who may create one is OWNERS in api/_owner-auth.js, and the
+  scrambled passwords sit on the Stripe customer "Owner sign-in". No database: sales come from
   Stripe, print status, tracking and cost from FinerWorks (api/_orders.js).
 - Address step before payment: assets/ship-to.js, checked again in api/create-checkout-session.js.
 - "On the way" email with tracking: api/_shipping-email.js, run daily by /api/ship-check (vercel.json)

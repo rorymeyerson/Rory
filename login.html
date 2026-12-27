@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Orders | Art by Avigail</title>
+  <title>Sign in | Art by Avigail</title>
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="no-referrer">
   <link rel="icon" href="/favicon.ico">
@@ -18,21 +18,47 @@
     <div class="painting" role="img" aria-label="Painting of the Kotel by Avigail"></div>
     <section>
       <img class="logo" src="/assets/web/avigail-logo.webp" alt="Avigail" width="986" height="429">
-      <div id="ask">
-        <h1>Your orders</h1>
-        <p>For Rory and Avigail. Enter your email and we’ll send you a link to sign in.</p>
+      <div id="enter">
+        <h1>Sign in</h1>
+        <form id="enter-form">
+          <label for="user">Username</label>
+          <input id="user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" required>
+          <button class="btn" type="submit">Sign in</button>
+        </form>
+        <p class="problem" role="alert"></p>
+        <p class="links"><button type="button" data-view="ask">First time here</button><button type="button" data-view="ask">Forgot password</button></p>
+      </div>
+      <div id="ask" hidden>
+        <h1>Get a link</h1>
+        <p>Enter your email. We’ll send you a link to choose your username and password.</p>
         <form id="ask-form">
           <label for="email">Email</label>
           <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required>
           <button class="btn" type="submit">Email me a link</button>
         </form>
-        <p class="problem" id="ask-problem" role="alert"></p>
+        <p class="problem" role="alert"></p>
+        <p class="links"><button type="button" data-view="enter">Back to sign in</button></p>
       </div>
       <div id="sent" hidden>
         <h1>Check your email</h1>
-        <p>If <strong id="sent-to"></strong> is an owner’s address, a sign-in link is on its way. It works for about 20 minutes. Open it on this device.</p>
+        <p>If <strong id="sent-to"></strong> has access, a link is on its way. It works once, for about 20 minutes.</p>
         <p>Nothing after a minute? Look in spam. You can ask for another link in 10 minutes.</p>
-        <button class="btn quiet" id="again" type="button">Use a different email</button>
+        <p class="links"><button type="button" data-view="enter">Back to sign in</button></p>
+      </div>
+      <div id="choose" hidden>
+        <h1 id="choose-title">Create your login</h1>
+        <form id="choose-form">
+          <label for="new-user">Username</label>
+          <input id="new-user" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="30" required>
+          <label for="new-password">Password</label>
+          <input id="new-password" name="new-password" type="password" autocomplete="new-password" minlength="10" maxlength="200" aria-describedby="new-hint" required>
+          <p class="hint" id="new-hint">At least 10 characters. A few unrelated words work well.</p>
+          <label class="show"><input id="show" type="checkbox"> Show password</label>
+          <button class="btn" type="submit">Save and sign in</button>
+        </form>
+        <p class="problem" role="alert"></p>
       </div>
     </section>
   </main>

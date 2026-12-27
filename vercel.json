@@ -9,7 +9,7 @@
   ],
   "headers": [
     {
-      "source": "/owner",
+      "source": "/login",
       "headers": [
         {
           "key": "X-Robots-Tag",
