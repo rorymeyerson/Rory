@@ -12,6 +12,9 @@ const { promisify } = require('util');
 const scrypt = promisify(crypto.scrypt);
 
 const OWNERS = { 'rorymeyerson@gmail.com': 'Rory', 'meyersonavigail@gmail.com': 'Avigail' };
+// New logins are closed: only someone who already has one can sign in or reset their password.
+// To let the other owner create theirs, set this to true for a while.
+const NEW_LOGINS = false;
 const SITE = 'https://www.avigailmeyerson.com';
 const FROM = process.env.ORDERS_FROM || 'Art by Avigail Orders <orders@avigailmeyerson.com>';
 const COOKIE = '__Host-owner';
@@ -65,6 +68,7 @@ async function verify(stripe, use, token) {
   const t = open(use, token);
   if (!t) return null;
   const record = await store(stripe), login = readLogin(record, t.email);
+  if (!login.hash && !NEW_LOGINS) return null;
   return t.version === versionOf(login) ? { email: t.email, record, login } : null;
 }
 async function ownerOf(stripe, req) {
@@ -129,6 +133,7 @@ async function sendLink(stripe, rawEmail) {
   const email = cleanUser(rawEmail);
   if (!Object.hasOwn(OWNERS, email) || !process.env.RESEND_API_KEY) return;
   const login = readLogin(await store(stripe), email), version = versionOf(login), again = Boolean(login.hash);
+  if (!again && !NEW_LOGINS) return;
   // Same link and same Idempotency-Key for the whole window, so repeated requests send one email.
   const slot = Math.floor(Date.now() / RESEND_MS);
   const link = `${SITE}/login#${sign('link', email, slot * RESEND_MS + RESEND_MS + LINK_MS, version)}`;
