@@ -43,7 +43,7 @@ function describe(session, statuses, totals) {
   else if (m.finerworks_status === 'failed') state = 'failed';
   else if (m.finerworks_status !== 'handled') state = 'sending';
   if (m.owner_done && (state === 'yours' || state === 'failed')) state = 'finished';
-  if (fw && m.finerworks_cancelled === fw) state = 'cancelled';
+  if (fw && m.finerworks_cancelled === fw && /printing|unknown/.test(state)) state = 'cancelling';  // asked, not confirmed
   const held = state === 'printing' && m.finerworks_held === fw;
   const stillPrinting = /printing|unknown/.test(state);  // a refund doesn't stop FinerWorks
   if (refunded && refunded >= paid) state = 'refunded';
@@ -70,7 +70,7 @@ function describe(session, statuses, totals) {
     items: items.map(i => ({ artwork: i.artwork, size: i.size, product: i.product, qty: i.qty })),
     paid, refunded, fee, cost, profit: cost == null || fee == null ? null : Math.round((paid - refunded - fee - cost) * 100) / 100,
     tracking: status ? status.shipments.filter(s => s.number) : [],
-    held, can: test || original ? [] : fw && stillPrinting ? [held ? 'release' : 'hold', ...(refunded ? [] : ['address']), 'cancel'] : !refunded && (state === 'cancelled' || state === 'failed') ? ['address'] : [],
+    held, can: test || original ? [] : fw && stillPrinting ? [held ? 'release' : 'hold', 'cancel'] : !refunded && (state === 'cancelled' || state === 'failed') ? ['address'] : [],
     original, thanked: m.customer_email === 'sent', shippedEmail: m.shipped_email === 'sent', flags,
   };
 }

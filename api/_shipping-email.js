@@ -11,10 +11,12 @@ const SINCE_DAYS = 60;
 // Only "shipped" once there is a tracking number, or FinerWorks says Shipped with a date that has passed.
 const past = d => Boolean(d) && new Date(d) < new Date();
 function stateOf(s) {
-  if (/cancel|void/i.test(s.label)) return 'cancelled';
+  // "Cancellation Request" only means FinerWorks was asked; their team still has to confirm it.
+  const asked = /cancel/i.test(s.label) && /request|pending/i.test(s.label);
+  if (!asked && /cancel|void/i.test(s.label)) return 'cancelled';
   if (/\bdelivered\b/i.test(s.label) || (s.shipments.length && s.shipments.every(x => past(x.delivered)))) return 'delivered';
   if (s.shipments.some(x => x.number)) return 'shipped';
-  return /\bshipped\b/i.test(s.label) && s.shipments.some(x => past(x.shipped)) ? 'shipped' : 'printing';
+  return /\bshipped\b/i.test(s.label) && s.shipments.some(x => past(x.shipped)) ? 'shipped' : asked ? 'cancelling' : 'printing';
 }
 
 function buildShippingEmail({ session, items, ship, shipments }) {

@@ -1,8 +1,10 @@
-// Changes the owners can make to a print order from the orders page: hold, release, cancel, or send it
-// to a corrected address. FinerWorks allows this only until printing starts; after that, only their
-// support team can help (https://finerworks.com/contact).
+// Changes the owners can make to a print order from the orders page: hold, release, ask FinerWorks to
+// cancel, or send a cancelled or failed print again. FinerWorks allows changes only until printing
+// starts; after that, only their support team can help (https://finerworks.com/contact).
 //
-// FinerWorks can't edit an address, so "new address" cancels the order and places it again.
+// Cancelling is a request: FinerWorks shows "Cancellation Request" and a person there confirms it.
+// So a print can be sent again (say, to a corrected address) only after FinerWorks shows it as
+// cancelled; sending it sooner could print and bill it twice.
 // None of this refunds the customer: that is always done by hand in Stripe.
 const { updateOrder, orderStatuses, submitOrder, recipientFrom, skuFor } = require('./_finerworks');
 const { shippingOf, itemsOf } = require('./_fulfil');
@@ -25,13 +27,16 @@ async function changeOrder(stripe, id, action, rawAddress) {
   if (Date.now() - Number(m.change_lock || 0) < LOCK_MS) throw stop('This order is being changed right now. Wait two minutes, then press Refresh.');
 
   // Always go by what FinerWorks says now, not by what the page showed.
-  let cancelled = false;
+  let cancelled = false, asked = false;
   if (fw) {
     const now = (await orderStatuses([fw])).get(fw);
     const state = now ? stateOf(now) : 'unknown';
     if (state === 'shipped' || state === 'delivered') throw stop('This print has already shipped, so it can’t be changed.');
-    cancelled = state === 'cancelled' || m.finerworks_cancelled === fw;
+    cancelled = state === 'cancelled';
+    asked = !cancelled && (state === 'cancelling' || m.finerworks_cancelled === fw);
   }
+  if (asked) throw stop('FinerWorks has been asked to cancel this print and hasn’t confirmed it yet.');
+  if (fw && !cancelled && action === 'address') throw stop('Cancel this print first. You can send it again once FinerWorks confirms the cancellation.');
   if (cancelled && action !== 'address') throw stop('This order is already cancelled.');
 
   if (action !== 'address') {
@@ -40,7 +45,6 @@ async function changeOrder(stripe, id, action, rawAddress) {
     return;
   }
 
-  // Check everything about the new order before cancelling the old one.
   const problem = ShipTo.check(rawAddress);
   if (problem) throw stop(problem.message);
   const charge = pi.latest_charge;
@@ -52,10 +56,6 @@ async function changeOrder(stripe, id, action, rawAddress) {
   if (items.some(it => !it.sku)) throw stop('This order can’t be printed automatically, so please place it in FinerWorks by hand.');
 
   await save({ change_lock: String(Date.now()) });
-  if (fw && !cancelled) {
-    try { await updateOrder(fw, 'cancel'); } catch (err) { await save({ change_lock: '' }); throw err; }
-    await save({ finerworks_cancelled: fw, finerworks_held: '' });
-  }
   let sent;
   try {
     sent = await submitOrder({
@@ -66,7 +66,7 @@ async function changeOrder(stripe, id, action, rawAddress) {
     // The lock is left to run out by itself: if FinerWorks did get the order but its answer was lost,
     // a quick second try would print it twice.
     console.error(err);
-    throw stop(`${fw ? 'The old order is cancelled, but the' : 'The'} new one may not have gone through. Look in FinerWorks before trying again. (${err.message})`);
+    throw stop(`The new order may not have gone through. Look in FinerWorks before trying again. (${err.message})`);
   }
   await save({
     finerworks_order: sent.orderId, finerworks_test: String(sent.testMode), finerworks_status: 'handled', finerworks_error: '',
