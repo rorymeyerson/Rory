@@ -120,6 +120,10 @@ input,select{height:44px;padding:0 14px;border:1px solid #b9a998;border-radius:8
 #order .do{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 #order .mail{margin:0;padding:0;list-style:none}
 #order .mail li{padding:3px 0}
+#order .small{margin:0;color:var(--muted);font-size:.94rem}
+#order details{margin-top:14px}#order summary{min-height:44px;padding:10px 0;color:var(--blue);cursor:pointer}
+#order .fix label{display:block;margin:0 0 12px;font-weight:500}#order .fix input{display:block;width:100%;margin-top:5px;font-weight:400}#order .fix .btn{width:100%;margin-top:14px}
+#order .problem{margin:14px 0 0;color:var(--red)}#order .problem:empty{display:none}
 #toast{position:fixed;left:50%;bottom:24px;margin:0;padding:12px 20px;border-radius:999px;background:var(--ink);color:#fff;transform:translate(-50%,90px);opacity:0;transition:.25s;pointer-events:none}
 #toast.show{transform:translate(-50%,0);opacity:1}
 .busy #refresh{opacity:.6}

@@ -68,6 +68,7 @@
   var NAMES = { printing: 'Printing', shipped: 'On the way', delivered: 'Delivered', finished: 'Finished', yours: 'Needs you', failed: 'Not sent', sending: 'Sending', refunded: 'Refunded', cancelled: 'Cancelled', unknown: 'Sent to print' };
   function status(o) {
     if (o.test) return '<span class="st">Test</span>';
+    if (o.held) return '<span class="st need">On hold</span>';
     var hot = o.flags.length && o.state !== 'failed';
     return '<span class="st ' + (hot ? 'need' : o.state) + '">' + (hot && o.flags[0].id === 'address' ? 'Check address' : hot && o.flags[0].id === 'late' ? 'Late' : hot ? 'Needs you' : NAMES[o.state]) + '</span>';
   }
@@ -155,11 +156,44 @@
       o.tracking.map(function (s) { return '<div class="do">' + (s.url ? '<a class="btn" href="' + esc(s.url) + '" target="_blank" rel="noopener noreferrer">Track package</a>' : '') + '<button class="btn quiet" type="button" data-copy="' + esc(s.number) + '">Copy tracking number</button></div>'; }).join('') +
       '<h3>Ship to</h3>' + (t ? '<address>' + [t.name, t.line1, t.line2, [t.city, [t.state, t.zip].filter(Boolean).join(' ')].filter(Boolean).join(', '), t.country === 'CA' ? 'Canada' : ''].filter(Boolean).map(esc).join('<br>') + '</address><div class="do"><button class="btn quiet" type="button" data-copy="' + esc([t.name, t.line1, t.line2, t.city + ', ' + t.state + ' ' + t.zip].filter(Boolean).join('\n')) + '">Copy address</button>' : '<p>No address was collected.</p><div class="do">') +
       (o.email ? '<a class="btn quiet" href="' + esc(mail) + '">Email customer</a>' : '') + '</div>' + (o.email || o.phone ? '<p style="margin:12px 0 0;color:var(--muted);overflow-wrap:anywhere">' + esc([o.email, o.phone].filter(Boolean).join(' · ')) + '</p>' : '') +
+      changes(o) +
       '<h3>Money</h3><div class="sum">' + line('Customer paid', usd(o.paid)) + (o.refunded ? line('Refunded', usd(-o.refunded)) : '') + (o.original ? '' : line('Printing and shipping', o.cost == null ? 'Not known' : usd(-o.cost))) + line('Card fee', o.fee == null ? 'Not known' : usd(-o.fee)) + line('Profit', o.profit == null ? '–' : usd(o.profit)) + '</div>' + (o.original ? '<p style="margin:8px 0 0;color:var(--muted);font-size:.92rem">Doesn’t include what you spend to ship it.</p>' : '') +
       '<h3>Emails to the customer</h3><ul class="mail"><li>Thank you: ' + (o.thanked ? 'sent' : 'not sent') + '</li>' + (o.printer ? '<li>On its way: ' + (o.shippedEmail ? 'sent' : /printing|unknown/.test(o.state) ? 'goes out when it ships' : 'not sent') + '</li>' : '') + '</ul>' +
       '<div class="do" style="margin-top:28px"><a class="btn quiet" href="https://dashboard.stripe.com/payments/' + esc(o.id) + '" target="_blank" rel="noopener noreferrer">Open in Stripe</a>' + (o.printer ? '<a class="btn quiet" href="https://account.finerworks.com/orders" target="_blank" rel="noopener noreferrer">Open FinerWorks</a>' : '') + '</div></div>';
-    $('order').showModal(); $('order').scrollTop = 0;
+    if (!$('order').open) $('order').showModal(); $('order').scrollTop = 0;
   }
+  // Hold, cancel or re-address a print. The server checks with FinerWorks before doing anything.
+  function changes(o) {
+    var can = o.can || [], has = function (x) { return can.indexOf(x) >= 0; }; if (!can.length) return '';
+    var again = o.state === 'cancelled' || o.state === 'failed', t = o.to || {};
+    var btn = function (a, label) { return '<button class="btn quiet" type="button" data-change="' + a + '" data-id="' + esc(o.id) + '">' + label + '</button>'; };
+    var input = function (n, label, v) { return '<label>' + label + '<input name="' + n + '" value="' + esc(v) + '" autocomplete="off"></label>'; };
+    return '<h3>Change this print</h3><p class="small">' + (again ? 'Sending it places a new FinerWorks order.' : 'Only works until printing starts. FinerWorks may charge a fee to cancel more than 24 hours after the order. Cancelling doesn’t refund the customer.') + '</p>' +
+      '<div class="do">' + (has('hold') ? btn('hold', 'Put on hold') : '') + (has('release') ? btn('release', 'Release hold') : '') + (has('cancel') ? btn('cancel', 'Cancel print') : '') + '</div>' +
+      (has('address') ? '<details><summary>' + (again ? 'Send this print again' : 'Correct the address') + '</summary><form class="fix" data-id="' + esc(o.id) + '">' +
+        input('name', 'Full name', t.name) + input('line1', 'Street address', t.line1) + input('line2', 'Apartment, suite (optional)', t.line2) + input('city', 'City', t.city) + input('state', 'State or province (2 letters)', t.state) + input('postal_code', 'ZIP or postal code', t.zip) +
+        '<input type="hidden" name="country" value="' + esc(t.country || 'US') + '">' + (again ? '' : '<p class="small">This cancels the order at FinerWorks and places a new one.</p>') +
+        '<button class="btn" type="submit">' + (again ? 'Send print' : 'Cancel and send again') + '</button></form></details>' : '') + '<p class="problem" id="change-problem" role="alert"></p>';
+  }
+  function change(b, body, done) {
+    var all = $('order').querySelectorAll('[data-change],.fix button'), p = $('change-problem');
+    all.forEach(function (x) { x.disabled = true; }); p.textContent = '';
+    call(Object.assign({ do: 'change' }, body)).then(function () { return load(); }).then(function () { if (data) { open(body.id); toast(done); } })
+      .catch(function (x) { if (x.code === 401) { $('order').close(); signin('Please sign in again.'); return; } all.forEach(function (y) { y.disabled = false; }); p.textContent = x.message; });
+  }
+  // Two presses for anything that can't be undone
+  function sure(b, words) {
+    if (b.dataset.sure) return true;
+    var was = b.textContent; b.dataset.sure = 1; b.textContent = words;
+    setTimeout(function () { if (!b.disabled) { delete b.dataset.sure; b.textContent = was; } }, 5000);
+    return false;
+  }
+  document.addEventListener('submit', function (e) {
+    if (e.target.className !== 'fix') return;
+    e.preventDefault();
+    var f = e.target, a = {}; Array.prototype.forEach.call(f.elements, function (x) { if (x.name) a[x.name] = x.value; });
+    if (sure(f.querySelector('button'), 'Yes, send it')) change(f, { id: f.dataset.id, action: 'address', address: a }, 'Sent to the new address');
+  });
   function copy(b, t) { var was = b.textContent, say = function (x) { b.textContent = x; setTimeout(function () { b.textContent = was; }, 2000); }; navigator.clipboard.writeText(t).then(function () { say('Copied'); }, function () { say('Couldn’t copy'); }); }
   function download() {
     var q = function (v) { v = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.test(v) && isNaN(v)) v = "'" + v; return '"' + v.replace(/"/g, '""') + '"'; };
@@ -178,6 +212,7 @@
     else if (d.open) open(d.open);
     else if (d.tab) { tab = d.tab; shown = PAGE; drawList(); $('tabs').querySelector('[data-tab=' + tab + ']').focus(); }
     else if (d.copy) copy(b, d.copy);
+    else if (d.change) { if (d.change !== 'cancel' || sure(b, 'Yes, cancel it')) change(b, { id: d.id, action: d.change }, { hold: 'On hold', release: 'Released to print', cancel: 'Cancelled at FinerWorks' }[d.change]); }
     else if (d.clear && !d.sure) { var was = b.textContent; d.sure = 1; b.textContent = d.flag === 'failed' ? 'Yes, I placed it myself' : 'Yes, I’m sure'; setTimeout(function () { if (!b.disabled) { delete d.sure; b.textContent = was; } }, 5000); }
     else if (d.clear) { b.disabled = true; call({ do: 'clear', id: d.clear, flag: d.flag }).then(function () { toast('Done'); return load(); }).catch(function (x) { b.disabled = false; if (x.code === 401) signin('Please sign in again.'); else toast(x.message); }); }
     else if (b.className === 'x') $('order').close();

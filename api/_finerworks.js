@@ -188,6 +188,22 @@ async function orderStatuses(orderIds) {
   }
   return found;
 }
+// Changes an order that isn't in production yet. command: 'hold', 'pending' (release) or 'cancel'.
+// Resolves only if FinerWorks clearly says it worked; err.say is safe to show on the orders page.
+async function updateOrder(orderId, command) {
+  const response = await fetch('https://v2.api.finerworks.com/v3/update_order', {
+    method: 'PUT', headers: apiHeaders(), signal: AbortSignal.timeout(20000),
+    body: JSON.stringify({ order_id: Number(orderId), update_command: command, account_key: null }),
+  });
+  const data = await response.json().catch(() => ({}));
+  const status = data.status && typeof data.status === 'object' ? data.status : data;
+  if (!response.ok || status.success !== true) {
+    const why = status.message || `HTTP ${response.status}`;
+    throw Object.assign(new Error(`FinerWorks update_order ${orderId} ${command}: ${why}`), {
+      say: `FinerWorks didn’t make the change: ${String(why).slice(0, 200)} If printing has started, contact their support team.`,
+    });
+  }
+}
 // What FinerWorks charged for each order: Map of FinerWorks order id -> dollars.
 async function orderTotals(orderIds) {
   const found = new Map();
@@ -198,4 +214,4 @@ async function orderTotals(orderIds) {
   return found;
 }
 
-module.exports = { orderStatuses, orderTotals, PRINT_SKUS, KESUBAH_SKUS, SAMPLE_SKUS, isLive, isConfigured, skuFor, recipientFrom, submitOrder };
+module.exports = { updateOrder, orderStatuses, orderTotals, PRINT_SKUS, KESUBAH_SKUS, SAMPLE_SKUS, isLive, isConfigured, skuFor, recipientFrom, submitOrder };

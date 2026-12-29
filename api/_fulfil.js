@@ -19,6 +19,11 @@ const money = cents => `$${(cents / 100).toLocaleString('en-US', { minimumFracti
 function shippingOf(session) {
   let ship = (session.collected_information && session.collected_information.shipping_details) || session.shipping_details;
   const cust = session.customer_details || {};
+  // An address corrected on the orders page (api/_order-changes.js) replaces the one from checkout.
+  try {
+    const fixed = JSON.parse(session.payment_intent.metadata.ship_to);
+    if (fixed && fixed.address) ship = fixed;
+  } catch (e) { /* not corrected */ }
   // Orders since Dec 2026: the address is taken on the site first (assets/ship-to.js) and saved on the payment.
   if (!ship && session.payment_intent && session.payment_intent.shipping) ship = session.payment_intent.shipping;
   if (!ship || !ship.address) return null;

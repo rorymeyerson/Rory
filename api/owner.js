@@ -6,10 +6,12 @@
 //   POST { do: 'choose', token, user, password }  save the username and password, and sign in
 //   POST { do: 'leave' }         sign out
 //   POST { do: 'clear', id, flag }  finish or dismiss a reminder   (signed in)
+//   POST { do: 'change', id, action, address }  hold, release, cancel or re-address a print (signed in)
 //   GET                          every order                        (signed in)
 const Stripe = require('stripe');
 const { OWNERS, ownerOf, verify, signIn, choose, clearCookie, sendLink } = require('./_owner-auth');
 const { readOrders, clearFlag } = require('./_orders');
+const { changeOrder } = require('./_order-changes');
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY);
 const FLAGS = ['failed', 'stuck', 'yours', 'address', 'late', 'cancelled'];
@@ -45,6 +47,14 @@ module.exports = async (req, res) => {
     if (!await ownerOf(stripe, req)) return say(401, { error: 'Please sign in.' });
     if (body.do === 'clear' && /^pi_[A-Za-z0-9]{8,64}$/.test(body.id) && FLAGS.includes(body.flag)) {
       await clearFlag(stripe, body.id, body.flag);
+      return say(200, { ok: true });
+    }
+    if (body.do === 'change' && /^pi_[A-Za-z0-9]{8,64}$/.test(body.id)) {
+      try { await changeOrder(stripe, body.id, body.action, body.address); } catch (err) {
+        if (!err.say) throw err;
+        console.error('Order change refused:', err.message);
+        return say(409, { error: err.say });
+      }
       return say(200, { ok: true });
     }
     return say(400, { error: 'Bad request' });

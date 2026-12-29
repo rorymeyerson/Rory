@@ -43,6 +43,9 @@ function describe(session, statuses, totals) {
   else if (m.finerworks_status === 'failed') state = 'failed';
   else if (m.finerworks_status !== 'handled') state = 'sending';
   if (m.owner_done && (state === 'yours' || state === 'failed')) state = 'finished';
+  if (fw && m.finerworks_cancelled === fw) state = 'cancelled';
+  const held = state === 'printing' && m.finerworks_held === fw;
+  const stillPrinting = /printing|unknown/.test(state);  // a refund doesn't stop FinerWorks
   if (refunded && refunded >= paid) state = 'refunded';
 
   const original = items.every(i => i.product === 'original');  // nothing to print; your own shipping isn't known here
@@ -53,7 +56,7 @@ function describe(session, statuses, totals) {
   if (state === 'failed') flag('failed', 'This print didn’t go to FinerWorks', String(m.finerworks_error || 'FinerWorks refused the order.'));
   if (state === 'sending' && Date.now() - session.created * 1000 > 15 * 60 * 1000) flag('stuck', 'This order never reached FinerWorks', 'It was paid, but nothing has been sent to print yet.');
   if (state === 'yours') flag('yours', items.some(i => i.product === 'original') ? 'Pack and ship this original' : 'This order needs you', items.some(i => i.product === 'original') ? 'Originals ship from Avigail, not FinerWorks.' : String(m.finerworks_note || 'It couldn’t be printed automatically.'));
-  if (state === 'cancelled') flag('cancelled', 'FinerWorks cancelled this print', 'The customer has paid. Order it again or refund them.');
+  if (state === 'cancelled') flag('cancelled', 'This print was cancelled', 'The customer has paid. Refund them in Stripe, or send the print again.');
   if (state === 'printing' && status && !test) {
     const wrong = a.line1 && ShipTo.regionProblem(a);
     if (wrong) flag('address', 'Check this address', `${wrong.message} Ask the customer which is right, then have FinerWorks fix it before it ships.`);
@@ -67,6 +70,7 @@ function describe(session, statuses, totals) {
     items: items.map(i => ({ artwork: i.artwork, size: i.size, product: i.product, qty: i.qty })),
     paid, refunded, fee, cost, profit: cost == null || fee == null ? null : Math.round((paid - refunded - fee - cost) * 100) / 100,
     tracking: status ? status.shipments.filter(s => s.number) : [],
+    held, can: test || original ? [] : fw && stillPrinting ? [held ? 'release' : 'hold', ...(refunded ? [] : ['address']), 'cancel'] : !refunded && (state === 'cancelled' || state === 'failed') ? ['address'] : [],
     original, thanked: m.customer_email === 'sent', shippedEmail: m.shipped_email === 'sent', flags,
   };
 }
