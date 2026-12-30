@@ -102,8 +102,8 @@ Automatic print fulfillment with FinerWorks (added 2026-10-22):
      Orders go in TEST MODE until FINERWORKS_LIVE=true is also set.
   3. Stripe → Developers → Webhooks → Add endpoint:
      https://www.avigailmeyerson.com/api/stripe-webhook, event
-     checkout.session.completed. (No signing secret needed: the endpoint
-     re-reads every event from Stripe directly.)
+     checkout.session.completed. Snapshot or Thin payloads both work. (No signing
+     secret needed: the endpoint re-reads every order from Stripe directly.)
 - The FinerWorks order number is saved on the Stripe payment (metadata
   finerworks_order), which also prevents duplicate orders.
 

@@ -8,11 +8,30 @@
 // Stripe is the record: the result is saved on the payment (metadata finerworks_order /
 // finerworks_status), and a short "sending" claim stops the two calls from both sending
 // the same order. Repeat calls never place a second order.
+const { randomUUID } = require('crypto');
 const { isConfigured, isLive, skuFor, recipientFrom, submitOrder } = require('./_finerworks');
 const { notify } = require('./_email');
 const { thankCustomer } = require('./_customer-email');
 
 const LOCK_MS = 2 * 60 * 1000;
+
+// Claims an order for this call. The webhook and the thank-you page often arrive in the same
+// second, so both can read the payment as unclaimed. Both then use the same idempotency key with
+// a different value: Stripe accepts the first and refuses the second, so only one can win.
+async function claim(stripe, pi) {
+  const m = pi.metadata || {};
+  try {
+    await stripe.paymentIntents.update(
+      pi.id,
+      { metadata: { finerworks_status: 'sending', finerworks_lock: `${Date.now()}-${randomUUID()}` } },
+      { idempotencyKey: `fulfil-${pi.id}-${m.finerworks_status || 'new'}-${m.finerworks_lock || '0'}` },
+    );
+    return true;
+  } catch (err) {
+    if (err.type === 'StripeIdempotencyError' || err.code === 'idempotency_key_in_use' || err.statusCode === 409) return false;
+    throw err;
+  }
+}
 
 const money = cents => `$${(cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2 })}`;
 
@@ -90,7 +109,7 @@ async function sendOrder(stripe, sessionId) {
     return { state: 'done', refunded: true };
   }
   // Another call (the webhook or the thank-you page) is sending this order right now.
-  if (piMeta.finerworks_status === 'sending' && Date.now() - Number(piMeta.finerworks_lock || 0) < LOCK_MS) {
+  if (piMeta.finerworks_status === 'sending' && Date.now() - (parseInt(piMeta.finerworks_lock, 10) || 0) < LOCK_MS) {
     return { state: 'in_progress' };
   }
 
@@ -124,14 +143,15 @@ async function sendOrder(stripe, sessionId) {
   else if (!isConfigured()) manualReason = 'FinerWorks API keys are not set in Vercel yet, so please place this print order in FinerWorks yourself.';
   else if (!ship) manualReason = 'Stripe did not collect a shipping address for this order.';
 
+  // Claim the order before acting on it, so the webhook and the thank-you page never both do.
+  if (!(await claim(stripe, pi))) return { state: 'in_progress' };
+
   if (manualReason) {
     await notify(`New order to handle: ${headline}`, `A new order was paid on avigailmeyerson.com.\n${manualReason}`, rows);
-    await markHandled({ finerworks_note: manualReason.slice(0, 450) });
+    await markHandled({ finerworks_lock: '', finerworks_note: manualReason.slice(0, 450) });
     return { state: 'done', manual: true, customer };
   }
 
-  // Claim the order before sending it, so the webhook and the thank-you page never both send it.
-  await stripe.paymentIntents.update(pi.id, { metadata: { finerworks_status: 'sending', finerworks_lock: String(Date.now()) } });
   let sent;
   try {
     sent = await submitOrder({
@@ -150,7 +170,7 @@ async function sendOrder(stripe, sessionId) {
         rows,
       );
     }
-    await stripe.paymentIntents.update(pi.id, { metadata: { finerworks_status: 'failed', finerworks_lock: '', finerworks_error: err.message.slice(0, 450) } });
+    await stripe.paymentIntents.update(pi.id, { metadata: { finerworks_status: 'failed', finerworks_lock: `failed-${Date.now()}`, finerworks_error: err.message.slice(0, 450) } });
     return { state: 'failed', customer };
   }
 

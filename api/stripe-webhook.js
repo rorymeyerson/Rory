@@ -2,14 +2,17 @@
 //
 // Stripe setup: Dashboard → Developers → Webhooks → Add endpoint
 //   URL:    https://www.avigailmeyerson.com/api/stripe-webhook
-//   Event:  checkout.session.completed
+//   Event:  checkout.session.completed (either payload style, "Snapshot" or "Thin", works)
 //
 // The thank-you page also confirms each order through /api/confirm-order, so orders
 // go through even if this webhook is never called. Both use api/_fulfil.js.
 //
-// Security: the notification body is not trusted. Only its event id is read,
-// and the event and order are then fetched directly from Stripe with the
-// secret key, so a fake request can't create an order.
+// Security: the notification body is not trusted. Only an id is read from it (the event's,
+// or for a thin event the checkout's), and the order is then fetched directly from Stripe
+// with the secret key, so a fake request can't create an order.
+//
+// Thin events (object "v2.core.event", type "v1.checkout.session.completed") can't be looked
+// up with stripe.events.retrieve; that made every delivery fail until Dec 30, 2026.
 //
 // What happens for each paid order:
 //   - Print with a FinerWorks SKU  -> order placed with FinerWorks automatically
@@ -37,15 +40,29 @@ async function readBody(req) {
   return JSON.parse(raw.toString());
 }
 
+const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+
+// The thank-you page usually sends the order at the same moment. Give it a few seconds to
+// finish, so Stripe gets a yes instead of counting a failed delivery.
+async function fulfil(sessionId) {
+  let result = await fulfilSession(stripe, sessionId);
+  for (let i = 0; i < 3 && result.state === 'in_progress'; i++) {
+    await wait(2500);
+    result = await fulfilSession(stripe, sessionId);
+  }
+  return result;
+}
+
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
     res.status(405).json({ error: 'Method not allowed' });
     return;
   }
 
-  let eventId;
+  let body, eventId;
   try {
-    eventId = (await readBody(req)).id;
+    body = await readBody(req);
+    eventId = body.id;
   } catch (e) {
     res.status(400).json({ error: 'Bad request' });
     return;
@@ -56,12 +73,26 @@ module.exports = async (req, res) => {
   }
 
   try {
-    const event = await stripe.events.retrieve(eventId);
-    if (event.type !== 'checkout.session.completed') {
-      res.status(200).json({ ignored: event.type });
-      return;
+    let sessionId;
+    if (body.object === 'v2.core.event') {
+      if (body.type !== 'v1.checkout.session.completed') {
+        res.status(200).json({ ignored: true });
+        return;
+      }
+      sessionId = (body.related_object || {}).id;
+      if (typeof sessionId !== 'string' || !/^cs_(test|live)_[A-Za-z0-9]{10,200}$/.test(sessionId)) {
+        res.status(400).json({ error: 'Bad request' });
+        return;
+      }
+    } else {
+      const event = await stripe.events.retrieve(eventId);
+      if (event.type !== 'checkout.session.completed') {
+        res.status(200).json({ ignored: event.type });
+        return;
+      }
+      sessionId = event.data.object.id;
     }
-    const result = await fulfilSession(stripe, event.data.object.id);
+    const result = await fulfil(sessionId);
     // A failed send (or one still in progress elsewhere) answers 500, so Stripe tries again later.
     if (result.state === 'failed' || result.state === 'in_progress') {
       res.status(500).json({ error: 'Order not sent yet; will retry' });
